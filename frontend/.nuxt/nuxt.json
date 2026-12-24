@@ -1,0 +1,9 @@
+{
+  "_hash": "vu2fuP3zSEgrAyxe-hMNfsPWM4lNO8aUv6GTxB3oomI",
+  "project": {
+    "rootDir": "/home/frappe/frappe-bench-16/apps/niso_dynamic/frontend"
+  },
+  "versions": {
+    "nuxt": "3.21.11"
+  }
+}
