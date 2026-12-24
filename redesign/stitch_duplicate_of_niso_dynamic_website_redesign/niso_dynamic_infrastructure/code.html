@@ -1,0 +1,1255 @@
+<!DOCTYPE html><html lang="en" class="niso-magnetic-active niso-scroll-ready"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NISO DYNAMIC — Infrastructure</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-bg': '#FFFFFF',
+        'secondary-bg': '#F8F7F7',
+        'primary-text': '#1D202E',
+        'secondary-text': '#585A62',
+        'primary-accent': '#CE2D3D',
+        'on-primary-accent': '#FFFFFF',
+        'primary-accent-hover': '#B52230',
+        'on-primary-accent-hover': '#FFFFFF',
+        'secondary-accent': '#096BB8',
+        'on-secondary-accent': '#FFFFFF',
+        'surface-elevated': '#FFFFFF',
+        'on-surface-elevated': '#1D202E',
+        'dark-surface': '#1D202E',
+        'on-dark-surface': '#FFFFFF',
+        'dark-surface-elevated': '#262A3C',
+        'dark-surface-deep': '#141620',
+        'on-dark-muted': '#D1D5E0',
+        'on-dark-subtle': '#9CA0AC',
+        'warm-highlight': '#F15663',
+        'warm-highlight-soft': '#FDE8EA',
+        'border-subtle': 'rgba(29, 32, 46, 0.08)',
+        'border-strong': 'rgba(29, 32, 46, 0.16)',
+        'muted-ink': '#6B6F7D',
+        'primary-20': '#FCDADF',
+        'primary-40': '#F15663',
+        'primary-80': '#8F1D27',
+        'secondary-20': '#D6ECFC',
+        'secondary-90': '#0D3B66',
+        'error': '#DC3545',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '10px',
+        'sm': '14px',
+        'DEFAULT': '16px',
+        'md': '18px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-12': '48px',
+        'space-16': '64px',
+        'space-24': '96px',
+        'space-32': '128px',
+        'grid-gutter': '24px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Bitter"', 'sans-serif'],
+        'headline': ['"Bitter"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-xl-mobile': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    html, body {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FFFFFF; }
+    ::-webkit-scrollbar-thumb { background: rgba(29, 32, 46, 0.18); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #096BB8; }
+
+    .niso-hero-wash {
+      background-image:
+        radial-gradient(ellipse 65% 55% at 15% 0%, rgba(214, 236, 252, 0.50), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 88% 18%, rgba(252, 218, 223, 0.35), transparent 68%);
+    }
+
+    .niso-cta-wash {
+      background-image:
+        radial-gradient(ellipse 70% 80% at 90% 15%, rgba(214, 236, 252, 0.60), transparent 65%),
+        radial-gradient(ellipse 55% 65% at 10% 90%, rgba(252, 218, 223, 0.45), transparent 65%);
+    }
+
+    @keyframes infra-trace-flow {
+      to { stroke-dashoffset: -24; }
+    }
+    @keyframes infra-node-float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes infra-pulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+    .infra-trace {
+      stroke-dasharray: 5 6;
+      animation: infra-trace-flow 2.8s linear infinite;
+    }
+    .infra-float {
+      animation: infra-node-float 5.2s ease-in-out infinite;
+    }
+    .infra-pulse {
+      animation: infra-pulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes ai-wave-bar {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.72; }
+      50% { transform: scaleY(1.18); opacity: 1; }
+    }
+    .ai-wave-bar {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ai-wave-bar 1.35s ease-in-out infinite;
+    }
+
+    @keyframes ai-scan-sweep {
+      0% { transform: translateY(8px); opacity: 0; }
+      12% { opacity: 0.9; }
+      88% { opacity: 0.9; }
+      100% { transform: translateY(96px); opacity: 0; }
+    }
+    .ai-scan-line {
+      animation: ai-scan-sweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes ai-reticle-pulse {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.22); opacity: 1; }
+    }
+    .ai-reticle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ai-reticle-pulse 2.1s ease-in-out infinite;
+    }
+
+    .ai-process-step {
+      position: relative;
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease, border-color 260ms ease, box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+    .ai-process-step.is-visible {
+      animation: none !important;
+    }
+    .ai-process-grid:has(.ai-process-step:hover) .ai-process-step:not(:hover) {
+      opacity: 0.62;
+    }
+    .ai-process-grid .ai-process-step:hover {
+      transform: scale(1.018);
+      z-index: 10;
+      border-color: rgba(214, 236, 252, 0.45);
+      box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .infra-trace, .infra-float, .infra-pulse, .ai-wave-bar, .ai-scan-line, .ai-reticle {
+        animation: none !important;
+      }
+      .ai-process-grid:has(.ai-process-step:hover) .ai-process-step:not(:hover),
+      .ai-process-grid .ai-process-step:hover {
+        transform: none !important;
+      }
+    }
+
+    @keyframes reveal-up {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    html.niso-scroll-ready [data-reveal]:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    html.niso-scroll-ready [data-reveal].is-visible {
+      animation: reveal-up 780ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .niso-card {
+      box-shadow: 0 1px 2px rgba(29, 32, 46, 0.04), 0 12px 32px -12px rgba(29, 32, 46, 0.08);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease, border-color 220ms ease;
+    }
+    .niso-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px rgba(29, 32, 46, 0.06), 0 22px 44px -14px rgba(29, 32, 46, 0.13);
+    }
+
+    .niso-theme-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, background-color 200ms ease, color 200ms ease;
+    }
+    .niso-theme-btn:hover { transform: translateY(-1px); }
+    .niso-theme-btn:active { transform: scale(0.94); }
+    .niso-theme-icon {
+      position: absolute;
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+    }
+    .niso-theme-btn:hover .niso-theme-icon-active { transform: rotate(22deg) scale(1.08); }
+    .niso-theme-btn.is-switching .niso-theme-icon-active { transform: rotate(180deg) scale(0.5); opacity: 0; }
+    .niso-theme-btn.is-switching .niso-theme-icon-next { transform: rotate(0deg) scale(1); opacity: 1; }
+    .niso-theme-icon-next { transform: rotate(-180deg) scale(0.5); opacity: 0; }
+
+    #niso-theme-fade-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #niso-theme-fade-veil.is-visible { opacity: 1; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .infra-trace, .infra-float, .infra-pulse, [data-reveal].is-visible { animation: none !important; }
+      .niso-card:hover { transform: none !important; }
+    }
+
+    /* Animated Services Mega-Dropdown */
+    #nav-services-panel {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-6px);
+      border-top-color: transparent;
+      box-shadow: none;
+      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.24s ease,
+                  transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.24s ease,
+                  box-shadow 0.3s ease,
+                  visibility 0s linear 0.34s;
+    }
+    #nav-services-panel > div {
+      overflow: hidden;
+      min-height: 0;
+      transition: padding-top 0.34s cubic-bezier(0.22, 1, 0.36, 1), padding-bottom 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #nav-services-panel:not(.is-open) > div {
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+    #nav-services-panel.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+      border-top-color: rgba(29, 32, 46, 0.08);
+      box-shadow: 0 18px 40px -14px rgba(29, 32, 46, 0.14);
+      transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.28s ease 0.04s,
+                  transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  box-shadow 0.34s ease,
+                  visibility 0s linear 0s;
+    }
+    #nav-services-panel .grid.grid-cols-2 > a {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
+    }
+    #nav-services-panel.is-open .grid.grid-cols-2 > a {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #nav-services-panel.is-open .grid.grid-cols-2 > a:nth-child(1) { transition-delay: 0.05s; }
+    #nav-services-panel.is-open .grid.grid-cols-2 > a:nth-child(2) { transition-delay: 0.09s; }
+    #nav-services-panel.is-open .grid.grid-cols-2 > a:nth-child(3) { transition-delay: 0.13s; }
+    #nav-services-panel.is-open .grid.grid-cols-2 > a:nth-child(4) { transition-delay: 0.16s; }
+    #nav-services-btn .material-symbols-outlined {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #nav-services-btn[aria-expanded="true"] .material-symbols-outlined {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-primary-bg text-primary-text font-body antialiased selection:bg-secondary-20 selection:text-secondary-90">
+
+  <!-- Warm Scroll Reading Progress Bar -->
+  <div id="niso-scroll-progress" aria-hidden="true" style="position: fixed; top: 0px; left: 0px; height: 3px; width: 40.63%; z-index: 60; pointer-events: none; background: linear-gradient(90deg, rgb(9, 107, 184) 0%, rgb(206, 45, 61) 100%);"></div>
+
+  <div class="min-h-[1024px] flex flex-col bg-primary-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <style>
+      #niso-header-bar {
+        transition: background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                    backdrop-filter 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                    -webkit-backdrop-filter 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #niso-header.is-scrolled #niso-header-bar {
+        background-color: rgba(255, 255, 255, 0.58);
+        -webkit-backdrop-filter: blur(22px) saturate(180%);
+        backdrop-filter: blur(22px) saturate(180%);
+        border-color: rgba(255, 255, 255, 0.72);
+        box-shadow: 0 12px 32px -10px rgba(29, 32, 46, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      }
+      #niso-header.is-scrolled nav[aria-label="Primary Navigation"] {
+        background-color: rgba(248, 247, 247, 0.55);
+        border-color: rgba(29, 32, 46, 0.08);
+      }
+    </style>
+    <!-- Sticky Editorial Navigation Header -->
+    <header id="niso-header" class="sticky top-0 z-40 w-full px-space-4 sm:px-space-6 pt-space-3 pb-space-2 pointer-events-none">
+      <div id="niso-header-bar" class="pointer-events-auto max-w-[1320px] mx-auto px-space-4 sm:px-space-5 h-[66px] rounded-full bg-transparent border border-transparent shadow-none flex items-center justify-between gap-space-2 lg:gap-space-4">
+
+        <!-- Brand Mark -->
+        <a href="../homepage/Homepage.html" class="inline-flex items-center gap-space-3 group whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-accent rounded-full pl-space-1 pr-space-2 py-space-1">
+          <span class="w-9 h-9 rounded-full bg-dark-surface flex items-center justify-center shrink-0 shadow-xs group-hover:bg-primary-accent transition-colors duration-state-change ease-state-change">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAA3NCSVQICAjb4U/gAAAAM1BMVEVHcEyPj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+6FGtcAAAAEHRSTlMAB/Xnwpsh1BSIrjJhUEF1iXT2QwAAAKR6VFh0UmF3IHByb2ZpbGUgdHlwZSBBUFAxAAAYlX1OQQrDMAy75xV9gmI7TvKcMNJRGNvo/w+zlxRaGJOI7QgjOdz7s+/bbXnvr3V79LA4omiQKpUagIIBBiIherc6MDtHm8iGPP80utaSIae9hguSbShrzPa+gu+iDh85YpmMgB9z8pLDhH/rhCZ+E009X6Oh5qnJ0pMxGomzZRVWn5UZ/+kIH9WuQKr32C+BAAADiElEQVRYhd1XR6LjIAwNvYPvf9pBEgIcO212M9r8H1B5qsiPx39MvoSogWIo9mfpFNyxk4pF/CCez9JDh/kWR1Y34kjxGxXpzjqTDB8dCfKNfCeX3op7vfOaXFOqNYf9VOZ38Jf3Lu/++hKXivBSvk74ul4u7XLOfJJX5fbexvcYEssb/wpiYZa7OFj1fFmNVvKQSptZhZPp6qIY6ZfjSoS9nCRXoR9s6oLSDM6R5vZcjdKIk4bnQJYTNC4HqY0xejiu0smLc0EJtftP5SBDGq4nwjNKaNjSdw4QLkpn2L0UTS795hpHSygdWsR0Krq2tVQKn3VTyKsLhF0nXjsw70ciaBAIPYPfiH3VuicAEX9olkfUyqljdDFqiFvE2lTQtrhm4LfErgsCKR299gMbogzk8VTgFgBUXlB+69ssMT6ZPbdnHzz9LAwGNEVMuw/aaUhHD6wZluwyyT2XqWgwBYpYCjqUKTayzQP2nKLOTWlWVtIA4ICvzTpuAKmfCzn48imRcakLBKwcSmzjBawnRAaJEDMI6qSg8b8W/jRiZooAqpABSJagY7G7MBV4kK0c6YMDhEozJ5LQ+T2IkXVZUlB2Bf3QgJOFY692BVRY0o8gZkAaHsJoLZ8VTAQnBcOYFlQHsnThI6KrYcgr8C5TYtLFha4BFToAl3rsunA/iX5WDBhXYHq4OGpPzlJ9CHqPVei3qXNF34cS1CIFuDdhhsyCPsxdxePVDFjfDXW4LOABUKW7IS0p6INSYGlBiMzqpssDY3F0qYwPQOvCDoOgLSABAIaTQDVy8zoIaF2Q6GOxdbbsjalksdLgAj1Y0sfzXJ3RkDjQ+vAtXpGXIpI1zVapS9SLXcFqTKWV0lYIP062PMRobDpOzT318MEDVXpx9kDiiASw2NxYRaNI36wa4aAMVNDVJ5tgeTLqbpJ41eCEl73hvRV80stDrAgc9zsAU4T2DJOJNi8s9vMj8pJ64UjvJb3VY78h+/yMXx/4M6UDS+lw2o2eHBveWFPiB3mqPbv62VU+5u74RP25KnOuqnyaXp8dIN4Os2jYF+sQF7xmvd70NrI0pPYT3oLjd5u7fmq3zBHRX27+7dQuaY75b+Vhbk2sdb0SX+IHggC2ZFM22872eeFfFI4Lvd3VL2Qv8vrHry/9bP6XDy+gtH++yPC5fC801/NDtb8Qf8BnhpNSxfb+S+kfpz+RoVUGBWnPXwAAAABJRU5ErkJggg==" alt="NISO DYNAMIC logo" class="w-5 h-5 object-contain brightness-0 invert">
+          </span>
+          <span class="font-display font-bold text-title-md tracking-tight text-primary-text group-hover:text-primary-accent transition-colors duration-state-change ease-state-change">NISO DYNAMIC</span>
+        </a>
+
+        <!-- Desktop Primary Navigation (Segmented Pill Bar) -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 p-1 rounded-full bg-secondary-bg/90 border border-border-subtle">
+          <button id="nav-services-btn" type="button" aria-expanded="false" aria-controls="nav-services-panel" aria-current="page" onclick="const p=document.getElementById(&#39;nav-services-panel&#39;); const isOpen=p.classList.toggle(&#39;is-open&#39;); this.setAttribute(&#39;aria-expanded&#39;, String(isOpen));" class="inline-flex items-center gap-space-1 px-space-3 lg:px-space-4 py-space-1.5 rounded-full whitespace-nowrap shrink-0 font-title text-label-lg transition-all duration-state-change ease-state-change bg-dark-surface text-on-dark-surface shadow-sm">
+            <span data-design-text-token="label-lg">Services</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+          </button>
+
+          <a href="../portfolio/Portfolio.html" class="px-space-3 lg:px-space-4 py-space-1.5 rounded-full whitespace-nowrap shrink-0 font-title text-label-lg transition-all duration-state-change ease-state-change text-secondary-text hover:text-primary-text hover:bg-surface-elevated/90">
+            <span data-design-text-token="label-lg">Portfolio</span>
+          </a>
+
+          <a href="../contact-us/ContactUs.html" class="px-space-3 lg:px-space-4 py-space-1.5 rounded-full whitespace-nowrap shrink-0 font-title text-label-lg transition-all duration-state-change ease-state-change text-secondary-text hover:text-primary-text hover:bg-surface-elevated/90">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+
+          <a href="../about-us/AboutUs.html" class="px-space-3 lg:px-space-4 py-space-1.5 rounded-full whitespace-nowrap shrink-0 font-title text-label-lg transition-all duration-state-change ease-state-change text-secondary-text hover:text-primary-text hover:bg-surface-elevated/90">
+            <span data-design-text-token="label-lg">About Us</span>
+          </a>
+        </nav>
+
+        <!-- Right Action Hierarchy -->
+        <div class="hidden md:flex items-center gap-space-3">
+          <!-- COMPONENT: button-with-icon -->
+          <a href="../contact-us/ContactUs.html#inquiry-form" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-space-2 whitespace-nowrap shrink-0 md:px-space-4 lg:px-space-6 py-space-2 bg-primary-accent text-on-primary-accent rounded-xs font-title text-label-lg hover:bg-primary-accent-hover hover:-translate-y-0.5 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent transition-all duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Get in Touch</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <!-- Mobile Actions -->
+        <div class="flex md:hidden items-center gap-space-2">
+          <button id="mobile-nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" onclick="const d=document.getElementById(&#39;mobile-nav-drawer&#39;); const closed=d.classList.toggle(&#39;hidden&#39;); this.setAttribute(&#39;aria-expanded&#39;, String(!closed)); this.querySelector(&#39;span&#39;).textContent = closed ? &#39;menu&#39; : &#39;close&#39;;" class="md:hidden inline-flex items-center justify-center w-10 h-10 bg-secondary-bg text-primary-text border border-border-subtle rounded-xs hover:border-primary-accent hover:text-primary-accent transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Desktop Services Mega-Dropdown -->
+      <div id="nav-services-panel" class="w-full px-space-4 sm:px-space-6 pt-space-1 bg-transparent border-0 shadow-none pointer-events-none">
+        <div class="pointer-events-auto max-w-[1320px] mx-auto px-space-6 lg:px-space-8 py-space-8 rounded-2xl bg-surface-elevated/95 backdrop-blur-xl border border-border-subtle shadow-2xl">
+          <div class="grid grid-cols-12 gap-grid-gutter">
+            <div class="col-span-3 pr-space-6 border-r border-border-subtle flex flex-col justify-between">
+              <div>
+                <span class="font-label text-label-md uppercase text-secondary-accent block mb-space-2">ENTERPRISE &amp; MODULAR</span>
+                <p class="font-headline text-title-lg text-primary-text mb-space-3">From your mind to reality.</p>
+                <p class="font-body text-body-sm text-secondary-text">
+                  Engage a self-managed Niso Dynamic product team or integrate specialized capabilities into your existing engineering org.
+                </p>
+              </div>
+              <a href="../services/Services.html" class="inline-flex items-center gap-space-2 mt-space-6 font-title text-label-lg text-primary-accent hover:text-primary-accent-hover transition-colors duration-state-change ease-state-change">
+                <span>All Services</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+            <div class="col-span-9 grid grid-cols-2 gap-space-4">
+              <a href="../design-brand-strategy/DesignBrandStrategy.html" class="group p-space-4 bg-secondary-bg border border-border-subtle rounded-xl hover:border-primary-accent hover:bg-primary-20/30 transition-all duration-state-change ease-state-change">
+                <div class="font-title text-title-md text-primary-text mb-space-1 group-hover:text-primary-accent">Design &amp; Brand Strategy</div>
+                <p class="font-body text-body-sm text-secondary-text">Brand identity systems and product UI/UX architecture.</p>
+              </a>
+              <a href="../development-engineering/DevelopmentEngineering.html" class="group p-space-4 bg-secondary-bg border border-border-subtle rounded-xl hover:border-primary-accent hover:bg-primary-20/30 transition-all duration-state-change ease-state-change">
+                <div class="font-title text-title-md text-primary-text mb-space-1 group-hover:text-primary-accent">Development</div>
+                <p class="font-body text-body-sm text-secondary-text">Full-stack web, mobile, and enterprise software engineering.</p>
+              </a>
+              <a href="../infrastructure/Infrastructure.html" class="group p-space-4 bg-secondary-bg border border-border-subtle rounded-xl hover:border-secondary-accent hover:bg-secondary-20/30 transition-all duration-state-change ease-state-change">
+                <div class="font-title text-title-md text-primary-text mb-space-1 group-hover:text-secondary-accent">Infrastructure</div>
+                <p class="font-body text-body-sm text-secondary-text">On-demand, cloud-native architectures built for scale.</p>
+              </a>
+              <a href="../ai-data-mining/AIDataMining.html" class="group p-space-4 bg-secondary-bg border border-border-subtle rounded-xl hover:border-primary-accent hover:bg-primary-20/30 transition-all duration-state-change ease-state-change">
+                <div class="font-title text-title-md text-primary-text mb-space-1 group-hover:text-primary-accent">AI &amp; Data Mining</div>
+                <p class="font-body text-body-sm text-secondary-text">Intelligent automation and predictive data pipelines.</p>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-drawer" class="pointer-events-auto hidden md:hidden max-w-[1320px] mx-auto mt-space-2 rounded-2xl bg-surface-elevated/95 backdrop-blur-xl border border-border-subtle px-space-6 py-space-6 shadow-2xl">
+        <div class="flex flex-col gap-space-4">
+          <a href="../services/Services.html" class="py-space-2 border-b border-border-subtle font-display text-headline-lg-mobile text-primary-text">Services</a>
+          <a href="../portfolio/Portfolio.html" class="py-space-2 border-b border-border-subtle font-display text-headline-lg-mobile text-primary-text">Portfolio</a>
+          <a href="../contact-us/ContactUs.html" class="py-space-2 border-b border-border-subtle font-display text-headline-lg-mobile text-primary-text">Contact</a>
+          <a href="../about-us/AboutUs.html" class="py-space-2 border-b border-border-subtle font-display text-headline-lg-mobile text-primary-text">About Us</a>
+          <a href="../contact-us/ContactUs.html#inquiry-form" class="mt-space-2 w-full inline-flex items-center justify-center gap-space-2 px-space-6 py-space-3 bg-primary-accent text-on-primary-accent rounded-xs font-title text-label-lg">
+            <span>Get in Touch</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 flex flex-col">
+
+      <!-- 1. Hero Section -->
+      <section aria-labelledby="infra-hero-heading" class="relative w-full bg-primary-bg niso-hero-wash overflow-hidden">
+        <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 z-0 overflow-hidden">
+          <svg viewBox="0 0 1440 680" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <rect x="1080" y="110" width="170" height="110" rx="16" stroke="#096BB8" stroke-opacity="0.075" stroke-width="1.5"></rect>
+            <rect x="1160" y="250" width="170" height="110" rx="16" stroke="#CE2D3D" stroke-opacity="0.07" stroke-width="1.5"></rect>
+            <path d="M980 290 H1080 V165" stroke="#1D202E" stroke-opacity="0.06" stroke-width="1.25" stroke-dasharray="5 5"></path>
+            <circle cx="110" cy="480" r="105" stroke="#096BB8" stroke-opacity="0.055" stroke-width="1.25"></circle>
+          </svg>
+        </div>
+
+        <div class="relative z-10 max-w-[1320px] mx-auto px-space-6 lg:px-page-margin pt-space-16 pb-space-16 lg:pt-space-24 lg:pb-space-24">
+          <div class="grid grid-cols-12 gap-y-space-12 lg:gap-grid-gutter items-center">
+
+            <!-- Left Column -->
+            <div data-reveal class="col-span-12 lg:col-span-7 flex flex-col gap-space-6 is-visible">
+              <div class="flex items-center gap-space-3">
+                <span class="w-8 h-1 bg-secondary-accent rounded-xs" aria-hidden="true"></span>
+                <span class="font-label text-label-md uppercase text-secondary-accent" data-design-text-token="label-md">ARTIFICIAL INTELLIGENCE</span>
+              </div>
+
+              <h1 id="infra-hero-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile lg:text-display-xl text-primary-text text-balance">
+                Artificial Intelligence services and solutions
+              </h1>
+
+              <p data-component-id="typography-body-lg" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-secondary-text max-w-2xl text-pretty">
+                Develop custom artificial intelligence solutions that give you a competitive edge. We will help you harness machine learning algorithms and the latest artificial intelligence tools and technologies for exponential growth.
+              </p>
+
+              <div class="pt-space-2 flex flex-wrap items-center gap-space-4">
+                <a href="../contact-us/ContactUs.html#inquiry-form" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-space-2 px-space-8 py-space-4 bg-primary-accent text-on-primary-accent rounded-xs font-title text-label-lg hover:bg-primary-accent-hover hover:-translate-y-0.5 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent transition-all duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Get in touch</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+
+                <a href="#infra-features" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-space-2 px-space-6 py-space-4 bg-surface-elevated text-primary-text border border-border-strong rounded-xs font-title text-label-lg hover:border-secondary-accent hover:text-secondary-accent transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Explore Solutions</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: AI Architecture Topology -->
+            <div data-reveal data-reveal-delay="100" class="col-span-12 lg:col-span-5 is-visible" style="animation-delay: 100ms;">
+              <div class="bg-surface-elevated border border-border-subtle rounded-lg niso-card overflow-hidden">
+                <div class="p-space-4 bg-secondary-bg">
+                  <svg data-chart-animate viewBox="0 0 420 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Niso Dynamic Artificial Intelligence, Machine Learning, NLP, and Computer Vision architecture" class="w-full h-auto block">
+                    <g stroke="rgba(29, 32, 46, 0.06)" stroke-width="1">
+                      <line x1="20" y1="60" x2="400" y2="60"></line>
+                      <line x1="20" y1="120" x2="400" y2="120"></line>
+                      <line x1="20" y1="180" x2="400" y2="180"></line>
+                      <line x1="20" y1="240" x2="400" y2="240"></line>
+                      <line x1="80" y1="20" x2="80" y2="285"></line>
+                      <line x1="160" y1="20" x2="160" y2="285"></line>
+                      <line x1="240" y1="20" x2="240" y2="285"></line>
+                      <line x1="320" y1="20" x2="320" y2="285"></line>
+                    </g>
+
+                    <!-- AI Mesh Connections -->
+                    <path d="M210 144 L95 72" stroke="#096BB8" stroke-width="1.6" class="infra-trace"></path>
+                    <path d="M210 144 L325 72" stroke="#CE2D3D" stroke-width="1.6" class="infra-trace"></path>
+                    <path d="M210 144 L95 224" stroke="#CE2D3D" stroke-width="1.6" class="infra-trace"></path>
+                    <path d="M210 144 L325 224" stroke="#096BB8" stroke-width="1.6" class="infra-trace"></path>
+
+                    <!-- Top Left: Machine Learning -->
+                    <rect x="28" y="42" width="132" height="52" rx="10" fill="#FFFFFF" stroke="rgba(29, 32, 46, 0.14)" stroke-width="1.25"></rect>
+                    <text x="44" y="63" fill="#096BB8" font-family="Source Code Pro, monospace" font-size="8.5" font-weight="600" letter-spacing="0.8">MODELS</text>
+                    <text x="44" y="80" fill="#1D202E" font-family="Bitter, serif" font-size="11.5" font-weight="600">Machine Learning</text>
+
+                    <!-- Top Right: NLP -->
+                    <rect x="260" y="42" width="132" height="52" rx="10" fill="#FFFFFF" stroke="rgba(29, 32, 46, 0.14)" stroke-width="1.25"></rect>
+                    <text x="276" y="63" fill="#CE2D3D" font-family="Source Code Pro, monospace" font-size="8.5" font-weight="600" letter-spacing="0.8">LANGUAGE</text>
+                    <text x="276" y="80" fill="#1D202E" font-family="Bitter, serif" font-size="11.5" font-weight="600">NLP &amp; Speech</text>
+
+                    <!-- Bottom Left: Computer Vision -->
+                    <rect x="28" y="200" width="132" height="52" rx="10" fill="#FFFFFF" stroke="rgba(29, 32, 46, 0.14)" stroke-width="1.25"></rect>
+                    <text x="44" y="221" fill="#CE2D3D" font-family="Source Code Pro, monospace" font-size="8.5" font-weight="600" letter-spacing="0.8">VISION</text>
+                    <text x="44" y="238" fill="#1D202E" font-family="Bitter, serif" font-size="11.5" font-weight="600">Computer Vision</text>
+
+                    <!-- Bottom Right: Data Pipeline -->
+                    <rect x="260" y="200" width="132" height="52" rx="10" fill="#FFFFFF" stroke="rgba(29, 32, 46, 0.14)" stroke-width="1.25"></rect>
+                    <text x="276" y="221" fill="#096BB8" font-family="Source Code Pro, monospace" font-size="8.5" font-weight="600" letter-spacing="0.8">GOVERNANCE</text>
+                    <text x="276" y="238" fill="#1D202E" font-family="Bitter, serif" font-size="11.5" font-weight="600">Cleanse &amp; Deploy</text>
+
+                    <!-- Center Core Hub -->
+                    <g class="infra-float">
+                      <circle cx="210" cy="144" r="40" fill="#FFFFFF" stroke="rgba(29, 32, 46, 0.10)" stroke-width="1"></circle>
+                      <circle cx="210" cy="144" r="32" fill="#1D202E" stroke="#096BB8" stroke-width="2"></circle>
+                      <text x="210" y="140" text-anchor="middle" fill="#D6ECFC" font-family="Source Code Pro, monospace" font-size="8.5" font-weight="600" letter-spacing="1.2">AI</text>
+                      <text x="210" y="155" text-anchor="middle" fill="#FFFFFF" font-family="Bitter, serif" font-size="12" font-weight="700">CORE</text>
+                    </g>
+
+                    <!-- Bottom Status Strip -->
+                    <text x="36" y="300" fill="#096BB8" font-family="Source Code Pro, monospace" font-size="9.5" font-weight="600" letter-spacing="1">#MACHINE_LEARNING</text>
+                    <text x="190" y="300" fill="#585A62" font-family="Source Code Pro, monospace" font-size="9.5" font-weight="600" letter-spacing="1">#NLP</text>
+                    <text x="266" y="300" fill="#CE2D3D" font-family="Source Code Pro, monospace" font-size="9.5" font-weight="600" letter-spacing="1">#COMPUTER_VISION</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Core AI Capabilities (3-Column Grid) -->
+      <section id="infra-features" aria-labelledby="infra-features-heading" class="w-full bg-secondary-bg border-t border-border-subtle">
+        <div class="max-w-[1320px] mx-auto px-space-6 lg:px-page-margin py-space-16 lg:py-space-24 flex flex-col gap-space-12">
+
+          <div data-reveal class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-6 pb-space-8 border-b border-border-subtle is-visible">
+            <div class="flex flex-col gap-space-4 max-w-2xl">
+              <span class="font-label text-label-md uppercase text-secondary-accent" data-design-text-token="label-md">AI CAPABILITIES</span>
+              <h2 id="infra-features-heading" data-component-id="typography-display-lg" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-primary-text text-balance">
+                Custom AI Solutions Built for Exponential Growth.
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-secondary-text max-w-md text-pretty" data-design-text-token="body-md">
+              We build smart systems powered by machine learning, natural language processing, and computer vision tailored to your business goals.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-12 gap-grid-gutter">
+
+            <!-- Capability 1 (Featured Full-Width Split Bento): Machine Learning -->
+            <article data-reveal class="col-span-12 p-space-8 lg:p-space-10 bg-surface-elevated border border-border-subtle rounded-lg niso-card hover:border-secondary-accent grid grid-cols-12 gap-y-space-8 lg:gap-grid-gutter items-center is-visible">
+              <div class="col-span-12 lg:col-span-7 flex flex-col gap-space-6">
+                <div class="flex items-center gap-space-3">
+                  <div class="w-10 h-10 rounded-full bg-secondary-20/40 flex items-center justify-center text-secondary-accent shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">psychology</span>
+                  </div>
+                  <span class="font-label text-label-md uppercase text-secondary-accent" data-design-text-token="label-md">PREDICTIVE SYSTEMS</span>
+                </div>
+                <div class="flex flex-col gap-space-3">
+                  <h3 class="font-headline text-headline-lg text-primary-text" data-design-text-token="headline-lg">
+                    Machine Learning
+                  </h3>
+                  <p class="font-body text-body-md text-secondary-text text-pretty max-w-2xl" data-design-text-token="body-md">
+                    A branch of artificial intelligence based on the idea that systems can learn from data, identify patterns and make decisions with minimal human intervention—we build smart systems that make the best decisions with the machine learning technology.
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-space-2 pt-space-2">
+                  <span class="px-space-3 py-space-1 bg-secondary-bg border border-border-subtle rounded-full font-label text-label-sm text-secondary-text">Pattern Recognition</span>
+                  <span class="px-space-3 py-space-1 bg-secondary-bg border border-border-subtle rounded-full font-label text-label-sm text-secondary-text">Predictive Modeling</span>
+                  <span class="px-space-3 py-space-1 bg-secondary-bg border border-border-subtle rounded-full font-label text-label-sm text-secondary-text">Automated Decisions</span>
+                </div>
+              </div>
+
+              <!-- Visual Inset: Data -> Pattern -> Decision Flow -->
+              <div class="col-span-12 lg:col-span-5 bg-secondary-bg border border-border-subtle rounded-lg p-space-5">
+                <svg viewBox="0 0 380 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Machine learning data pattern recognition and decision pipeline" class="w-full h-auto block">
+                  <!-- Input Nodes -->
+                  <rect x="12" y="24" width="94" height="34" rx="8" fill="#FFFFFF" stroke="rgba(29, 32, 46, 0.14)" stroke-width="1.2"></rect>
+                  <text x="26" y="45" fill="#585A62" font-family="Source Code Pro, monospace" font-size="9.5" font-weight="600">RAW DATA</text>
+
+                  <rect x="12" y="83" width="94" height="34" rx="8" fill="#FFFFFF" stroke="rgba(29, 32, 46, 0.14)" stroke-width="1.2"></rect>
+                  <text x="26" y="104" fill="#585A62" font-family="Source Code Pro, monospace" font-size="9.5" font-weight="600">SIGNALS</text>
+
+                  <rect x="12" y="142" width="94" height="34" rx="8" fill="#FFFFFF" stroke="rgba(29, 32, 46, 0.14)" stroke-width="1.2"></rect>
+                  <text x="26" y="163" fill="#585A62" font-family="Source Code Pro, monospace" font-size="9.5" font-weight="600">HISTORY</text>
+
+                  <!-- Flow Lines -->
+                  <path d="M106 41 C138 41, 138 100, 160 100" stroke="#096BB8" stroke-width="1.5" class="infra-trace"></path>
+                  <path d="M106 100 L160 100" stroke="#096BB8" stroke-width="1.5" class="infra-trace"></path>
+                  <path d="M106 159 C138 159, 138 100, 160 100" stroke="#096BB8" stroke-width="1.5" class="infra-trace"></path>
+
+                  <!-- Center ML Engine -->
+                  <rect x="160" y="64" width="96" height="72" rx="12" fill="#1D202E" stroke="#096BB8" stroke-width="1.75"></rect>
+                  <text x="208" y="95" text-anchor="middle" fill="#D6ECFC" font-family="Source Code Pro, monospace" font-size="8.5" font-weight="600" letter-spacing="0.8">LEARNING</text>
+                  <text x="208" y="113" text-anchor="middle" fill="#FFFFFF" font-family="Bitter, serif" font-size="12" font-weight="700">Patterns</text>
+
+                  <!-- Output Flows -->
+                  <path d="M256 100 C278 100, 278 62, 294 62" stroke="#CE2D3D" stroke-width="1.5" class="infra-trace"></path>
+                  <path d="M256 100 C278 100, 278 138, 294 138" stroke="#096BB8" stroke-width="1.5" class="infra-trace"></path>
+
+                  <!-- Output Decision Cards -->
+                  <rect x="294" y="38" width="76" height="48" rx="8" fill="#FFFFFF" stroke="#CE2D3D" stroke-opacity="0.45" stroke-width="1.25"></rect>
+                  <text x="332" y="59" text-anchor="middle" fill="#CE2D3D" font-family="Source Code Pro, monospace" font-size="8" font-weight="600">PREDICT</text>
+                  <text x="332" y="74" text-anchor="middle" fill="#1D202E" font-family="Instrument Sans, sans-serif" font-size="10" font-weight="600">Forecast</text>
+
+                  <rect x="294" y="114" width="76" height="48" rx="8" fill="#FFFFFF" stroke="#096BB8" stroke-opacity="0.45" stroke-width="1.25"></rect>
+                  <text x="332" y="135" text-anchor="middle" fill="#096BB8" font-family="Source Code Pro, monospace" font-size="8" font-weight="600">ACT</text>
+                  <text x="332" y="150" text-anchor="middle" fill="#1D202E" font-family="Instrument Sans, sans-serif" font-size="10" font-weight="600">Decision</text>
+                </svg>
+              </div>
+            </article>
+
+            <!-- Capability 2 (7 cols): Natural Language Processing -->
+            <article data-reveal data-reveal-delay="80" class="col-span-12 lg:col-span-7 p-space-8 bg-surface-elevated border border-border-subtle rounded-lg niso-card hover:border-primary-accent flex flex-col justify-between gap-space-6 is-visible" style="animation-delay: 80ms;">
+              <div class="flex flex-col gap-space-5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md uppercase text-primary-accent" data-design-text-token="label-md">LANGUAGE &amp; SPEECH</span>
+                  <div class="w-11 h-11 rounded-full bg-primary-20/40 flex items-center justify-center text-primary-accent">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">graphic_eq</span>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-space-3">
+                  <h3 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">
+                    Natural Language Processing
+                  </h3>
+                  <p class="font-body text-body-md text-secondary-text text-pretty" data-design-text-token="body-md">
+                    NLP helps computers communicate with humans in their own language and scales other language-related tasks. NLP makes it possible for computers to read the text, hear speech, interpret it, measure sentiment, and determine which parts are important. We build real-time speech recognition and conversational AI software solutions that drive user experience way forward.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Visual Inset: Speech & Sentiment Analyzer -->
+              <div class="bg-secondary-bg border border-border-subtle rounded-lg p-space-5 flex flex-col gap-space-4">
+                
+                <div class="flex items-center gap-space-3 bg-surface-elevated border border-border-subtle rounded-md px-space-4 py-space-3">
+                  <span class="material-symbols-outlined text-[18px] text-primary-accent shrink-0 infra-pulse" aria-hidden="true">mic</span>
+                  <svg viewBox="0 0 260 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="w-full h-7">
+                    <rect x="4" y="10" width="4" height="8" rx="2" fill="#CE2D3D" class="ai-wave-bar" style="animation-delay: 0ms"></rect>
+                    <rect x="14" y="6" width="4" height="16" rx="2" fill="#CE2D3D" class="ai-wave-bar" style="animation-delay: 110ms"></rect>
+                    <rect x="24" y="3" width="4" height="22" rx="2" fill="#CE2D3D" class="ai-wave-bar" style="animation-delay: 220ms"></rect>
+                    <rect x="34" y="8" width="4" height="12" rx="2" fill="#096BB8" class="ai-wave-bar" style="animation-delay: 330ms"></rect>
+                    <rect x="44" y="5" width="4" height="18" rx="2" fill="#096BB8" class="ai-wave-bar" style="animation-delay: 440ms"></rect>
+                    <rect x="54" y="11" width="4" height="6" rx="2" fill="#1D202E" fill-opacity="0.25" class="ai-wave-bar" style="animation-delay: 550ms"></rect>
+                    <rect x="64" y="7" width="4" height="14" rx="2" fill="#CE2D3D" class="ai-wave-bar" style="animation-delay: 160ms"></rect>
+                    <rect x="74" y="2" width="4" height="24" rx="2" fill="#CE2D3D" class="ai-wave-bar" style="animation-delay: 270ms"></rect>
+                    <rect x="84" y="6" width="4" height="16" rx="2" fill="#096BB8" class="ai-wave-bar" style="animation-delay: 380ms"></rect>
+                    <rect x="94" y="9" width="4" height="10" rx="2" fill="#1D202E" fill-opacity="0.25" class="ai-wave-bar" style="animation-delay: 490ms"></rect>
+                    <rect x="104" y="4" width="4" height="20" rx="2" fill="#CE2D3D" class="ai-wave-bar" style="animation-delay: 600ms"></rect>
+                    <rect x="114" y="8" width="4" height="12" rx="2" fill="#096BB8" class="ai-wave-bar" style="animation-delay: 90ms"></rect>
+                    <rect x="124" y="5" width="4" height="18" rx="2" fill="#096BB8" class="ai-wave-bar" style="animation-delay: 200ms"></rect>
+                    <rect x="134" y="10" width="4" height="8" rx="2" fill="#1D202E" fill-opacity="0.25" class="ai-wave-bar" style="animation-delay: 310ms"></rect>
+                    <rect x="144" y="6" width="4" height="16" rx="2" fill="#CE2D3D" class="ai-wave-bar" style="animation-delay: 420ms"></rect>
+                    <rect x="154" y="3" width="4" height="22" rx="2" fill="#CE2D3D" class="ai-wave-bar" style="animation-delay: 530ms"></rect>
+                    <rect x="164" y="9" width="4" height="10" rx="2" fill="#096BB8" class="ai-wave-bar" style="animation-delay: 140ms"></rect>
+                    <rect x="174" y="7" width="4" height="14" rx="2" fill="#096BB8" class="ai-wave-bar" style="animation-delay: 250ms"></rect>
+                    <rect x="184" y="11" width="4" height="6" rx="2" fill="#1D202E" fill-opacity="0.25" class="ai-wave-bar" style="animation-delay: 360ms"></rect>
+                    <rect x="194" y="5" width="4" height="18" rx="2" fill="#CE2D3D" class="ai-wave-bar" style="animation-delay: 470ms"></rect>
+                    <rect x="204" y="8" width="4" height="12" rx="2" fill="#096BB8" class="ai-wave-bar" style="animation-delay: 580ms"></rect>
+                    <rect x="214" y="10" width="4" height="8" rx="2" fill="#1D202E" fill-opacity="0.25" class="ai-wave-bar" style="animation-delay: 70ms"></rect>
+                    <rect x="224" y="6" width="4" height="16" rx="2" fill="#CE2D3D" class="ai-wave-bar" style="animation-delay: 180ms"></rect>
+                    <rect x="234" y="9" width="4" height="10" rx="2" fill="#096BB8" class="ai-wave-bar" style="animation-delay: 290ms"></rect>
+                    <rect x="244" y="11" width="4" height="6" rx="2" fill="#1D202E" fill-opacity="0.25" class="ai-wave-bar" style="animation-delay: 400ms"></rect>
+                  </svg>
+                </div>
+                
+              </div>
+            </article>
+
+            <!-- Capability 3 (5 cols): Computer Vision -->
+            <article data-reveal data-reveal-delay="160" class="col-span-12 lg:col-span-5 p-space-8 bg-surface-elevated border border-border-subtle rounded-lg niso-card hover:border-secondary-accent flex flex-col justify-between gap-space-6 is-visible" style="animation-delay: 160ms;">
+              <div class="flex flex-col gap-space-5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md uppercase text-secondary-accent" data-design-text-token="label-md">VISUAL INTELLIGENCE</span>
+                  <div class="w-11 h-11 rounded-full bg-secondary-20/40 flex items-center justify-center text-secondary-accent">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">center_focus_strong</span>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-space-3">
+                  <h3 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">
+                    Computer Vision
+                  </h3>
+                  <p class="font-body text-body-md text-secondary-text text-pretty" data-design-text-token="body-md">
+                    From biometric authentication to CCTV monitoring and live video analysis, we develop sophisticated solutions that accurately recognize and interpret visual information.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Visual Inset: Object & Biometric Detection Frame -->
+              <div class="bg-secondary-bg border border-border-subtle rounded-lg p-space-5 flex flex-col gap-space-4">
+                <svg viewBox="0 0 280 112" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Computer vision biometric and live video bounding box detection" class="w-full h-auto block">
+                  <defs>
+                    <clipPath id="cv-viewport-clip">
+                      <rect x="4" y="4" width="272" height="104" rx="8"></rect>
+                    </clipPath>
+                    <linearGradient id="cv-scan-grad" x1="0" y1="0" x2="280" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop offset="0" stop-color="#096BB8" stop-opacity="0"></stop>
+                      <stop offset="0.5" stop-color="#D6ECFC" stop-opacity="0.9"></stop>
+                      <stop offset="1" stop-color="#CE2D3D" stop-opacity="0"></stop>
+                    </linearGradient>
+                  </defs>
+                  <rect x="4" y="4" width="272" height="104" rx="8" fill="#1D202E"></rect>
+                  <!-- Subtle grid -->
+                  <line x1="70" y1="4" x2="70" y2="108" stroke="rgba(255,255,255,0.06)" stroke-width="1"></line>
+                  <line x1="140" y1="4" x2="140" y2="108" stroke="rgba(255,255,255,0.06)" stroke-width="1"></line>
+                  <line x1="210" y1="4" x2="210" y2="108" stroke="rgba(255,255,255,0.06)" stroke-width="1"></line>
+                  <line x1="4" y1="56" x2="276" y2="56" stroke="rgba(255,255,255,0.06)" stroke-width="1"></line>
+
+                  <!-- Animated Scanner Sweep -->
+                  <g clip-path="url(#cv-viewport-clip)">
+                    <rect x="4" y="0" width="272" height="2" fill="url(#cv-scan-grad)" class="ai-scan-line"></rect>
+                  </g>
+
+                  <!-- Primary Detection Box -->
+                  <rect x="28" y="22" width="106" height="68" rx="4" stroke="#096BB8" stroke-width="1.5" class="infra-trace"></rect>
+                  <path d="M28 34 V22 H40 M122 22 H134 V34 M28 78 V90 H40 M122 90 H134 V78" stroke="#D6ECFC" stroke-width="2" stroke-linecap="round"></path>
+                  <rect x="28" y="13" width="68" height="14" rx="3" fill="#096BB8"></rect>
+                  <text x="34" y="23" fill="#FFFFFF" font-family="Source Code Pro, monospace" font-size="8" font-weight="600">BIOMETRIC ID</text>
+
+                  <!-- Secondary Video Analysis Box -->
+                  <rect x="160" y="32" width="90" height="54" rx="4" stroke="#CE2D3D" stroke-width="1.5"></rect>
+                  <rect x="160" y="22" width="62" height="14" rx="3" fill="#CE2D3D"></rect>
+                  <text x="166" y="32" fill="#FFFFFF" font-family="Source Code Pro, monospace" font-size="8" font-weight="600">LIVE VIDEO</text>
+                  <circle cx="205" cy="59" r="10" stroke="#FCDADF" stroke-width="1.5" class="ai-reticle"></circle>
+                  <circle cx="205" cy="59" r="3" fill="#CE2D3D" class="infra-pulse"></circle>
+                </svg>
+
+                
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Dark Contrast Band: How The Service Works (5 Steps) -->
+      <section aria-labelledby="ai-process-heading" class="w-full bg-dark-surface text-on-dark-surface">
+        <div class="max-w-[1320px] mx-auto px-space-6 lg:px-page-margin py-space-16 lg:py-space-24 flex flex-col gap-space-12">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-6 pb-space-8 border-b border-white/10">
+            <div class="flex flex-col gap-space-4 max-w-2xl">
+              <span class="font-label text-label-md uppercase text-secondary-20">HOW THE SERVICE WORKS</span>
+              <h2 id="ai-process-heading" class="font-display text-display-lg-mobile lg:text-display-lg text-on-dark-surface text-balance">
+                From Data Discovery to Full Deployment.
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-on-dark-muted max-w-md text-pretty">
+              A disciplined five-stage workflow covering data governance, privacy compliance, custom model training, and secure production delivery.
+            </p>
+          </div>
+
+          <div class="ai-process-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-4">
+            <div class="ai-process-step p-space-6 rounded-lg bg-dark-surface-elevated border border-white/10 flex flex-col gap-space-3">
+              <div class="w-9 h-9 rounded-full bg-secondary-20/15 flex items-center justify-center text-secondary-20">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-on-dark-surface">Discover</h3>
+              <p class="font-body text-body-sm text-on-dark-muted text-pretty">
+                We help you identify where to deploy Machine Learning most profitably, based on the data you have, the improvements that would make the most difference to you, and the data governance restrictions that may apply.
+              </p>
+            </div>
+
+            <div class="ai-process-step p-space-6 rounded-lg bg-dark-surface-elevated border border-white/10 flex flex-col gap-space-3">
+              <div class="w-9 h-9 rounded-full bg-primary-20/15 flex items-center justify-center text-primary-20">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-on-dark-surface">Prepare</h3>
+              <p class="font-body text-body-sm text-on-dark-muted text-pretty">
+                We will collect, cleanse and categorize your data so it is ready for deployment and is compliant with data privacy and industry regulations.
+              </p>
+            </div>
+
+            <div class="ai-process-step p-space-6 rounded-lg bg-dark-surface-elevated border border-white/10 flex flex-col gap-space-3">
+              <div class="w-9 h-9 rounded-full bg-secondary-20/15 flex items-center justify-center text-secondary-20">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">model_training</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-on-dark-surface">Build</h3>
+              <p class="font-body text-body-sm text-on-dark-muted text-pretty">
+                We will build you a personalized machine learning model, specific to your business and goals, that is useful, strong and fast.
+              </p>
+            </div>
+
+            <div class="ai-process-step p-space-6 rounded-lg bg-dark-surface-elevated border border-white/10 flex flex-col gap-space-3">
+              <div class="w-9 h-9 rounded-full bg-primary-20/15 flex items-center justify-center text-primary-20">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rocket_launch</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-on-dark-surface">Deploy</h3>
+              <p class="font-body text-body-sm text-on-dark-muted text-pretty">
+                We will do all the processes involved in getting new software or hardware up and running properly in its environment, including installation, configuration, running, testing, and making necessary changes in a fast, and highly secure way.
+              </p>
+            </div>
+
+            <div class="ai-process-step p-space-6 rounded-lg bg-dark-surface-elevated border border-white/10 flex flex-col gap-space-3">
+              <div class="w-9 h-9 rounded-full bg-secondary-20/15 flex items-center justify-center text-secondary-20">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-on-dark-surface">Deliver</h3>
+              <p class="font-body text-body-sm text-on-dark-muted text-pretty">
+                And in the end, we will do all the Processes Capabilities associated with delivering Technologies, from inception through to full deployment and use.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Conversion CTA Section -->
+      <section aria-labelledby="infra-cta-heading" class="w-full bg-primary-bg niso-cta-wash border-t border-border-subtle">
+        <div class="max-w-[1320px] mx-auto px-space-6 lg:px-page-margin py-space-16 lg:py-space-24">
+          <div data-reveal class="p-space-8 lg:p-space-16 bg-surface-elevated border border-border-subtle rounded-lg niso-card flex flex-col lg:flex-row lg:items-center justify-between gap-space-8">
+            <div class="flex flex-col gap-space-4 max-w-2xl">
+              <span class="font-label text-label-md uppercase text-secondary-accent" data-design-text-token="label-md">HAVE A PROJECT?</span>
+              <h2 id="infra-cta-heading" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-primary-text text-balance">
+                Send us an email so our specialists can contact you at the appointed time
+              </h2>
+              <p class="font-body text-body-md text-secondary-text text-pretty" data-design-text-token="body-md">
+                Send an email for request Niso Dynamic AI services—our specialists will connect with you to discuss your data, goals, and implementation roadmap.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-space-4 shrink-0">
+              <a href="../contact-us/ContactUs.html#inquiry-form" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-space-2 px-space-8 py-space-4 bg-primary-accent text-on-primary-accent rounded-xs font-title text-label-lg hover:bg-primary-accent-hover hover:-translate-y-0.5 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent transition-all duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Get in touch</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="../enterprise-solutions/EnterpriseSolutions.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-space-6 py-space-4 bg-surface-elevated text-primary-text border border-border-strong rounded-xs font-title text-label-lg hover:border-primary-accent hover:text-primary-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Enterprise Solutions</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 5. Editorial Footer -->
+    <footer class="w-full bg-dark-surface text-on-dark-surface border-t border-white/10">
+      <div class="max-w-[1320px] mx-auto px-space-6 lg:px-page-margin pt-space-16 pb-space-12">
+        <div class="grid grid-cols-12 gap-y-space-12 lg:gap-grid-gutter pb-space-16 border-b border-white/10">
+
+          <div class="col-span-12 lg:col-span-4 flex flex-col gap-space-6 lg:pr-space-6">
+            <a href="../homepage/Homepage.html" class="inline-flex items-center gap-space-3 group whitespace-nowrap shrink-0 w-fit focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-20 rounded-xs">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAA3NCSVQICAjb4U/gAAAAM1BMVEVHcEyPj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+6FGtcAAAAEHRSTlMAB/Xnwpsh1BSIrjJhUEF1iXT2QwAAAKR6VFh0UmF3IHByb2ZpbGUgdHlwZSBBUFAxAAAYlX1OQQrDMAy75xV9gmI7TvKcMNJRGNvo/w+zlxRaGJOI7QgjOdz7s+/bbXnvr3V79LA4omiQKpUagIIBBiIherc6MDtHm8iGPP80utaSIae9hguSbShrzPa+gu+iDh85YpmMgB9z8pLDhH/rhCZ+E009X6Oh5qnJ0pMxGomzZRVWn5UZ/+kIH9WuQKr32C+BAAADiElEQVRYhd1XR6LjIAwNvYPvf9pBEgIcO212M9r8H1B5qsiPx39MvoSogWIo9mfpFNyxk4pF/CCez9JDh/kWR1Y34kjxGxXpzjqTDB8dCfKNfCeX3op7vfOaXFOqNYf9VOZ38Jf3Lu/++hKXivBSvk74ul4u7XLOfJJX5fbexvcYEssb/wpiYZa7OFj1fFmNVvKQSptZhZPp6qIY6ZfjSoS9nCRXoR9s6oLSDM6R5vZcjdKIk4bnQJYTNC4HqY0xejiu0smLc0EJtftP5SBDGq4nwjNKaNjSdw4QLkpn2L0UTS795hpHSygdWsR0Krq2tVQKn3VTyKsLhF0nXjsw70ciaBAIPYPfiH3VuicAEX9olkfUyqljdDFqiFvE2lTQtrhm4LfErgsCKR299gMbogzk8VTgFgBUXlB+69ssMT6ZPbdnHzz9LAwGNEVMuw/aaUhHD6wZluwyyT2XqWgwBYpYCjqUKTayzQP2nKLOTWlWVtIA4ICvzTpuAKmfCzn48imRcakLBKwcSmzjBawnRAaJEDMI6qSg8b8W/jRiZooAqpABSJagY7G7MBV4kK0c6YMDhEozJ5LQ+T2IkXVZUlB2Bf3QgJOFY692BVRY0o8gZkAaHsJoLZ8VTAQnBcOYFlQHsnThI6KrYcgr8C5TYtLFha4BFToAl3rsunA/iX5WDBhXYHq4OGpPzlJ9CHqPVei3qXNF34cS1CIFuDdhhsyCPsxdxePVDFjfDXW4LOABUKW7IS0p6INSYGlBiMzqpssDY3F0qYwPQOvCDoOgLSABAIaTQDVy8zoIaF2Q6GOxdbbsjalksdLgAj1Y0sfzXJ3RkDjQ+vAtXpGXIpI1zVapS9SLXcFqTKWV0lYIP062PMRobDpOzT318MEDVXpx9kDiiASw2NxYRaNI36wa4aAMVNDVJ5tgeTLqbpJ41eCEl73hvRV80stDrAgc9zsAU4T2DJOJNi8s9vMj8pJ64UjvJb3VY78h+/yMXx/4M6UDS+lw2o2eHBveWFPiB3mqPbv62VU+5u74RP25KnOuqnyaXp8dIN4Os2jYF+sQF7xmvd70NrI0pPYT3oLjd5u7fmq3zBHRX27+7dQuaY75b+Vhbk2sdb0SX+IHggC2ZFM22872eeFfFI4Lvd3VL2Qv8vrHry/9bP6XDy+gtH++yPC5fC801/NDtb8Qf8BnhpNSxfb+S+kfpz+RoVUGBWnPXwAAAABJRU5ErkJggg==" alt="NISO DYNAMIC logo" class="w-7 h-7 object-contain shrink-0 brightness-125">
+              <span class="font-display font-bold text-title-md tracking-tight text-on-dark-surface group-hover:text-primary-20 transition-colors duration-state-change ease-state-change">NISO DYNAMIC</span>
+            </a>
+            <p class="font-body text-body-md text-on-dark-muted max-w-sm text-pretty" data-design-text-token="body-md">
+              Niso, one company with everything you need to implement your ideas in the realm of technology and software.
+            </p>
+            <div class="flex items-center gap-space-4 pt-space-2">
+              <a href="https://instagram.com/nisodynamic" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-on-dark-muted hover:text-primary-20 transition-colors duration-state-change ease-state-change">Instagram</a>
+              <span class="text-white/25" aria-hidden="true">/</span>
+              <a href="https://facebook.com/nisodynamic" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-on-dark-muted hover:text-primary-20 transition-colors duration-state-change ease-state-change">Facebook</a>
+              <span class="text-white/25" aria-hidden="true">/</span>
+              <a href="https://linkedin.com/company/nisodynamic" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-on-dark-muted hover:text-primary-20 transition-colors duration-state-change ease-state-change">LinkedIn</a>
+            </div>
+          </div>
+
+          <div class="col-span-6 sm:col-span-4 lg:col-span-2 flex flex-col gap-space-4">
+            <h3 class="font-label text-label-md uppercase text-primary-20">Company</h3>
+            <ul class="flex flex-col gap-space-3">
+              <li><a href="../homepage/Homepage.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change">Home</a></li>
+              <li><a href="../portfolio/Portfolio.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change">Portfolio</a></li>
+              <li><a href="../about-us/AboutUs.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change">About Us</a></li>
+              <li><a href="../contact-us/ContactUs.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div class="col-span-6 sm:col-span-4 lg:col-span-3 flex flex-col gap-space-4">
+            <h3 class="font-label text-label-md uppercase text-primary-20">Services</h3>
+            <ul class="flex flex-col gap-space-3">
+              <li><a href="../design-brand-strategy/DesignBrandStrategy.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change">Design &amp; Brand Strategy</a></li>
+              <li><a href="../development-engineering/DevelopmentEngineering.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change">Development</a></li>
+              <li><a href="Infrastructure.html" class="font-body text-body-sm text-on-dark-surface transition-colors duration-state-change ease-state-change">Infrastructure</a></li>
+              <li><a href="../ai-data-mining/AIDataMining.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change">AI &amp; Data Mining</a></li>
+              <li><a href="../enterprise-solutions/EnterpriseSolutions.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change">Enterprise Solutions</a></li>
+            </ul>
+          </div>
+
+          <div class="col-span-12 sm:col-span-4 lg:col-span-3 flex flex-col gap-space-4">
+            <h3 class="font-label text-label-md uppercase text-primary-20">Contact</h3>
+            <div class="flex flex-col gap-space-3">
+              <div class="flex flex-col gap-space-1">
+                <span class="font-label text-label-sm uppercase text-on-dark-subtle">E-mail</span>
+                <a href="mailto:support@nisodynamic.com" class="font-body text-body-sm text-on-dark-surface hover:text-primary-20 transition-colors duration-state-change ease-state-change">
+                  support@nisodynamic.com
+                </a>
+              </div>
+              <a href="../contact-us/ContactUs.html" class="inline-flex items-center gap-space-1 font-title text-label-lg text-primary-20 hover:text-white transition-colors duration-state-change ease-state-change w-fit pt-space-2">
+                <span>Contact Page</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="pt-space-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-4">
+          <p class="font-body text-body-sm text-on-dark-subtle">
+            Copyright © 2026 Niso Dynamic. All rights reserved.
+          </p>
+          <div class="flex items-center gap-space-6">
+            <a href="../contact-us/ContactUs.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change">Privacy Policy</a>
+            <a href="../contact-us/ContactUs.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change">Terms of Use</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Back to Top Button -->
+  <button id="niso-back-to-top" type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:&#39;smooth&#39;})" class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-xs bg-surface-elevated border border-border-strong text-primary-text hover:text-primary-accent hover:border-primary-accent flex items-center justify-center transition-all duration-200 shadow-lg opacity-100">
+    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_upward</span>
+  </button>
+
+  <script>
+    (function () {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var targets = document.querySelectorAll('[data-reveal]');
+      if (!targets.length || prefersReduced || !('IntersectionObserver' in window)) {
+        for (var i = 0; i < targets.length; i++) targets[i].classList.add('is-visible');
+      } else {
+        var revealEl = function (el) {
+          var delay = el.getAttribute('data-reveal-delay');
+          if (delay) el.style.animationDelay = delay + 'ms';
+          el.classList.add('is-visible');
+        };
+        var io = new IntersectionObserver(function (entries) {
+          for (var j = 0; j < entries.length; j++) {
+            if (entries[j].isIntersecting) {
+              revealEl(entries[j].target);
+              io.unobserve(entries[j].target);
+            }
+          }
+        }, { threshold: 0.08, rootMargin: '0px 0px -24% 0px' });
+        var armed = false;
+        var armScrollReveal = function () {
+          if (armed) return;
+          armed = true;
+          document.documentElement.classList.add('niso-scroll-ready');
+          for (var k = 0; k < targets.length; k++) {
+            var rect = targets[k].getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.72 && rect.bottom > 80) {
+              revealEl(targets[k]);
+            } else {
+              io.observe(targets[k]);
+            }
+          }
+        };
+        window.addEventListener('scroll', armScrollReveal, { once: true, passive: true });
+      }
+
+      var bar = document.getElementById('niso-scroll-progress');
+      var btn = document.getElementById('niso-back-to-top');
+      var hdr = document.getElementById('niso-header');
+      function onScroll() {
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var y = window.scrollY || window.pageYOffset || 0;
+        if (hdr) {
+          hdr.classList.toggle('is-scrolled', y > 24);
+        }
+        if (bar && docH > 0) {
+          bar.style.width = Math.min(100, Math.max(0, (y / docH) * 100)).toFixed(2) + '%';
+        }
+        if (btn) {
+          if (y > 420) {
+            btn.classList.remove('opacity-0', 'pointer-events-none');
+            btn.classList.add('opacity-100');
+          } else {
+            btn.classList.add('opacity-0', 'pointer-events-none');
+            btn.classList.remove('opacity-100');
+          }
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+
+  <!-- Global Magnetic Cursor -->
+  <style>
+    @media (hover: hover) and (pointer: fine) {
+      html.niso-magnetic-active,
+      html.niso-magnetic-active body,
+      html.niso-magnetic-active a,
+      html.niso-magnetic-active button,
+      html.niso-magnetic-active [role="button"],
+      html.niso-magnetic-active .niso-card {
+        cursor: none !important;
+      }
+      html.niso-magnetic-active input,
+      html.niso-magnetic-active textarea,
+      html.niso-magnetic-active select {
+        cursor: text !important;
+      }
+    }
+    #niso-global-cursor-ring {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(29, 32, 46, 0.42);
+      background-color: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+      transition:
+        width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        height 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 200ms ease,
+        background-color 200ms ease,
+        opacity 180ms ease;
+      will-change: transform, width, height;
+    }
+    #niso-global-cursor-ring.is-on-dark {
+      border-color: rgba(255, 255, 255, 0.48);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    #niso-global-cursor-ring.is-snapped-coral {
+      border-color: #CE2D3D;
+      background-color: rgba(206, 45, 61, 0.09);
+    }
+    #niso-global-cursor-ring.is-snapped-blue {
+      border-color: #096BB8;
+      background-color: rgba(9, 107, 184, 0.09);
+    }
+    #niso-global-cursor-ring.is-badge {
+      width: 68px;
+      height: 68px;
+      border-color: #1D202E;
+      background-color: #1D202E;
+      color: #FFFFFF;
+    }
+    #niso-global-cursor-dot {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: #CE2D3D;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+      transition: opacity 180ms ease, background-color 180ms ease;
+      will-change: transform;
+    }
+    #niso-global-cursor-dot.is-snapped {
+      opacity: 0.25 !important;
+    }
+    .niso-magnet-transition {
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+      #niso-global-cursor-ring, #niso-global-cursor-dot { display: none !important; }
+    }
+  </style>
+  <div id="niso-global-cursor-ring" aria-hidden="true" style="transform: translate3d(1006.1px, 611.9px, 0px) translate(-50%, -50%); opacity: 1;">
+    <span id="niso-global-cursor-label" class="font-label text-label-sm uppercase tracking-wider opacity-0 transition-opacity duration-200" style="opacity: 0;">OPEN</span>
+  </div>
+  <div id="niso-global-cursor-dot" aria-hidden="true" style="transform: translate3d(1010.5px, 615px, 0px) translate(-50%, -50%); opacity: 1;"></div>
+  <script>
+    (function () {
+      if (window.__nisoMagneticCursorInit) return;
+      window.__nisoMagneticCursorInit = true;
+      var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!finePointer || reducedMotion) return;
+
+      var ring = document.getElementById('niso-global-cursor-ring');
+      var dot = document.getElementById('niso-global-cursor-dot');
+      var label = document.getElementById('niso-global-cursor-label');
+      if (!ring || !dot) return;
+
+      var px = -100, py = -100, rx = -100, ry = -100;
+      var started = false;
+      var activeTarget = null;
+      var activeMode = '';
+
+      function clearSnap() {
+        ring.style.width = '';
+        ring.style.height = '';
+        ring.style.borderRadius = '';
+        ring.classList.remove('is-snapped-coral', 'is-snapped-blue', 'is-badge');
+        dot.classList.remove('is-snapped');
+        if (label) label.style.opacity = '0';
+      }
+
+      function findTarget(node) {
+        if (!node || node === document.body) return null;
+        var el = node.closest('a[href], button:not([disabled]), [role="button"], [onclick], [data-magnetic]');
+        if (!el || el.getAttribute('aria-disabled') === 'true') return null;
+        return el;
+      }
+
+      function isInputLike(node) {
+        return !!(node && node.closest && node.closest('input, textarea, select, [contenteditable="true"]'));
+      }
+
+      document.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        px = e.clientX;
+        py = e.clientY;
+        if (!started) {
+          started = true;
+          rx = px;
+          ry = py;
+          document.documentElement.classList.add('niso-magnetic-active');
+        }
+        dot.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0) translate(-50%,-50%)';
+
+        if (isInputLike(e.target)) {
+          ring.style.opacity = '0';
+          dot.style.opacity = '0';
+          return;
+        }
+        ring.style.opacity = '1';
+        dot.style.opacity = '1';
+
+        var onDark = !!(e.target && e.target.closest && e.target.closest('footer, .bg-dark-surface, .bg-dark-surface-deep, .bg-dark-surface-elevated'));
+        ring.classList.toggle('is-on-dark', onDark);
+
+        var t = findTarget(e.target);
+        if (t !== activeTarget) {
+          if (activeTarget && activeMode === 'pull') {
+            activeTarget.style.transform = '';
+          }
+          clearSnap();
+          activeTarget = t;
+          activeMode = '';
+
+          if (activeTarget) {
+            var rect = activeTarget.getBoundingClientRect();
+            if (rect.width > 280 && rect.height > 84) {
+              if (rect.width < 900 && rect.height < 640) {
+                activeMode = 'badge';
+                ring.classList.add('is-badge');
+                dot.classList.add('is-snapped');
+                if (label) label.style.opacity = '1';
+              }
+            } else if (rect.width > 0 && rect.height > 0 && rect.width <= 280 && rect.height <= 84) {
+              activeMode = 'pull';
+              activeTarget.classList.add('niso-magnet-transition');
+              var cs = window.getComputedStyle(activeTarget);
+              var pad = 8;
+              ring.style.width = Math.round(rect.width + pad * 2) + 'px';
+              ring.style.height = Math.round(rect.height + pad * 2) + 'px';
+              ring.style.borderRadius = cs.borderRadius;
+              var isBlue = activeTarget.className.indexOf('secondary-accent') !== -1 || activeTarget.getAttribute('data-magnet-tone') === 'blue';
+              ring.classList.add(isBlue ? 'is-snapped-blue' : 'is-snapped-coral');
+              dot.classList.add('is-snapped');
+            }
+          }
+        }
+
+        if (activeTarget && activeMode === 'pull') {
+          var r = activeTarget.getBoundingClientRect();
+          var dx = Math.max(-12, Math.min(12, (px - (r.left + r.width * 0.5)) * 0.32));
+          var dy = Math.max(-10, Math.min(10, (py - (r.top + r.height * 0.5)) * 0.32));
+          activeTarget.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
+        }
+      }, { passive: true });
+
+      document.addEventListener('pointerleave', function () {
+        ring.style.opacity = '0';
+        dot.style.opacity = '0';
+        if (activeTarget && activeMode === 'pull') activeTarget.style.transform = '';
+        activeTarget = null;
+        clearSnap();
+      });
+
+      function tick() {
+        var tx = px, ty = py;
+        if (activeTarget && activeMode === 'pull') {
+          var r = activeTarget.getBoundingClientRect();
+          tx = r.left + r.width * 0.5;
+          ty = r.top + r.height * 0.5;
+        }
+        rx += (tx - rx) * 0.18;
+        ry += (ty - ry) * 0.18;
+        ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0) translate(-50%,-50%)';
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>

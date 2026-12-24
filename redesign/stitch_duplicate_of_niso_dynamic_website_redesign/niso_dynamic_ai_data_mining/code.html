@@ -1,0 +1,1626 @@
+<!DOCTYPE html><html lang="en" class="niso-magnetic-active niso-scroll-ready"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NISO DYNAMIC — AI &amp; Data Mining</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-bg': '#FFFFFF',
+        'secondary-bg': '#F8F7F7',
+        'primary-text': '#1D202E',
+        'secondary-text': '#585A62',
+        'primary-accent': '#CE2D3D',
+        'on-primary-accent': '#FFFFFF',
+        'primary-accent-hover': '#B52230',
+        'on-primary-accent-hover': '#FFFFFF',
+        'secondary-accent': '#096BB8',
+        'on-secondary-accent': '#FFFFFF',
+        'surface-elevated': '#FFFFFF',
+        'on-surface-elevated': '#1D202E',
+        'dark-surface': '#1D202E',
+        'on-dark-surface': '#FFFFFF',
+        'dark-surface-elevated': '#262A3C',
+        'dark-surface-deep': '#141620',
+        'on-dark-muted': '#D1D5E0',
+        'on-dark-subtle': '#9CA0AC',
+        'warm-highlight': '#F15663',
+        'warm-highlight-soft': '#FDE8EA',
+        'border-subtle': 'rgba(29, 32, 46, 0.08)',
+        'border-strong': 'rgba(29, 32, 46, 0.16)',
+        'muted-ink': '#6B6F7D',
+        'primary-20': '#FCDADF',
+        'primary-40': '#F15663',
+        'primary-80': '#8F1D27',
+        'secondary-20': '#D6ECFC',
+        'secondary-90': '#0D3B66',
+        'error': '#DC3545',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '10px',
+        'sm': '14px',
+        'DEFAULT': '16px',
+        'md': '18px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-12': '48px',
+        'space-16': '64px',
+        'space-24': '96px',
+        'space-32': '128px',
+        'grid-gutter': '24px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Bitter"', 'sans-serif'],
+        'headline': ['"Bitter"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-xl-mobile': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    html, body {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FFFFFF; }
+    ::-webkit-scrollbar-thumb { background: rgba(29, 32, 46, 0.18); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D93847; }
+
+    .niso-hero-wash {
+      background-image:
+        radial-gradient(ellipse 65% 55% at 15% 0%, rgba(214, 236, 252, 0.42), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 88% 18%, rgba(252, 218, 223, 0.45), transparent 68%);
+    }
+
+    .niso-cta-wash {
+      background-image:
+        radial-gradient(ellipse 70% 80% at 90% 15%, rgba(214, 236, 252, 0.55), transparent 65%),
+        radial-gradient(ellipse 55% 65% at 10% 90%, rgba(252, 218, 223, 0.55), transparent 65%);
+    }
+
+    @keyframes ai-path-flow {
+      to { stroke-dashoffset: -26; }
+    }
+    @keyframes ai-node-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); }
+    }
+    @keyframes ai-scan-sweep {
+      0% { transform: translateX(-100%); opacity: 0; }
+      20% { opacity: 0.7; }
+      80% { opacity: 0.7; }
+      100% { transform: translateX(420%); opacity: 0; }
+    }
+    .ai-trace {
+      stroke-dasharray: 6 7;
+      animation: ai-path-flow 2.4s linear infinite;
+    }
+    .ai-trace-alt {
+      stroke-dasharray: 5 6;
+      animation: ai-path-flow 3.0s linear infinite;
+    }
+    .ai-pulse-node {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ai-node-pulse 2.4s ease-in-out infinite;
+    }
+    .ai-scan-bar {
+      animation: ai-scan-sweep 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .ai-mode-tab {
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+    .ai-mode-tab.is-active {
+      background-color: #CE2D3D;
+      color: #FFFFFF;
+      border-color: #CE2D3D;
+    }
+    .ai-mode-panel {
+      display: none;
+    }
+    .ai-mode-panel.is-active {
+      display: flex;
+      animation: reveal-up 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .ai-pipeline-card {
+      transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1), opacity 400ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms ease, box-shadow 460ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+    .ai-pipeline-card.is-visible {
+      animation: none !important;
+    }
+    .ai-pipeline-grid:has(.ai-pipeline-card:hover) .ai-pipeline-card:not(:hover) {
+      opacity: 0.56;
+    }
+    .ai-pipeline-grid .ai-pipeline-card:hover {
+      transform: scale(1.018);
+      box-shadow: 0 22px 44px -14px rgba(0, 0, 0, 0.48);
+      z-index: 2;
+    }
+
+    .ai-roi-card {
+      box-shadow: 0 1px 2px rgba(29, 32, 46, 0.04), 0 12px 32px -12px rgba(29, 32, 46, 0.08);
+      transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms ease, box-shadow 380ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+    .ai-roi-card.is-visible {
+      animation: none !important;
+    }
+    .ai-roi-grid:has(.ai-roi-card:hover) .ai-roi-card:not(:hover) {
+      opacity: 0.58;
+    }
+    .ai-roi-grid .ai-roi-card:hover {
+      transform: scale(1.015);
+      border-color: rgba(206, 45, 61, 0.28);
+      box-shadow: 0 22px 46px -14px rgba(29, 32, 46, 0.14);
+      z-index: 2;
+    }
+    .ai-roi-card .ai-roi-icon {
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ai-roi-card:hover .ai-roi-icon {
+      transform: scale(1.14) rotate(-6deg);
+    }
+    .ai-roi-card .ai-roi-metric {
+      display: inline-block;
+      transform-origin: left center;
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ai-roi-card:hover .ai-roi-metric {
+      transform: scale(1.06);
+    }
+
+    @keyframes reveal-up {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    html.niso-scroll-ready [data-reveal]:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    html.niso-scroll-ready [data-reveal].is-visible {
+      animation: reveal-up 780ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .niso-card {
+      box-shadow: 0 1px 2px rgba(29, 32, 46, 0.04), 0 12px 32px -12px rgba(29, 32, 46, 0.08);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease, border-color 220ms ease;
+    }
+    .niso-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px rgba(29, 32, 46, 0.06), 0 22px 44px -14px rgba(29, 32, 46, 0.13);
+    }
+
+    .ai-step-card {
+      transition:
+        opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+        filter 420ms ease,
+        box-shadow 360ms ease,
+        border-color 300ms ease;
+      will-change: opacity, transform;
+    }
+    html.niso-scroll-ready .ai-step-card.is-upcoming-step {
+      opacity: 0.22;
+      transform: translateY(28px) scale(0.975);
+      filter: blur(1.2px);
+    }
+    html.niso-scroll-ready .ai-step-card.is-passed-step {
+      opacity: 0.38;
+      transform: translateY(-8px) scale(0.985);
+      filter: blur(0.4px);
+    }
+    html.niso-scroll-ready .ai-step-card.is-active-step {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+      box-shadow: 0 8px 24px rgba(29, 32, 46, 0.07), 0 24px 48px -16px rgba(29, 32, 46, 0.14);
+    }
+    .ai-loop-row {
+      transition: opacity 260ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ai-loop-row.is-current-loop {
+      transform: translateX(4px);
+    }
+    .ai-step-pill {
+      transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 220ms ease;
+    }
+    .ai-step-pill.is-active-pill {
+      background-color: #1D202E;
+      color: #FFFFFF;
+      border-color: #1D202E;
+    }
+
+    .niso-theme-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, background-color 200ms ease, color 200ms ease;
+    }
+    .niso-theme-btn:hover { transform: translateY(-1px); }
+    .niso-theme-btn:active { transform: scale(0.94); }
+    .niso-theme-icon {
+      position: absolute;
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+    }
+    .niso-theme-btn:hover .niso-theme-icon-active { transform: rotate(22deg) scale(1.08); }
+    .niso-theme-btn.is-switching .niso-theme-icon-active { transform: rotate(180deg) scale(0.5); opacity: 0; }
+    .niso-theme-btn.is-switching .niso-theme-icon-next { transform: rotate(0deg) scale(1); opacity: 1; }
+    .niso-theme-icon-next { transform: rotate(-180deg) scale(0.5); opacity: 0; }
+
+    #niso-theme-fade-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #niso-theme-fade-veil.is-visible { opacity: 1; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .ai-trace, .ai-trace-alt, .ai-pulse-node, [data-reveal].is-visible { animation: none !important; }
+      .niso-card:hover { transform: none !important; }
+      html.niso-scroll-ready .ai-step-card { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+    }
+
+    /* Animated Services Mega-Dropdown */
+    #nav-services-panel {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-6px);
+      border-top-color: transparent;
+      box-shadow: none;
+      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.24s ease,
+                  transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.24s ease,
+                  box-shadow 0.3s ease,
+                  visibility 0s linear 0.34s;
+    }
+    #nav-services-panel > div {
+      overflow: hidden;
+      min-height: 0;
+      transition: padding-top 0.34s cubic-bezier(0.22, 1, 0.36, 1), padding-bottom 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #nav-services-panel:not(.is-open) > div {
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+    #nav-services-panel.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+      border-top-color: rgba(29, 32, 46, 0.08);
+      box-shadow: 0 18px 40px -14px rgba(29, 32, 46, 0.14);
+      transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.28s ease 0.04s,
+                  transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  box-shadow 0.34s ease,
+                  visibility 0s linear 0s;
+    }
+    #nav-services-panel .grid.grid-cols-2 > a {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
+    }
+    #nav-services-panel.is-open .grid.grid-cols-2 > a {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #nav-services-panel.is-open .grid.grid-cols-2 > a:nth-child(1) { transition-delay: 0.05s; }
+    #nav-services-panel.is-open .grid.grid-cols-2 > a:nth-child(2) { transition-delay: 0.09s; }
+    #nav-services-panel.is-open .grid.grid-cols-2 > a:nth-child(3) { transition-delay: 0.13s; }
+    #nav-services-panel.is-open .grid.grid-cols-2 > a:nth-child(4) { transition-delay: 0.16s; }
+    #nav-services-btn .material-symbols-outlined {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #nav-services-btn[aria-expanded="true"] .material-symbols-outlined {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-primary-bg text-primary-text font-body antialiased selection:bg-secondary-20 selection:text-secondary-90">
+
+  <!-- Warm Scroll Reading Progress Bar -->
+  <div id="niso-scroll-progress" aria-hidden="true" style="position: fixed; top: 0px; left: 0px; height: 3px; width: 61.14%; z-index: 60; pointer-events: none; background: linear-gradient(90deg, rgb(217, 56, 71) 0%, rgb(241, 86, 99) 55%, rgb(13, 119, 201) 100%);"></div>
+
+  <div class="min-h-[1024px] flex flex-col bg-primary-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <style>
+      #niso-header-bar {
+        transition: background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                    backdrop-filter 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                    -webkit-backdrop-filter 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #niso-header.is-scrolled #niso-header-bar {
+        background-color: rgba(255, 255, 255, 0.58);
+        -webkit-backdrop-filter: blur(22px) saturate(180%);
+        backdrop-filter: blur(22px) saturate(180%);
+        border-color: rgba(255, 255, 255, 0.72);
+        box-shadow: 0 12px 32px -10px rgba(29, 32, 46, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      }
+      #niso-header.is-scrolled nav[aria-label="Primary Navigation"] {
+        background-color: rgba(248, 247, 247, 0.55);
+        border-color: rgba(29, 32, 46, 0.08);
+      }
+    </style>
+    <!-- Sticky Editorial Navigation Header -->
+    <header id="niso-header" class="sticky top-0 z-40 w-full px-space-4 sm:px-space-6 pt-space-3 pb-space-2 pointer-events-none">
+      <div id="niso-header-bar" class="pointer-events-auto max-w-[1320px] mx-auto px-space-4 sm:px-space-5 h-[66px] rounded-full bg-transparent border border-transparent shadow-none flex items-center justify-between gap-space-2 lg:gap-space-4">
+
+        <!-- Brand Mark -->
+        <a href="../homepage/Homepage.html" class="inline-flex items-center gap-space-3 group whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-accent rounded-full pl-space-1 pr-space-2 py-space-1">
+          <span class="w-9 h-9 rounded-full bg-dark-surface flex items-center justify-center shrink-0 shadow-xs group-hover:bg-primary-accent transition-colors duration-state-change ease-state-change">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAA3NCSVQICAjb4U/gAAAAM1BMVEVHcEyPj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+6FGtcAAAAEHRSTlMAB/Xnwpsh1BSIrjJhUEF1iXT2QwAAAKR6VFh0UmF3IHByb2ZpbGUgdHlwZSBBUFAxAAAYlX1OQQrDMAy75xV9gmI7TvKcMNJRGNvo/w+zlxRaGJOI7QgjOdz7s+/bbXnvr3V79LA4omiQKpUagIIBBiIherc6MDtHm8iGPP80utaSIae9hguSbShrzPa+gu+iDh85YpmMgB9z8pLDhH/rhCZ+E009X6Oh5qnJ0pMxGomzZRVWn5UZ/+kIH9WuQKr32C+BAAADiElEQVRYhd1XR6LjIAwNvYPvf9pBEgIcO212M9r8H1B5qsiPx39MvoSogWIo9mfpFNyxk4pF/CCez9JDh/kWR1Y34kjxGxXpzjqTDB8dCfKNfCeX3op7vfOaXFOqNYf9VOZ38Jf3Lu/++hKXivBSvk74ul4u7XLOfJJX5fbexvcYEssb/wpiYZa7OFj1fFmNVvKQSptZhZPp6qIY6ZfjSoS9nCRXoR9s6oLSDM6R5vZcjdKIk4bnQJYTNC4HqY0xejiu0smLc0EJtftP5SBDGq4nwjNKaNjSdw4QLkpn2L0UTS795hpHSygdWsR0Krq2tVQKn3VTyKsLhF0nXjsw70ciaBAIPYPfiH3VuicAEX9olkfUyqljdDFqiFvE2lTQtrhm4LfErgsCKR299gMbogzk8VTgFgBUXlB+69ssMT6ZPbdnHzz9LAwGNEVMuw/aaUhHD6wZluwyyT2XqWgwBYpYCjqUKTayzQP2nKLOTWlWVtIA4ICvzTpuAKmfCzn48imRcakLBKwcSmzjBawnRAaJEDMI6qSg8b8W/jRiZooAqpABSJagY7G7MBV4kK0c6YMDhEozJ5LQ+T2IkXVZUlB2Bf3QgJOFY692BVRY0o8gZkAaHsJoLZ8VTAQnBcOYFlQHsnThI6KrYcgr8C5TYtLFha4BFToAl3rsunA/iX5WDBhXYHq4OGpPzlJ9CHqPVei3qXNF34cS1CIFuDdhhsyCPsxdxePVDFjfDXW4LOABUKW7IS0p6INSYGlBiMzqpssDY3F0qYwPQOvCDoOgLSABAIaTQDVy8zoIaF2Q6GOxdbbsjalksdLgAj1Y0sfzXJ3RkDjQ+vAtXpGXIpI1zVapS9SLXcFqTKWV0lYIP062PMRobDpOzT318MEDVXpx9kDiiASw2NxYRaNI36wa4aAMVNDVJ5tgeTLqbpJ41eCEl73hvRV80stDrAgc9zsAU4T2DJOJNi8s9vMj8pJ64UjvJb3VY78h+/yMXx/4M6UDS+lw2o2eHBveWFPiB3mqPbv62VU+5u74RP25KnOuqnyaXp8dIN4Os2jYF+sQF7xmvd70NrI0pPYT3oLjd5u7fmq3zBHRX27+7dQuaY75b+Vhbk2sdb0SX+IHggC2ZFM22872eeFfFI4Lvd3VL2Qv8vrHry/9bP6XDy+gtH++yPC5fC801/NDtb8Qf8BnhpNSxfb+S+kfpz+RoVUGBWnPXwAAAABJRU5ErkJggg==" alt="NISO DYNAMIC logo" class="w-5 h-5 object-contain brightness-0 invert">
+          </span>
+          <span class="font-display font-bold text-title-md tracking-tight text-primary-text group-hover:text-primary-accent transition-colors duration-state-change ease-state-change">NISO DYNAMIC</span>
+        </a>
+
+        <!-- Desktop Primary Navigation (Segmented Pill Bar) -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 p-1 rounded-full bg-secondary-bg/90 border border-border-subtle">
+          <button id="nav-services-btn" type="button" aria-expanded="false" aria-controls="nav-services-panel" aria-current="page" onclick="const p=document.getElementById(&#39;nav-services-panel&#39;); const isOpen=p.classList.toggle(&#39;is-open&#39;); this.setAttribute(&#39;aria-expanded&#39;, String(isOpen));" class="inline-flex items-center gap-space-1 px-space-3 lg:px-space-4 py-space-1.5 rounded-full whitespace-nowrap shrink-0 font-title text-label-lg transition-all duration-state-change ease-state-change bg-dark-surface text-on-dark-surface shadow-sm">
+            <span data-design-text-token="label-lg">Services</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+          </button>
+
+          <a href="../portfolio/Portfolio.html" class="px-space-3 lg:px-space-4 py-space-1.5 rounded-full whitespace-nowrap shrink-0 font-title text-label-lg transition-all duration-state-change ease-state-change text-secondary-text hover:text-primary-text hover:bg-surface-elevated/90">
+            <span data-design-text-token="label-lg">Portfolio</span>
+          </a>
+
+          <a href="../contact-us/ContactUs.html" class="px-space-3 lg:px-space-4 py-space-1.5 rounded-full whitespace-nowrap shrink-0 font-title text-label-lg transition-all duration-state-change ease-state-change text-secondary-text hover:text-primary-text hover:bg-surface-elevated/90">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+
+          <a href="../about-us/AboutUs.html" class="px-space-3 lg:px-space-4 py-space-1.5 rounded-full whitespace-nowrap shrink-0 font-title text-label-lg transition-all duration-state-change ease-state-change text-secondary-text hover:text-primary-text hover:bg-surface-elevated/90">
+            <span data-design-text-token="label-lg">About Us</span>
+          </a>
+        </nav>
+
+        <!-- Right Action Hierarchy -->
+        <div class="hidden md:flex items-center gap-space-3">
+          <!-- COMPONENT: button-with-icon -->
+          <a href="../contact-us/ContactUs.html#inquiry-form" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-space-2 whitespace-nowrap shrink-0 md:px-space-4 lg:px-space-6 py-space-2 bg-primary-accent text-on-primary-accent rounded-xs font-title text-label-lg hover:bg-primary-accent-hover hover:-translate-y-0.5 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent transition-all duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Get in Touch</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <!-- Mobile Actions -->
+        <div class="flex md:hidden items-center gap-space-2">
+          <button id="mobile-nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" onclick="const d=document.getElementById(&#39;mobile-nav-drawer&#39;); const closed=d.classList.toggle(&#39;hidden&#39;); this.setAttribute(&#39;aria-expanded&#39;, String(!closed)); this.querySelector(&#39;span&#39;).textContent = closed ? &#39;menu&#39; : &#39;close&#39;;" class="md:hidden inline-flex items-center justify-center w-10 h-10 bg-secondary-bg text-primary-text border border-border-subtle rounded-xs hover:border-primary-accent hover:text-primary-accent transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Desktop Services Mega-Dropdown -->
+      <div id="nav-services-panel" class="w-full px-space-4 sm:px-space-6 pt-space-1 bg-transparent border-0 shadow-none pointer-events-none">
+        <div class="pointer-events-auto max-w-[1320px] mx-auto px-space-6 lg:px-space-8 py-space-8 rounded-2xl bg-surface-elevated/95 backdrop-blur-xl border border-border-subtle shadow-2xl">
+          <div class="grid grid-cols-12 gap-grid-gutter">
+            <div class="col-span-3 pr-space-6 border-r border-border-subtle flex flex-col justify-between">
+              <div>
+                <span class="font-label text-label-md uppercase text-secondary-accent block mb-space-2">ENTERPRISE &amp; MODULAR</span>
+                <p class="font-headline text-title-lg text-primary-text mb-space-3">From your mind to reality.</p>
+                <p class="font-body text-body-sm text-secondary-text">
+                  Engage a self-managed Niso Dynamic product team or integrate specialized capabilities into your existing engineering org.
+                </p>
+              </div>
+              <a href="../services/Services.html" class="inline-flex items-center gap-space-2 mt-space-6 font-title text-label-lg text-primary-accent hover:text-primary-accent-hover transition-colors duration-state-change ease-state-change">
+                <span>All Services</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+            <div class="col-span-9 grid grid-cols-2 gap-space-4">
+              <a href="../design-brand-strategy/DesignBrandStrategy.html" class="group p-space-4 bg-secondary-bg border border-border-subtle rounded-xl hover:border-primary-accent hover:bg-primary-20/30 transition-all duration-state-change ease-state-change">
+                <div class="font-title text-title-md text-primary-text mb-space-1 group-hover:text-primary-accent">Design &amp; Brand Strategy</div>
+                <p class="font-body text-body-sm text-secondary-text">Brand identity systems and product UI/UX architecture.</p>
+              </a>
+              <a href="../development-engineering/DevelopmentEngineering.html" class="group p-space-4 bg-secondary-bg border border-border-subtle rounded-xl hover:border-primary-accent hover:bg-primary-20/30 transition-all duration-state-change ease-state-change">
+                <div class="font-title text-title-md text-primary-text mb-space-1 group-hover:text-primary-accent">Development</div>
+                <p class="font-body text-body-sm text-secondary-text">Full-stack web, mobile, and enterprise software engineering.</p>
+              </a>
+              <a href="../infrastructure/Infrastructure.html" class="group p-space-4 bg-secondary-bg border border-border-subtle rounded-xl hover:border-secondary-accent hover:bg-secondary-20/30 transition-all duration-state-change ease-state-change">
+                <div class="font-title text-title-md text-primary-text mb-space-1 group-hover:text-secondary-accent">Infrastructure</div>
+                <p class="font-body text-body-sm text-secondary-text">On-demand, cloud-native architectures built for scale.</p>
+              </a>
+              <a href="../ai-data-mining/AIDataMining.html" class="group p-space-4 bg-secondary-bg border border-border-subtle rounded-xl hover:border-primary-accent hover:bg-primary-20/30 transition-all duration-state-change ease-state-change">
+                <div class="font-title text-title-md text-primary-text mb-space-1 group-hover:text-primary-accent">AI &amp; Data Mining</div>
+                <p class="font-body text-body-sm text-secondary-text">Intelligent automation and predictive data pipelines.</p>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-drawer" class="pointer-events-auto hidden md:hidden max-w-[1320px] mx-auto mt-space-2 rounded-2xl bg-surface-elevated/95 backdrop-blur-xl border border-border-subtle px-space-6 py-space-6 shadow-2xl">
+        <div class="flex flex-col gap-space-4">
+          <a href="../services/Services.html" class="py-space-2 border-b border-border-subtle font-display text-headline-lg-mobile text-primary-text">Services</a>
+          <a href="../portfolio/Portfolio.html" class="py-space-2 border-b border-border-subtle font-display text-headline-lg-mobile text-primary-text">Portfolio</a>
+          <a href="../contact-us/ContactUs.html" class="py-space-2 border-b border-border-subtle font-display text-headline-lg-mobile text-primary-text">Contact</a>
+          <a href="../about-us/AboutUs.html" class="py-space-2 border-b border-border-subtle font-display text-headline-lg-mobile text-primary-text">About Us</a>
+          <a href="../contact-us/ContactUs.html#inquiry-form" class="mt-space-2 w-full inline-flex items-center justify-center gap-space-2 px-space-6 py-space-3 bg-primary-accent text-on-primary-accent rounded-xs font-title text-label-lg">
+            <span>Get in Touch</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 flex flex-col">
+
+      <!-- 1. Hero Section with AI & Data Mining Pipeline Visual & Telemetry Strip -->
+      <section aria-labelledby="ai-hero-heading" class="relative w-full bg-primary-bg niso-hero-wash overflow-hidden">
+        <!-- Subtle Neural Constellation & Predictive Wave Background Shapes -->
+        <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 z-0 overflow-hidden">
+          <svg viewBox="0 0 1440 680" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <!-- Smooth predictive analytics wave -->
+            <path d="M-40 460 C240 380, 440 540, 740 420 C1020 310, 1220 430, 1480 330" stroke="#096BB8" stroke-opacity="0.075" stroke-width="1.5"></path>
+            <path d="M-40 510 C260 440, 480 590, 780 470 C1060 360, 1240 470, 1480 390" stroke="#CE2D3D" stroke-opacity="0.055" stroke-width="1.25" stroke-dasharray="6 7"></path>
+            <!-- Neural network constellation nodes -->
+            <g stroke="#1D202E" stroke-opacity="0.065" stroke-width="1">
+              <line x1="1080" y1="120" x2="1220" y2="180"></line>
+              <line x1="1220" y1="180" x2="1320" y2="110"></line>
+              <line x1="1220" y1="180" x2="1150" y2="290"></line>
+              <line x1="1150" y1="290" x2="1310" y2="280"></line>
+            </g>
+            <circle cx="1080" cy="120" r="6" fill="#096BB8" fill-opacity="0.12"></circle>
+            <circle cx="1220" cy="180" r="9" stroke="#096BB8" stroke-opacity="0.14" stroke-width="1.25"></circle>
+            <circle cx="1320" cy="110" r="5" fill="#CE2D3D" fill-opacity="0.12"></circle>
+            <circle cx="1150" cy="290" r="7" stroke="#1D202E" stroke-opacity="0.1" stroke-width="1.25"></circle>
+            <circle cx="1310" cy="280" r="5" fill="#096BB8" fill-opacity="0.12"></circle>
+          </svg>
+        </div>
+        <div class="relative z-10 max-w-[1320px] mx-auto px-space-6 lg:px-page-margin pt-space-16 pb-space-12 lg:pt-space-24 lg:pb-space-16">
+          <div class="grid grid-cols-12 gap-y-space-12 lg:gap-grid-gutter items-center">
+
+            <!-- Left Column: Copy & Actions -->
+            <div data-reveal class="col-span-12 lg:col-span-6 flex flex-col gap-space-6 is-visible">
+              <div class="flex items-center gap-space-3">
+                <span class="w-8 h-1 bg-secondary-accent rounded-full" aria-hidden="true"></span>
+                <span class="font-label text-label-md uppercase text-secondary-accent" data-design-text-token="label-md">AI &amp; DATA MINING SERVICES</span>
+              </div>
+
+              <h1 id="ai-hero-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile lg:text-display-xl text-primary-text text-balance">
+                AI &amp; Data Mining for Smarter Decisions.
+              </h1>
+
+              <p data-component-id="typography-body-lg" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-secondary-text max-w-xl text-pretty">
+                Turn raw operational data into predictive models, pattern discovery, and automated workflows—integrated directly into your platform without interrupting daily operations.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-space-2">
+                <span class="px-space-3 py-space-1 bg-secondary-bg border border-border-subtle rounded-full font-label text-label-sm text-primary-text" data-design-text-token="label-sm">Machine Learning</span>
+                <span class="px-space-3 py-space-1 bg-secondary-bg border border-border-subtle rounded-full font-label text-label-sm text-primary-text" data-design-text-token="label-sm">Predictive Analytics</span>
+                <span class="px-space-3 py-space-1 bg-secondary-bg border border-border-subtle rounded-full font-label text-label-sm text-primary-text" data-design-text-token="label-sm">Data Mining</span>
+                <span class="px-space-3 py-space-1 bg-secondary-bg border border-border-subtle rounded-full font-label text-label-sm text-primary-text" data-design-text-token="label-sm">Process Automation</span>
+              </div>
+
+              <div class="pt-space-2 flex flex-wrap items-center gap-space-4">
+                <a href="../contact-us/ContactUs.html#inquiry-form" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-space-2 px-space-8 py-space-4 bg-primary-accent text-on-primary-accent rounded-xs font-title text-label-lg hover:bg-primary-accent-hover hover:-translate-y-0.5 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent transition-all duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Integrate AI Capabilities</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+
+                <a href="#ai-features" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-space-2 px-space-6 py-space-4 bg-surface-elevated text-primary-text border border-border-strong rounded-xs font-title text-label-lg hover:border-primary-accent hover:text-primary-accent transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Explore Capabilities</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Interactive AI & Data Mining Intelligence Console -->
+            <div data-reveal="media" data-reveal-delay="100" class="col-span-12 lg:col-span-6 is-visible" style="animation-delay: 100ms;">
+              <div class="p-space-6 bg-surface-elevated text-primary-text border border-border-subtle rounded-lg niso-card flex flex-col gap-space-5 relative overflow-hidden">
+                <!-- Subtle Top Accent Glow -->
+                <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-secondary-accent/5 blur-3xl"></div>
+                <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 -left-24 w-56 h-56 rounded-full bg-primary-accent/5 blur-3xl"></div>
+
+                <!-- Mode 1: Pattern Mining (Cluster Discovery & Association Rules) -->
+                <div data-ai-mode-panel="mining" class="ai-mode-panel is-active relative z-10 flex-col gap-space-4">
+                  <div class="relative p-space-4 rounded-md bg-secondary-bg border border-border-subtle overflow-hidden">
+                    <div aria-hidden="true" class="ai-scan-bar absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-transparent via-secondary-accent/10 to-transparent pointer-events-none"></div>
+                    <svg viewBox="0 0 420 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Data mining cluster discovery and feature extraction visualization" class="w-full h-auto block">
+                      <!-- Subtle Grid -->
+                      <g stroke="rgba(29, 32, 46, 0.06)" stroke-width="1">
+                        <line x1="16" y1="38" x2="404" y2="38"></line><line x1="16" y1="78" x2="404" y2="78"></line>
+                        <line x1="16" y1="118" x2="404" y2="118"></line><line x1="16" y1="158" x2="404" y2="158"></line>
+                        <line x1="90" y1="14" x2="90" y2="165"></line><line x1="210" y1="14" x2="210" y2="165"></line><line x1="330" y1="14" x2="330" y2="165"></line>
+                      </g>
+                      <!-- Cluster Halos -->
+                      <circle cx="96" cy="70" r="44" fill="#096BB8" fill-opacity="0.10" stroke="#096BB8" stroke-opacity="0.4" stroke-dasharray="4 4"></circle>
+                      <circle cx="222" cy="112" r="48" fill="#CE2D3D" fill-opacity="0.10" stroke="#CE2D3D" stroke-opacity="0.4" stroke-dasharray="4 4"></circle>
+                      <circle cx="338" cy="64" r="38" fill="#059669" fill-opacity="0.09" stroke="#059669" stroke-opacity="0.4" stroke-dasharray="4 4"></circle>
+                      <!-- Cluster Links -->
+                      <path d="M96 70 L222 112 L338 64" stroke="rgba(29, 32, 46, 0.22)" stroke-width="1.5" class="ai-trace"></path>
+                      <path d="M96 70 Q215 24 338 64" stroke="#096BB8" stroke-opacity="0.55" stroke-width="1.4" class="ai-trace-alt"></path>
+                      <!-- Cluster A Scatter Points (Blue) -->
+                      <circle cx="80" cy="58" r="3.5" fill="#096BB8"></circle><circle cx="112" cy="54" r="3" fill="#3B82F6"></circle>
+                      <circle cx="76" cy="82" r="3" fill="#096BB8"></circle><circle cx="114" cy="84" r="4" fill="#3B82F6"></circle>
+                      <circle cx="96" cy="70" r="7" fill="#096BB8" stroke="#FFFFFF" stroke-width="2" class="ai-pulse-node"></circle>
+                      <!-- Cluster B Scatter Points (Coral) -->
+                      <circle cx="202" cy="96" r="3.5" fill="#CE2D3D"></circle><circle cx="242" cy="94" r="3" fill="#EF4444"></circle>
+                      <circle cx="198" cy="126" r="3.5" fill="#EF4444"></circle><circle cx="244" cy="128" r="3" fill="#CE2D3D"></circle>
+                      <circle cx="222" cy="112" r="7.5" fill="#CE2D3D" stroke="#FFFFFF" stroke-width="2" class="ai-pulse-node" style="animation-delay:0.4s;"></circle>
+                      <!-- Cluster C Scatter Points (Emerald) -->
+                      <circle cx="322" cy="52" r="3" fill="#059669"></circle><circle cx="354" cy="54" r="3.5" fill="#10B981"></circle>
+                      <circle cx="326" cy="78" r="3" fill="#10B981"></circle><circle cx="352" cy="76" r="3" fill="#059669"></circle>
+                      <circle cx="338" cy="64" r="6.5" fill="#059669" stroke="#FFFFFF" stroke-width="2" class="ai-pulse-node" style="animation-delay:0.8s;"></circle>
+                      <!-- Labels -->
+                      <text x="58" y="130" fill="#096BB8" font-family="Source Code Pro, monospace" font-size="9" font-weight="600">CLUSTER_A · 42%</text>
+                      <text x="180" y="175" fill="#CE2D3D" font-family="Source Code Pro, monospace" font-size="9" font-weight="600">HIGH_VALUE · 36%</text>
+                      <text x="296" y="116" fill="#047857" font-family="Source Code Pro, monospace" font-size="9" font-weight="600">RETENTION · 22%</text>
+                    </svg>
+                  </div>
+                  <!-- Extracted Rules Feed -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-3">
+                    <div class="p-space-3 rounded-md bg-secondary-bg border border-border-subtle flex flex-col gap-1">
+                      <span class="font-mono text-[10px] uppercase tracking-wider text-secondary-accent font-semibold">EXTRACTED PATTERN #01</span>
+                      <span class="font-body text-body-sm text-secondary-text">Churn Risk drops <strong class="text-emerald-700">-41%</strong> when onboarding completes &lt;48h</span>
+                    </div>
+                    <div class="p-space-3 rounded-md bg-secondary-bg border border-border-subtle flex flex-col gap-1">
+                      <span class="font-mono text-[10px] uppercase tracking-wider text-primary-accent font-semibold">EXTRACTED PATTERN #02</span>
+                      <span class="font-body text-body-sm text-secondary-text">Peak SKU demand spikes <strong class="text-primary-accent">2.8x</strong> on regional promo cycles</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Mode 2: ML Forecasting (Time-Series Prediction Band) -->
+                <div data-ai-mode-panel="forecast" class="ai-mode-panel relative z-10 flex-col gap-space-4">
+                  <div class="p-space-4 rounded-md bg-secondary-bg border border-border-subtle">
+                    <svg viewBox="0 0 420 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Time-series machine learning forecast with confidence interval" class="w-full h-auto block">
+                      <g stroke="rgba(29, 32, 46, 0.06)" stroke-width="1">
+                        <line x1="20" y1="36" x2="400" y2="36"></line><line x1="20" y1="80" x2="400" y2="80"></line>
+                        <line x1="20" y1="124" x2="400" y2="124"></line><line x1="20" y1="164" x2="400" y2="164"></line>
+                      </g>
+                      <!-- Forecast Horizon Divider -->
+                      <line x1="230" y1="18" x2="230" y2="168" stroke="rgba(29, 32, 46, 0.2)" stroke-dasharray="4 4"></line>
+                      <text x="150" y="24" fill="#585A62" font-family="Source Code Pro, monospace" font-size="8.5" font-weight="600">HISTORICAL</text>
+                      <text x="242" y="24" fill="#096BB8" font-family="Source Code Pro, monospace" font-size="8.5" font-weight="600">PREDICTED (+90D)</text>
+                      <!-- Confidence Interval Polygon -->
+                      <path d="M230 92 L290 66 L350 48 L400 32 L400 72 L350 84 L290 96 Z" fill="#096BB8" fill-opacity="0.16"></path>
+                      <!-- Historical Line -->
+                      <path d="M24 142 L75 128 L125 134 L175 106 L230 92" stroke="#1D202E" stroke-width="2.2" stroke-linecap="round"></path>
+                      <!-- Forecast Line -->
+                      <path d="M230 92 L290 80 L350 64 L400 50" stroke="#CE2D3D" stroke-width="2.4" stroke-dasharray="5 5" class="ai-trace"></path>
+                      <circle cx="230" cy="92" r="5" fill="#096BB8" stroke="#FFFFFF" stroke-width="2" class="ai-pulse-node"></circle>
+                      <circle cx="400" cy="50" r="5" fill="#CE2D3D" stroke="#FFFFFF" stroke-width="2"></circle>
+                      <text x="330" y="156" fill="#047857" font-family="Source Code Pro, monospace" font-size="9" font-weight="600">CONFIDENCE 99.4%</text>
+                    </svg>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-3">
+                    <div class="p-space-3 rounded-md bg-secondary-bg border border-border-subtle flex flex-col gap-1">
+                      <span class="font-mono text-[10px] uppercase tracking-wider text-secondary-accent font-semibold">MODEL ARCHITECTURE</span>
+                      <span class="font-body text-body-sm text-secondary-text">Temporal Fusion Transformer + Gradient Boosting</span>
+                    </div>
+                    <div class="p-space-3 rounded-md bg-secondary-bg border border-border-subtle flex flex-col gap-1">
+                      <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-700 font-semibold">MAPE ERROR RATE</span>
+                      <span class="font-body text-body-sm text-secondary-text"><strong class="text-primary-text">0.62%</strong> across 14M daily records</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Mode 3: Anomaly Guard (Real-Time Outlier Detection) -->
+                <div data-ai-mode-panel="anomaly" class="ai-mode-panel relative z-10 flex-col gap-space-4">
+                  <div class="p-space-4 rounded-md bg-secondary-bg border border-border-subtle">
+                    <svg viewBox="0 0 420 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Real-time anomaly detection stream flagging outlier spikes" class="w-full h-auto block">
+                      <rect x="20" y="68" width="380" height="58" rx="4" fill="#059669" fill-opacity="0.07" stroke="#059669" stroke-opacity="0.28" stroke-dasharray="3 3"></rect>
+                      <path d="M20 98 L65 94 L105 102 L145 90 L185 96 L215 34 L245 100 L290 95 L330 144 L365 96 L400 92" stroke="#096BB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                      <!-- Flagged Anomaly 1 -->
+                      <circle cx="215" cy="34" r="10" fill="#CE2D3D" fill-opacity="0.2" class="ai-pulse-node"></circle>
+                      <circle cx="215" cy="34" r="4.5" fill="#CE2D3D" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                      <text x="228" y="34" fill="#CE2D3D" font-family="Source Code Pro, monospace" font-size="8.5" font-weight="600">ANOMALY #104 (3.8σ)</text>
+                      <!-- Flagged Anomaly 2 -->
+                      <circle cx="330" cy="144" r="9" fill="#CE2D3D" fill-opacity="0.2" class="ai-pulse-node" style="animation-delay:0.6s;"></circle>
+                      <circle cx="330" cy="144" r="4.5" fill="#CE2D3D" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                      <text x="242" y="166" fill="#CE2D3D" font-family="Source Code Pro, monospace" font-size="8.5" font-weight="600">DRIFT_ALERT · AUTO-MITIGATED</text>
+                    </svg>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-3">
+                    <div class="p-space-3 rounded-md bg-secondary-bg border border-border-subtle flex flex-col gap-1">
+                      <span class="font-mono text-[10px] uppercase tracking-wider text-primary-accent font-semibold">DETECTION LATENCY</span>
+                      <span class="font-body text-body-sm text-secondary-text"><strong class="text-primary-text">&lt;18ms</strong> inline stream scoring</span>
+                    </div>
+                    <div class="p-space-3 rounded-md bg-secondary-bg border border-border-subtle flex flex-col gap-1">
+                      <span class="font-mono text-[10px] uppercase tracking-wider text-emerald-700 font-semibold">AUTOMATED ACTION</span>
+                      <span class="font-body text-body-sm text-secondary-text">Quarantine &amp; Slack/Webhook alert</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Horizontal Telemetry KPI Bar -->
+          <div data-reveal class="mt-space-12 pt-space-8 border-t border-border-subtle grid grid-cols-2 lg:grid-cols-4 gap-space-6 is-visible">
+            <div class="flex flex-col gap-space-1">
+              <span class="font-label text-label-sm uppercase text-muted-ink" data-design-text-token="label-sm">PREDICTION ACCURACY</span>
+              <span class="font-display text-headline-md text-secondary-accent tabular-nums" data-design-text-token="headline-md">99.4%</span>
+            </div>
+            <div class="flex flex-col gap-space-1 lg:border-l lg:border-border-subtle lg:pl-space-6">
+              <span class="font-label text-label-sm uppercase text-muted-ink" data-design-text-token="label-sm">INFERENCE PIPELINE</span>
+              <span class="font-display text-headline-md text-primary-text" data-design-text-token="headline-md">Real-Time</span>
+            </div>
+            <div class="flex flex-col gap-space-1 lg:border-l lg:border-border-subtle lg:pl-space-6">
+              <span class="font-label text-label-sm uppercase text-muted-ink" data-design-text-token="label-sm">DECISION LATENCY</span>
+              <span class="font-display text-headline-md text-primary-accent tabular-nums" data-design-text-token="headline-md">&lt;18ms</span>
+            </div>
+            <div class="flex flex-col gap-space-1 lg:border-l lg:border-border-subtle lg:pl-space-6">
+              <span class="font-label text-label-sm uppercase text-muted-ink" data-design-text-token="label-sm">PLATFORM UPTIME</span>
+              <span class="font-display text-headline-md text-secondary-accent" data-design-text-token="headline-md">Continuous</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Key Features Section (Asymmetric 5/7 Editorial Split + Stacked Capability Rows) -->
+      <section id="ai-features" aria-labelledby="ai-features-heading" class="w-full bg-secondary-bg border-t border-border-subtle">
+        <div class="max-w-[1320px] mx-auto px-space-6 lg:px-page-margin py-space-16 lg:py-space-24">
+          <div class="grid grid-cols-12 gap-y-space-12 lg:gap-grid-gutter items-start">
+
+            <!-- Left Sticky Editorial Anchor (5 cols) -->
+            <div data-reveal class="col-span-12 lg:col-span-5 lg:sticky lg:top-28 flex flex-col gap-space-6 is-visible">
+              <span class="font-label text-label-md uppercase text-secondary-accent" data-design-text-token="label-md">CORE CAPABILITIES</span>
+              <h2 id="ai-features-heading" data-component-id="typography-display-lg" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-primary-text text-balance">
+                Built for Intelligent Automation.
+              </h2>
+              <p class="font-body text-body-md text-secondary-text text-pretty" data-design-text-token="body-md">
+                Four specialized AI and data engineering capabilities designed to turn raw operational data into continuous competitive advantage.
+              </p>
+
+              <!-- Compact Signal Matrix -->
+              <div class="mt-space-4 p-space-6 bg-surface-elevated border border-border-subtle rounded-lg niso-card flex flex-col gap-space-4">
+                <div class="flex items-center justify-between gap-space-4">
+                  <span class="font-label text-label-sm uppercase text-secondary-accent" data-design-text-token="label-sm">DECISION LOOP</span>
+                  <span id="ai-step-counter" class="font-label text-label-sm uppercase text-primary-text tabular-nums" data-design-text-token="label-sm">04 / 04</span>
+                </div>
+                <div class="flex items-center gap-space-2" role="tablist" aria-label="Capability focus step">
+                  <button type="button" data-ai-step-pill="0" class="ai-step-pill px-space-3 py-space-1 rounded-full border border-border-subtle font-label text-label-sm tabular-nums text-secondary-text">01</button>
+                  <button type="button" data-ai-step-pill="1" class="ai-step-pill px-space-3 py-space-1 rounded-full border border-border-subtle font-label text-label-sm tabular-nums text-secondary-text">02</button>
+                  <button type="button" data-ai-step-pill="2" class="ai-step-pill px-space-3 py-space-1 rounded-full border border-border-subtle font-label text-label-sm tabular-nums text-secondary-text">03</button>
+                  <button type="button" data-ai-step-pill="3" class="ai-step-pill px-space-3 py-space-1 rounded-full border border-border-subtle font-label text-label-sm tabular-nums text-secondary-text is-active-pill">04</button>
+                </div>
+                <div class="flex flex-col gap-space-3">
+                  <div data-ai-loop-row="0" class="ai-loop-row flex items-center justify-between text-body-sm">
+                    <span class="text-secondary-text">01. Raw Event Streams</span>
+                    <span class="font-label text-label-sm text-secondary-accent">INGEST</span>
+                  </div>
+                  <div class="h-[1px] bg-border-subtle"></div>
+                  <div data-ai-loop-row="1" class="ai-loop-row flex items-center justify-between text-body-sm">
+                    <span class="text-secondary-text">02. Feature &amp; Anomaly Extraction</span>
+                    <span class="font-label text-label-sm text-primary-accent">MINE</span>
+                  </div>
+                  <div class="h-[1px] bg-border-subtle"></div>
+                  <div data-ai-loop-row="2" class="ai-loop-row flex items-center justify-between text-body-sm is-current-loop">
+                    <span class="text-primary-text font-medium">03. Autonomous Execution</span>
+                    <span class="font-label text-label-sm text-secondary-accent">OPTIMIZE</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Stacked Horizontal Capability Rows (7 cols) -->
+            <div id="ai-step-list" class="col-span-12 lg:col-span-7 flex flex-col gap-space-6">
+
+              <!-- Feature 01: Machine Learning -->
+              <article id="ai-capability-0" data-ai-step="0" class="ai-step-card p-space-8 bg-surface-elevated border border-border-subtle border-l-4 border-l-secondary-accent rounded-lg niso-card flex flex-col gap-space-4 is-passed-step">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-space-3">
+                    <span class="font-label text-label-md uppercase text-secondary-accent tabular-nums" data-design-text-token="label-md">01 / MODELS</span>
+                    <h3 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">Machine Learning</h3>
+                  </div>
+                  <div class="w-10 h-10 rounded-full bg-secondary-20/40 flex items-center justify-center text-secondary-accent">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">psychology</span>
+                  </div>
+                </div>
+                <p class="font-body text-body-md text-secondary-text text-pretty" data-design-text-token="body-md">
+                  Custom supervised, unsupervised, and deep learning architectures trained on your domain data to classify, score, and adapt reliably in production.
+                </p>
+                <!-- Mini ML Architecture Preview -->
+                <div class="p-space-3 bg-secondary-bg border border-border-subtle rounded-md grid grid-cols-3 gap-space-3 items-center">
+                  <div class="flex flex-col gap-1">
+                    <span class="font-mono text-[10px] uppercase text-muted-ink">MODEL F1</span>
+                    <span class="font-title text-title-md text-secondary-accent tabular-nums">0.974</span>
+                  </div>
+                  <div class="col-span-2 flex flex-col gap-1.5">
+                    <div class="flex items-center justify-between font-mono text-[10px] text-secondary-text">
+                      <span>FEATURE WEIGHTING</span><span>98.2%</span>
+                    </div>
+                    <div class="h-1.5 w-full rounded-full bg-border-subtle overflow-hidden">
+                      <div class="h-full w-[92%] rounded-full bg-secondary-accent"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="pt-space-4 border-t border-border-subtle flex flex-wrap gap-space-2">
+                  <span class="px-space-3 py-space-1 bg-secondary-bg border border-border-subtle rounded-full font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Custom Training</span>
+                  <span class="px-space-3 py-space-1 bg-secondary-bg border border-border-subtle rounded-full font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Model Serving</span>
+                  <span class="px-space-3 py-space-1 bg-secondary-bg border border-border-subtle rounded-full font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">NLP &amp; Vision</span>
+                </div>
+              </article>
+
+              <!-- Feature 02: Predictive Analytics -->
+              <article id="ai-capability-1" data-ai-step="1" class="ai-step-card p-space-8 bg-surface-elevated border border-border-subtle border-l-4 border-l-primary-accent rounded-lg niso-card flex flex-col gap-space-4 is-passed-step">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-space-3">
+                    <span class="font-label text-label-md uppercase text-primary-accent tabular-nums" data-design-text-token="label-md">02 / FORECASTING</span>
+                    <h3 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">Predictive Analytics</h3>
+                  </div>
+                  <div class="w-10 h-10 rounded-full bg-primary-20/40 flex items-center justify-center text-primary-accent">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitoring</span>
+                  </div>
+                </div>
+                <p class="font-body text-body-md text-secondary-text text-pretty" data-design-text-token="body-md">
+                  Forecast demand, customer behavior, operational bottlenecks, and market shifts early with high-confidence statistical and time-series modeling.
+                </p>
+                <!-- Mini Forecast Curve Preview -->
+                <div class="p-space-3 bg-secondary-bg border border-border-subtle rounded-md flex items-center justify-between gap-space-3">
+                  <div class="flex flex-col gap-1 shrink-0">
+                    <span class="font-mono text-[10px] uppercase text-muted-ink">HORIZON</span>
+                    <span class="font-title text-title-md text-primary-accent tabular-nums">+90 Days</span>
+                  </div>
+                  <svg viewBox="0 0 180 42" fill="none" class="w-28 sm:w-44 h-10 shrink-0" aria-hidden="true">
+                    <path d="M4 34 L38 28 L72 30 L106 18 L140 12 L176 6" stroke="#CE2D3D" stroke-width="2" stroke-linecap="round"></path>
+                    <path d="M106 18 L140 8 L176 2 L176 14 L140 18 Z" fill="#CE2D3D" fill-opacity="0.16"></path>
+                    <circle cx="106" cy="18" r="3" fill="#096BB8"></circle>
+                    <circle cx="176" cy="6" r="3" fill="#CE2D3D"></circle>
+                  </svg>
+                </div>
+                <div class="pt-space-4 border-t border-border-subtle flex flex-wrap gap-space-2">
+                  <span class="px-space-3 py-space-1 bg-secondary-bg border border-border-subtle rounded-full font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Demand Forecasting</span>
+                  <span class="px-space-3 py-space-1 bg-secondary-bg border border-border-subtle rounded-full font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Risk Scoring</span>
+                  <span class="px-space-3 py-space-1 bg-secondary-bg border border-border-subtle rounded-full font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Churn Signals</span>
+                </div>
+              </article>
+
+              <!-- Feature 03: Data Mining -->
+              <article id="ai-capability-2" data-ai-step="2" class="ai-step-card p-space-5 sm:p-space-8 bg-surface-elevated border border-border-subtle border-l-4 border-l-secondary-accent rounded-lg niso-card flex flex-col gap-space-4 is-passed-step">
+                <div class="flex items-center justify-between gap-space-3">
+                  <div class="flex flex-wrap items-center gap-x-space-3 gap-y-1 min-w-0">
+                    <span class="font-label text-label-md uppercase text-secondary-accent tabular-nums" data-design-text-token="label-md">03 / EXTRACTION</span>
+                    <h3 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">Data Mining</h3>
+                  </div>
+                  <div class="w-10 h-10 rounded-full bg-secondary-20/40 flex items-center justify-center text-secondary-accent shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hub</span>
+                  </div>
+                </div>
+                <p class="font-body text-body-md text-secondary-text text-pretty" data-design-text-token="body-md">
+                  Extract structured patterns, anomalies, and high-value correlations from fragmented enterprise databases, logs, and high-volume event streams.
+                </p>
+                <!-- Mini Pattern Extraction Preview -->
+                <div class="p-space-3 bg-secondary-bg border border-border-subtle rounded-md grid grid-cols-1 sm:grid-cols-3 gap-space-2 text-center">
+                  <div class="px-2 py-1.5 rounded bg-surface-elevated border border-border-subtle">
+                    <span class="font-mono text-[10px] text-muted-ink block">CLUSTERING</span>
+                    <span class="font-title text-label-md text-primary-text">K-Means / HDB</span>
+                  </div>
+                  <div class="px-2 py-1.5 rounded bg-surface-elevated border border-border-subtle">
+                    <span class="font-mono text-[10px] text-muted-ink block">RULES</span>
+                    <span class="font-title text-label-md text-secondary-accent">Association</span>
+                  </div>
+                  <div class="px-2 py-1.5 rounded bg-surface-elevated border border-border-subtle">
+                    <span class="font-mono text-[10px] text-muted-ink block">OUTLIERS</span>
+                    <span class="font-title text-label-md text-primary-accent">3.8σ Guard</span>
+                  </div>
+                </div>
+                <div class="pt-space-4 border-t border-border-subtle flex flex-wrap gap-space-2">
+                  <span class="px-space-3 py-space-1 bg-secondary-bg border border-border-subtle rounded-full font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Pattern Discovery</span>
+                  <span class="px-space-3 py-space-1 bg-secondary-bg border border-border-subtle rounded-full font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">ETL Pipelines</span>
+                  <span class="px-space-3 py-space-1 bg-secondary-bg border border-border-subtle rounded-full font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Graph Mining</span>
+                </div>
+              </article>
+
+              <!-- Feature 04: Automated Optimization -->
+              <article id="ai-capability-3" data-ai-step="3" class="ai-step-card p-space-5 sm:p-space-8 bg-surface-elevated border border-border-subtle border-l-4 border-l-primary-accent rounded-lg niso-card flex flex-col gap-space-4 is-active-step">
+                <div class="flex items-center justify-between gap-space-3">
+                  <div class="flex flex-wrap items-center gap-x-space-3 gap-y-1 min-w-0">
+                    <span class="font-label text-label-md uppercase text-primary-accent tabular-nums" data-design-text-token="label-md">04 / AUTONOMY</span>
+                    <h3 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">Automated Optimization</h3>
+                  </div>
+                  <div class="w-10 h-10 rounded-full bg-primary-20/40 flex items-center justify-center text-primary-accent shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+                  </div>
+                </div>
+                <p class="font-body text-body-md text-secondary-text text-pretty" data-design-text-token="body-md">
+                  Continuously tune complex workflows, resource allocation, and decision-making pipelines in real time without manual intervention or interruption.
+                </p>
+                <!-- Mini Self-Tuning Loop Preview -->
+                <div class="p-space-3 bg-secondary-bg border border-border-subtle rounded-md flex items-center justify-between gap-space-3">
+                  <div class="flex items-center gap-space-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span class="font-mono text-[10px] uppercase text-primary-text">AUTO-RETRAIN ACTIVE</span>
+                  </div>
+                  <span class="font-mono text-[10px] text-secondary-accent">DRIFT &lt; 0.8% · ZERO DOWNTIME</span>
+                </div>
+                <div class="pt-space-4 border-t border-border-subtle flex flex-wrap gap-space-2">
+                  <span class="px-space-3 py-space-1 bg-secondary-bg border border-border-subtle rounded-full font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Zero Interruption</span>
+                  <span class="px-space-3 py-space-1 bg-secondary-bg border border-border-subtle rounded-full font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Self-Tuning Loops</span>
+                  <span class="px-space-3 py-space-1 bg-secondary-bg border border-border-subtle rounded-full font-label text-label-sm text-secondary-text" data-design-text-token="label-sm">Dynamic Routing</span>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Connected Data-to-Decision Workflow Track (Deep Espresso Contrast Band) -->
+      <section aria-labelledby="pipeline-heading" class="w-full bg-dark-surface text-on-dark-surface">
+        <div class="max-w-[1320px] mx-auto px-space-6 lg:px-page-margin py-space-16 lg:py-space-24 flex flex-col gap-space-12">
+          <div data-reveal class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-6 is-visible">
+            <div class="flex flex-col gap-space-4 max-w-2xl">
+              <span class="font-label text-label-md uppercase text-secondary-20" data-design-text-token="label-md">INTEGRATION WORKFLOW</span>
+              <h2 id="pipeline-heading" data-component-id="typography-display-lg" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-dark-surface text-balance">
+                Seamless Platform Integration.
+              </h2>
+            </div>
+            <span class="font-label text-label-sm uppercase text-on-dark-subtle" data-design-text-token="label-sm">END-TO-END PRODUCTION PIPELINE</span>
+          </div>
+
+          <div class="ai-pipeline-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[5px]">
+            <div data-reveal class="ai-pipeline-card p-space-6 rounded-lg bg-dark-surface-elevated border border-white/10 hover:border-secondary-20/50 flex flex-col justify-between gap-space-5 is-visible">
+              <div class="flex flex-col gap-space-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm uppercase text-secondary-20 tabular-nums" data-design-text-token="label-sm">STEP 01 // INGEST</span>
+                  <span class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-secondary-20">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">database</span>
+                  </span>
+                </div>
+                <h3 class="font-title text-title-md text-on-dark-surface" data-design-text-token="title-md">Data Ingestion</h3>
+                <p class="font-body text-body-sm text-on-dark-muted" data-design-text-token="body-sm">Unify APIs, event streams, and historical warehouses into clean, validated schemas.</p>
+              </div>
+              <div class="pt-space-3 border-t border-white/10 flex items-center justify-between font-mono text-[10px] uppercase text-on-dark-subtle">
+                <span>KAFKA · ETL</span>
+                <span class="text-secondary-20">120K EVT/S</span>
+              </div>
+            </div>
+
+            <div data-reveal data-reveal-delay="80" class="ai-pipeline-card p-space-6 rounded-lg bg-dark-surface-elevated border border-white/10 hover:border-primary-20/50 flex flex-col justify-between gap-space-5 is-visible" style="animation-delay: 80ms;">
+              <div class="flex flex-col gap-space-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm uppercase text-primary-20 tabular-nums" data-design-text-token="label-sm">STEP 02 // TRAIN</span>
+                  <span class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-primary-20">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">model_training</span>
+                  </span>
+                </div>
+                <h3 class="font-title text-title-md text-on-dark-surface" data-design-text-token="title-md">Model Training</h3>
+                <p class="font-body text-body-sm text-on-dark-muted" data-design-text-token="body-sm">Train, cross-validate, and benchmark domain models against strict accuracy gates.</p>
+              </div>
+              <div class="pt-space-3 border-t border-white/10 flex items-center justify-between font-mono text-[10px] uppercase text-on-dark-subtle">
+                <span>PYTORCH · MLFLOW</span>
+                <span class="text-primary-20">99.4% VAL</span>
+              </div>
+            </div>
+
+            <div data-reveal data-reveal-delay="160" class="ai-pipeline-card p-space-6 rounded-lg bg-dark-surface-elevated border border-white/10 hover:border-secondary-20/50 flex flex-col justify-between gap-space-5 is-visible" style="animation-delay: 160ms;">
+              <div class="flex flex-col gap-space-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm uppercase text-secondary-20 tabular-nums" data-design-text-token="label-sm">STEP 03 // SERVE</span>
+                  <span class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-secondary-20">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+                  </span>
+                </div>
+                <h3 class="font-title text-title-md text-on-dark-surface" data-design-text-token="title-md">Real-Time Inference</h3>
+                <p class="font-body text-body-sm text-on-dark-muted" data-design-text-token="body-sm">Deploy low-latency inference endpoints directly into your live product workflows.</p>
+              </div>
+              <div class="pt-space-3 border-t border-white/10 flex items-center justify-between font-mono text-[10px] uppercase text-on-dark-subtle">
+                <span>FASTAPI · ONNX</span>
+                <span class="text-secondary-20">&lt;18MS P99</span>
+              </div>
+            </div>
+
+            <div data-reveal data-reveal-delay="240" class="ai-pipeline-card p-space-6 rounded-lg bg-dark-surface-elevated border border-white/10 hover:border-primary-20/50 flex flex-col justify-between gap-space-5 is-visible" style="animation-delay: 240ms;">
+              <div class="flex flex-col gap-space-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm uppercase text-primary-20 tabular-nums" data-design-text-token="label-sm">STEP 04 // MONITOR</span>
+                  <span class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-primary-20">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
+                  </span>
+                </div>
+                <h3 class="font-title text-title-md text-on-dark-surface" data-design-text-token="title-md">Continuous Drift Guard</h3>
+                <p class="font-body text-body-sm text-on-dark-muted" data-design-text-token="body-sm">Detect feature drift, log edge cases, and trigger automated retraining with zero downtime.</p>
+              </div>
+              <div class="pt-space-3 border-t border-white/10 flex items-center justify-between font-mono text-[10px] uppercase text-on-dark-subtle">
+                <span>AUTO-RETRAIN</span>
+                <span class="text-primary-20">24/7 GUARD</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Production AI & Data Stack Strip -->
+          
+        </div>
+      </section>
+
+      <!-- 3B. Applied AI Use Cases & Measurable Impact -->
+      <section aria-labelledby="ai-usecases-heading" class="w-full bg-secondary-bg border-t border-border-subtle">
+        <div class="max-w-[1320px] mx-auto px-space-6 lg:px-page-margin py-space-16 lg:py-space-24 flex flex-col gap-space-10">
+          <div data-reveal class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-6 is-visible">
+            <div class="flex flex-col gap-space-3 max-w-2xl">
+              <span class="font-label text-label-md uppercase text-primary-accent" data-design-text-token="label-md">APPLIED INTELLIGENCE</span>
+              <h2 id="ai-usecases-heading" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-primary-text text-balance">
+                Where Data Mining Delivers ROI.
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-secondary-text max-w-md text-pretty" data-design-text-token="body-md">
+              Practical machine learning deployments engineered for measurable operational speed, accuracy, and cost reduction.
+            </p>
+          </div>
+
+          <div class="ai-roi-grid grid grid-cols-1 md:grid-cols-3 gap-grid-gutter">
+            <article data-reveal class="group relative overflow-hidden p-space-8 bg-surface-elevated border border-border-subtle rounded-lg ai-roi-card flex flex-col justify-between gap-space-6 is-visible">
+              <div class="flex flex-col gap-space-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-secondary-accent">LOGISTICS &amp; SUPPLY</span>
+                  <span class="ai-roi-icon material-symbols-outlined text-[20px] text-secondary-accent" aria-hidden="true">inventory_2</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-primary-text">Demand &amp; Inventory Forecasting</h3>
+                <p class="font-body text-body-sm text-secondary-text text-pretty">
+                  Multi-horizon time-series models predict SKU demand spikes, seasonal shifts, and warehouse replenishment windows weeks in advance.
+                </p>
+              </div>
+              <div class="pt-space-4 border-t border-border-subtle flex items-center justify-between">
+                <span class="ai-roi-metric font-display text-headline-md text-secondary-accent tabular-nums">+34%</span>
+                <span class="font-label text-label-sm uppercase text-muted-ink">FORECAST ACCURACY</span>
+              </div>
+              <span aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 right-0 h-[3px] bg-secondary-accent scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out"></span>
+            </article>
+
+            <article data-reveal data-reveal-delay="80" class="group relative overflow-hidden p-space-8 bg-surface-elevated border border-border-subtle rounded-lg ai-roi-card flex flex-col justify-between gap-space-6 is-visible" style="animation-delay: 80ms;">
+              <div class="flex flex-col gap-space-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-primary-accent">FINTECH &amp; RISK</span>
+                  <span class="ai-roi-icon material-symbols-outlined text-[20px] text-primary-accent" aria-hidden="true">verified_user</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-primary-text">Fraud &amp; Anomaly Detection</h3>
+                <p class="font-body text-body-sm text-secondary-text text-pretty">
+                  Real-time graph mining and outlier scoring intercept suspicious transactions and behavioral anomalies before settlement.
+                </p>
+              </div>
+              <div class="pt-space-4 border-t border-border-subtle flex items-center justify-between">
+                <span class="ai-roi-metric font-display text-headline-md text-primary-accent tabular-nums">99.2%</span>
+                <span class="font-label text-label-sm uppercase text-muted-ink">ANOMALY RECALL</span>
+              </div>
+              <span aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 right-0 h-[3px] bg-primary-accent scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out"></span>
+            </article>
+
+            <article data-reveal data-reveal-delay="160" class="group relative overflow-hidden p-space-8 bg-surface-elevated border border-border-subtle rounded-lg ai-roi-card flex flex-col justify-between gap-space-6 is-visible" style="animation-delay: 160ms;">
+              <div class="flex flex-col gap-space-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-secondary-accent">SAAS &amp; RETENTION</span>
+                  <span class="ai-roi-icon material-symbols-outlined text-[20px] text-secondary-accent" aria-hidden="true">group_work</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-primary-text">Churn &amp; Cohort Mining</h3>
+                <p class="font-body text-body-sm text-secondary-text text-pretty">
+                  Unsupervised clustering uncovers high-value user segments and early churn triggers to automate retention workflows.
+                </p>
+              </div>
+              <div class="pt-space-4 border-t border-border-subtle flex items-center justify-between">
+                <span class="ai-roi-metric font-display text-headline-md text-secondary-accent tabular-nums">4.2x</span>
+                <span class="font-label text-label-sm uppercase text-muted-ink">FASTER ETL INSIGHTS</span>
+              </div>
+              <span aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 right-0 h-[3px] bg-secondary-accent scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out"></span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Conversion CTA Section -->
+      <section aria-labelledby="ai-cta-heading" class="w-full bg-primary-bg niso-cta-wash border-t border-border-subtle">
+        <div class="max-w-[1320px] mx-auto px-space-6 lg:px-page-margin py-space-16 lg:py-space-24">
+          <div data-reveal class="p-space-8 lg:p-space-16 bg-surface-elevated border border-border-subtle rounded-lg niso-card flex flex-col lg:flex-row lg:items-center justify-between gap-space-8">
+            <div class="flex flex-col gap-space-4 max-w-2xl">
+              <span class="font-label text-label-md uppercase text-secondary-accent" data-design-text-token="label-md">INTELLIGENT SYSTEMS</span>
+              <h2 id="ai-cta-heading" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-primary-text text-balance">
+                Ready to put your data to work?
+              </h2>
+              <p class="font-body text-body-md text-secondary-text text-pretty" data-design-text-token="body-md">
+                Discuss your predictive modeling, data mining, or AI automation goals with our machine learning engineers.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-space-4 shrink-0">
+              <a href="../contact-us/ContactUs.html#inquiry-form" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-space-2 px-space-8 py-space-4 bg-primary-accent text-on-primary-accent rounded-xs font-title text-label-lg hover:bg-primary-accent-hover hover:-translate-y-0.5 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent transition-all duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Integrate AI Capabilities</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="../services/Services.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-space-6 py-space-4 bg-surface-elevated text-primary-text border border-border-strong rounded-xs font-title text-label-lg hover:border-primary-accent hover:text-primary-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">All Services</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 5. Editorial Footer -->
+    <footer class="w-full bg-dark-surface text-on-dark-surface border-t border-white/10">
+      <div class="max-w-[1320px] mx-auto px-space-6 lg:px-page-margin pt-space-16 pb-space-12">
+
+        <div class="grid grid-cols-12 gap-y-space-12 lg:gap-grid-gutter pb-space-16 border-b border-white/10">
+
+          <div class="col-span-12 lg:col-span-4 flex flex-col gap-space-6 lg:pr-space-6">
+            <a href="../homepage/Homepage.html" class="inline-flex items-center gap-space-3 group whitespace-nowrap shrink-0 w-fit focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-20 rounded-xs">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAA3NCSVQICAjb4U/gAAAAM1BMVEVHcEyPj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+6FGtcAAAAEHRSTlMAB/Xnwpsh1BSIrjJhUEF1iXT2QwAAAKR6VFh0UmF3IHByb2ZpbGUgdHlwZSBBUFAxAAAYlX1OQQrDMAy75xV9gmI7TvKcMNJRGNvo/w+zlxRaGJOI7QgjOdz7s+/bbXnvr3V79LA4omiQKpUagIIBBiIherc6MDtHm8iGPP80utaSIae9hguSbShrzPa+gu+iDh85YpmMgB9z8pLDhH/rhCZ+E009X6Oh5qnJ0pMxGomzZRVWn5UZ/+kIH9WuQKr32C+BAAADiElEQVRYhd1XR6LjIAwNvYPvf9pBEgIcO212M9r8H1B5qsiPx39MvoSogWIo9mfpFNyxk4pF/CCez9JDh/kWR1Y34kjxGxXpzjqTDB8dCfKNfCeX3op7vfOaXFOqNYf9VOZ38Jf3Lu/++hKXivBSvk74ul4u7XLOfJJX5fbexvcYEssb/wpiYZa7OFj1fFmNVvKQSptZhZPp6qIY6ZfjSoS9nCRXoR9s6oLSDM6R5vZcjdKIk4bnQJYTNC4HqY0xejiu0smLc0EJtftP5SBDGq4nwjNKaNjSdw4QLkpn2L0UTS795hpHSygdWsR0Krq2tVQKn3VTyKsLhF0nXjsw70ciaBAIPYPfiH3VuicAEX9olkfUyqljdDFqiFvE2lTQtrhm4LfErgsCKR299gMbogzk8VTgFgBUXlB+69ssMT6ZPbdnHzz9LAwGNEVMuw/aaUhHD6wZluwyyT2XqWgwBYpYCjqUKTayzQP2nKLOTWlWVtIA4ICvzTpuAKmfCzn48imRcakLBKwcSmzjBawnRAaJEDMI6qSg8b8W/jRiZooAqpABSJagY7G7MBV4kK0c6YMDhEozJ5LQ+T2IkXVZUlB2Bf3QgJOFY692BVRY0o8gZkAaHsJoLZ8VTAQnBcOYFlQHsnThI6KrYcgr8C5TYtLFha4BFToAl3rsunA/iX5WDBhXYHq4OGpPzlJ9CHqPVei3qXNF34cS1CIFuDdhhsyCPsxdxePVDFjfDXW4LOABUKW7IS0p6INSYGlBiMzqpssDY3F0qYwPQOvCDoOgLSABAIaTQDVy8zoIaF2Q6GOxdbbsjalksdLgAj1Y0sfzXJ3RkDjQ+vAtXpGXIpI1zVapS9SLXcFqTKWV0lYIP062PMRobDpOzT318MEDVXpx9kDiiASw2NxYRaNI36wa4aAMVNDVJ5tgeTLqbpJ41eCEl73hvRV80stDrAgc9zsAU4T2DJOJNi8s9vMj8pJ64UjvJb3VY78h+/yMXx/4M6UDS+lw2o2eHBveWFPiB3mqPbv62VU+5u74RP25KnOuqnyaXp8dIN4Os2jYF+sQF7xmvd70NrI0pPYT3oLjd5u7fmq3zBHRX27+7dQuaY75b+Vhbk2sdb0SX+IHggC2ZFM22872eeFfFI4Lvd3VL2Qv8vrHry/9bP6XDy+gtH++yPC5fC801/NDtb8Qf8BnhpNSxfb+S+kfpz+RoVUGBWnPXwAAAABJRU5ErkJggg==" alt="NISO DYNAMIC logo" class="w-7 h-7 object-contain shrink-0 brightness-125">
+              <span class="font-display font-bold text-title-md tracking-tight text-on-dark-surface group-hover:text-primary-20 transition-colors duration-state-change ease-state-change">NISO DYNAMIC</span>
+            </a>
+
+            <p class="font-body text-body-md text-on-dark-muted max-w-sm text-pretty" data-design-text-token="body-md">
+              Niso, one company with everything you need to implement your ideas in the realm of technology and software.
+            </p>
+
+            <div class="flex items-center gap-space-4 pt-space-2">
+              <a href="https://instagram.com/nisodynamic" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-on-dark-muted hover:text-primary-20 transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Instagram</a>
+              <span class="text-white/25" aria-hidden="true">/</span>
+              <a href="https://facebook.com/nisodynamic" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-on-dark-muted hover:text-primary-20 transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Facebook</a>
+              <span class="text-white/25" aria-hidden="true">/</span>
+              <a href="https://linkedin.com/company/nisodynamic" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-on-dark-muted hover:text-primary-20 transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">LinkedIn</a>
+            </div>
+          </div>
+
+          <div class="col-span-6 sm:col-span-4 lg:col-span-2 flex flex-col gap-space-4">
+            <h3 class="font-label text-label-md uppercase text-primary-20" data-design-text-token="label-md">Company</h3>
+            <ul class="flex flex-col gap-space-3">
+              <li><a href="../homepage/Homepage.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Home</a></li>
+              <li><a href="../portfolio/Portfolio.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Portfolio</a></li>
+              <li><a href="../about-us/AboutUs.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">About Us</a></li>
+              <li><a href="../contact-us/ContactUs.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div class="col-span-6 sm:col-span-4 lg:col-span-3 flex flex-col gap-space-4">
+            <h3 class="font-label text-label-md uppercase text-primary-20" data-design-text-token="label-md">Services</h3>
+            <ul class="flex flex-col gap-space-3">
+              <li><a href="../design-brand-strategy/DesignBrandStrategy.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Design &amp; Brand Strategy</a></li>
+              <li><a href="../development-engineering/DevelopmentEngineering.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Development</a></li>
+              <li><a href="../infrastructure/Infrastructure.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Infrastructure</a></li>
+              <li><a href="../services/Services.html#quality-assurance" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Quality Assurance</a></li>
+              <li><a href="AIDataMining.html" class="font-body text-body-sm text-on-dark-surface transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">AI &amp; Data Mining</a></li>
+              <li><a href="../services/Services.html#optimization-upgrade" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Optimization &amp; Upgrade</a></li>
+            </ul>
+          </div>
+
+          <div class="col-span-12 sm:col-span-4 lg:col-span-3 flex flex-col gap-space-4">
+            <h3 class="font-label text-label-md uppercase text-primary-20" data-design-text-token="label-md">Contact</h3>
+            <div class="flex flex-col gap-space-3">
+              <div class="flex flex-col gap-space-1">
+                <span class="font-label text-label-sm uppercase text-on-dark-subtle" data-design-text-token="label-sm">E-mail</span>
+                <a href="mailto:support@nisodynamic.com" class="font-body text-body-sm text-on-dark-surface hover:text-primary-20 transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">
+                  support@nisodynamic.com
+                </a>
+              </div>
+              <a href="../contact-us/ContactUs.html" class="inline-flex items-center gap-space-1 font-title text-label-lg text-primary-20 hover:text-white transition-colors duration-state-change ease-state-change w-fit pt-space-2">
+                <span data-design-text-token="label-lg">Contact Page</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="pt-space-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-4">
+          <p class="font-body text-body-sm text-on-dark-subtle" data-design-text-token="body-sm">
+            Copyright © 2026 Niso Dynamic. All rights reserved.
+          </p>
+          <div class="flex items-center gap-space-6">
+            <a href="../contact-us/ContactUs.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Privacy Policy</a>
+            <a href="../contact-us/ContactUs.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Terms of Use</a>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Back to Top Button -->
+  <button id="niso-back-to-top" type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:&#39;smooth&#39;})" class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-xs bg-surface-elevated border border-border-strong text-primary-text hover:text-primary-accent hover:border-primary-accent flex items-center justify-center transition-all duration-200 shadow-lg opacity-100">
+    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_upward</span>
+  </button>
+
+  <div id="niso-theme-fade-veil" aria-hidden="true" style="background-color: #FFFFFF;"></div>
+
+  <script>
+    (function () {
+      var modeTabs = document.querySelectorAll('[data-ai-mode-tab]');
+      var modePanels = document.querySelectorAll('[data-ai-mode-panel]');
+      modeTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var targetMode = tab.getAttribute('data-ai-mode-tab');
+          modeTabs.forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('text-on-dark-surface', active);
+            t.classList.toggle('text-on-dark-muted', !active);
+          });
+          modePanels.forEach(function (p) {
+            p.classList.toggle('is-active', p.getAttribute('data-ai-mode-panel') === targetMode);
+          });
+        });
+      });
+
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var targets = document.querySelectorAll('[data-reveal]');
+      if (!targets.length || prefersReduced || !('IntersectionObserver' in window)) {
+        for (var i = 0; i < targets.length; i++) targets[i].classList.add('is-visible');
+      } else {
+        var revealEl = function (el) {
+          var delay = el.getAttribute('data-reveal-delay');
+          if (delay) el.style.animationDelay = delay + 'ms';
+          el.classList.add('is-visible');
+        };
+        var io = new IntersectionObserver(function (entries) {
+          for (var j = 0; j < entries.length; j++) {
+            if (entries[j].isIntersecting) {
+              revealEl(entries[j].target);
+              io.unobserve(entries[j].target);
+            }
+          }
+        }, { threshold: 0.08, rootMargin: '0px 0px -24% 0px' });
+        var armed = false;
+        var armScrollReveal = function () {
+          if (armed) return;
+          armed = true;
+          document.documentElement.classList.add('niso-scroll-ready');
+          for (var k = 0; k < targets.length; k++) {
+            var rect = targets[k].getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.72 && rect.bottom > 80) {
+              revealEl(targets[k]);
+            } else {
+              io.observe(targets[k]);
+            }
+          }
+        };
+        window.addEventListener('scroll', armScrollReveal, { once: true, passive: true });
+      }
+
+      var stepCards = document.querySelectorAll('[data-ai-step]');
+      var stepPills = document.querySelectorAll('[data-ai-step-pill]');
+      var loopRows = document.querySelectorAll('[data-ai-loop-row]');
+      var stepCounter = document.getElementById('ai-step-counter');
+      var lastActiveStep = -1;
+
+      function setActiveStep(activeIdx) {
+        if (!stepCards.length || activeIdx === lastActiveStep) return;
+        lastActiveStep = activeIdx;
+        for (var s = 0; s < stepCards.length; s++) {
+          stepCards[s].classList.remove('is-active-step', 'is-passed-step', 'is-upcoming-step');
+          if (s === activeIdx) {
+            stepCards[s].classList.add('is-active-step');
+          } else if (s < activeIdx) {
+            stepCards[s].classList.add('is-passed-step');
+          } else {
+            stepCards[s].classList.add('is-upcoming-step');
+          }
+        }
+        if (stepCounter) {
+          stepCounter.textContent = '0' + (activeIdx + 1) + ' / 0' + stepCards.length;
+        }
+        for (var p = 0; p < stepPills.length; p++) {
+          if (p === activeIdx) {
+            stepPills[p].classList.add('is-active-pill');
+          } else {
+            stepPills[p].classList.remove('is-active-pill');
+          }
+        }
+        var targetLoop = activeIdx === 0 ? 0 : (activeIdx <= 2 ? 1 : 2);
+        for (var r = 0; r < loopRows.length; r++) {
+          var labelSpan = loopRows[r].querySelector('span:first-child');
+          if (r === targetLoop) {
+            loopRows[r].classList.add('is-current-loop');
+            if (labelSpan) {
+              labelSpan.classList.remove('text-secondary-text');
+              labelSpan.classList.add('text-primary-text', 'font-medium');
+            }
+          } else {
+            loopRows[r].classList.remove('is-current-loop');
+            if (labelSpan) {
+              labelSpan.classList.add('text-secondary-text');
+              labelSpan.classList.remove('text-primary-text', 'font-medium');
+            }
+          }
+        }
+      }
+
+      function updateAiSteps() {
+        if (!stepCards.length) return;
+        var focusY = window.innerHeight * 0.46;
+        var bestIdx = 0;
+        var bestDist = Infinity;
+        for (var i = 0; i < stepCards.length; i++) {
+          var rect = stepCards[i].getBoundingClientRect();
+          var center = rect.top + rect.height * 0.5;
+          var dist = Math.abs(center - focusY);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = i;
+          }
+        }
+        setActiveStep(bestIdx);
+      }
+
+      stepPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var idx = parseInt(pill.getAttribute('data-ai-step-pill'), 10);
+          var card = stepCards[idx];
+          if (!card) return;
+          document.documentElement.classList.add('niso-scroll-ready');
+          var rect = card.getBoundingClientRect();
+          var targetY = (window.scrollY || window.pageYOffset || 0) + rect.top - (window.innerHeight * 0.42) + (rect.height * 0.5);
+          window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+        });
+      });
+
+      var bar = document.getElementById('niso-scroll-progress');
+      var btn = document.getElementById('niso-back-to-top');
+      var hdr = document.getElementById('niso-header');
+      function onScroll() {
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var y = window.scrollY || window.pageYOffset || 0;
+        if (hdr) {
+          hdr.classList.toggle('is-scrolled', y > 24);
+        }
+        if (bar && docH > 0) {
+          bar.style.width = Math.min(100, Math.max(0, (y / docH) * 100)).toFixed(2) + '%';
+        }
+        if (btn) {
+          if (y > 420) {
+            btn.classList.remove('opacity-0', 'pointer-events-none');
+            btn.classList.add('opacity-100');
+          } else {
+            btn.classList.add('opacity-0', 'pointer-events-none');
+            btn.classList.remove('opacity-100');
+          }
+        }
+        updateAiSteps();
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      var veil = document.getElementById('niso-theme-fade-veil');
+      try {
+        var incoming = sessionStorage.getItem('niso-theme-fade');
+        if (incoming && veil) {
+          veil.style.backgroundColor = incoming;
+          veil.classList.add('is-visible');
+          sessionStorage.removeItem('niso-theme-fade');
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              veil.classList.remove('is-visible');
+            });
+          });
+        }
+      } catch (e) {}
+
+      var buttons = document.querySelectorAll('[data-niso-theme-toggle]');
+      buttons.forEach(function (tbtn) {
+        tbtn.addEventListener('click', function () {
+          var targetHref = tbtn.getAttribute('data-target-href');
+          if (!targetHref) return;
+          tbtn.classList.add('is-switching');
+          if (veil) {
+            veil.style.backgroundColor = '#FFFFFF';
+            veil.classList.add('is-visible');
+          }
+          try {
+            sessionStorage.setItem('niso-theme-fade', '#FFFFFF');
+          } catch (e) {}
+          setTimeout(function () {
+            window.location.href = targetHref;
+          }, 260);
+        });
+      });
+    })();
+  </script>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe>  <!-- Global Magnetic Cursor -->
+  <style>
+    @media (hover: hover) and (pointer: fine) {
+      html.niso-magnetic-active,
+      html.niso-magnetic-active body,
+      html.niso-magnetic-active a,
+      html.niso-magnetic-active button,
+      html.niso-magnetic-active [role="button"],
+      html.niso-magnetic-active .niso-card {
+        cursor: none !important;
+      }
+      html.niso-magnetic-active input,
+      html.niso-magnetic-active textarea,
+      html.niso-magnetic-active select {
+        cursor: text !important;
+      }
+    }
+    #niso-global-cursor-ring {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(29, 32, 46, 0.42);
+      background-color: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+      transition:
+        width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        height 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 200ms ease,
+        background-color 200ms ease,
+        opacity 180ms ease;
+      will-change: transform, width, height;
+    }
+    #niso-global-cursor-ring.is-on-dark {
+      border-color: rgba(255, 255, 255, 0.48);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    #niso-global-cursor-ring.is-snapped-coral {
+      border-color: #CE2D3D;
+      background-color: rgba(206, 45, 61, 0.09);
+    }
+    #niso-global-cursor-ring.is-snapped-blue {
+      border-color: #096BB8;
+      background-color: rgba(9, 107, 184, 0.09);
+    }
+    #niso-global-cursor-ring.is-badge {
+      width: 68px;
+      height: 68px;
+      border-color: #1D202E;
+      background-color: #1D202E;
+      color: #FFFFFF;
+    }
+    #niso-global-cursor-dot {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: #CE2D3D;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+      transition: opacity 180ms ease, background-color 180ms ease;
+      will-change: transform;
+    }
+    #niso-global-cursor-dot.is-snapped {
+      opacity: 0.25 !important;
+    }
+    .niso-magnet-transition {
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+      #niso-global-cursor-ring, #niso-global-cursor-dot { display: none !important; }
+    }
+  </style>
+  <div id="niso-global-cursor-ring" aria-hidden="true" style="transform: translate3d(631.9px, 571.2px, 0px) translate(-50%, -50%); opacity: 1;">
+    <span id="niso-global-cursor-label" class="font-label text-label-sm uppercase tracking-wider opacity-0 transition-opacity duration-200" style="opacity: 0;">OPEN</span>
+  </div>
+  <div id="niso-global-cursor-dot" aria-hidden="true" style="transform: translate3d(647.1px, 577.2px, 0px) translate(-50%, -50%); opacity: 1;"></div>
+  <script>
+    (function () {
+      if (window.__nisoMagneticCursorInit) return;
+      window.__nisoMagneticCursorInit = true;
+      var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!finePointer || reducedMotion) return;
+
+      var ring = document.getElementById('niso-global-cursor-ring');
+      var dot = document.getElementById('niso-global-cursor-dot');
+      var label = document.getElementById('niso-global-cursor-label');
+      if (!ring || !dot) return;
+
+      var px = -100, py = -100, rx = -100, ry = -100;
+      var started = false;
+      var activeTarget = null;
+      var activeMode = '';
+
+      function clearSnap() {
+        ring.style.width = '';
+        ring.style.height = '';
+        ring.style.borderRadius = '';
+        ring.classList.remove('is-snapped-coral', 'is-snapped-blue', 'is-badge');
+        dot.classList.remove('is-snapped');
+        if (label) label.style.opacity = '0';
+      }
+
+      function findTarget(node) {
+        if (!node || node === document.body) return null;
+        var el = node.closest('a[href], button:not([disabled]), [role="button"], [onclick], [data-magnetic]');
+        if (!el || el.getAttribute('aria-disabled') === 'true') return null;
+        return el;
+      }
+
+      function isInputLike(node) {
+        return !!(node && node.closest && node.closest('input, textarea, select, [contenteditable="true"]'));
+      }
+
+      document.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        px = e.clientX;
+        py = e.clientY;
+        if (!started) {
+          started = true;
+          rx = px;
+          ry = py;
+          document.documentElement.classList.add('niso-magnetic-active');
+        }
+        dot.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0) translate(-50%,-50%)';
+
+        if (isInputLike(e.target)) {
+          ring.style.opacity = '0';
+          dot.style.opacity = '0';
+          return;
+        }
+        ring.style.opacity = '1';
+        dot.style.opacity = '1';
+
+        var onDark = !!(e.target && e.target.closest && e.target.closest('footer, .bg-dark-surface, .bg-dark-surface-deep, .bg-dark-surface-elevated'));
+        ring.classList.toggle('is-on-dark', onDark);
+
+        var t = findTarget(e.target);
+        if (t !== activeTarget) {
+          if (activeTarget && activeMode === 'pull') {
+            activeTarget.style.transform = '';
+          }
+          clearSnap();
+          activeTarget = t;
+          activeMode = '';
+
+          if (activeTarget) {
+            var rect = activeTarget.getBoundingClientRect();
+            if (rect.width > 280 && rect.height > 84) {
+              if (rect.width < 900 && rect.height < 640) {
+                activeMode = 'badge';
+                ring.classList.add('is-badge');
+                dot.classList.add('is-snapped');
+                if (label) label.style.opacity = '1';
+              }
+            } else if (rect.width > 0 && rect.height > 0 && rect.width <= 280 && rect.height <= 84) {
+              activeMode = 'pull';
+              activeTarget.classList.add('niso-magnet-transition');
+              var cs = window.getComputedStyle(activeTarget);
+              var pad = 8;
+              ring.style.width = Math.round(rect.width + pad * 2) + 'px';
+              ring.style.height = Math.round(rect.height + pad * 2) + 'px';
+              ring.style.borderRadius = cs.borderRadius;
+              var isBlue = activeTarget.className.indexOf('secondary-accent') !== -1 || activeTarget.getAttribute('data-magnet-tone') === 'blue';
+              ring.classList.add(isBlue ? 'is-snapped-blue' : 'is-snapped-coral');
+              dot.classList.add('is-snapped');
+            }
+          }
+        }
+
+        if (activeTarget && activeMode === 'pull') {
+          var r = activeTarget.getBoundingClientRect();
+          var dx = Math.max(-12, Math.min(12, (px - (r.left + r.width * 0.5)) * 0.32));
+          var dy = Math.max(-10, Math.min(10, (py - (r.top + r.height * 0.5)) * 0.32));
+          activeTarget.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
+        }
+      }, { passive: true });
+
+      document.addEventListener('pointerleave', function () {
+        ring.style.opacity = '0';
+        dot.style.opacity = '0';
+        if (activeTarget && activeMode === 'pull') activeTarget.style.transform = '';
+        activeTarget = null;
+        clearSnap();
+      });
+
+      function tick() {
+        var tx = px, ty = py;
+        if (activeTarget && activeMode === 'pull') {
+          var r = activeTarget.getBoundingClientRect();
+          tx = r.left + r.width * 0.5;
+          ty = r.top + r.height * 0.5;
+        }
+        rx += (tx - rx) * 0.18;
+        ry += (ty - ry) * 0.18;
+        ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0) translate(-50%,-50%)';
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body></html>

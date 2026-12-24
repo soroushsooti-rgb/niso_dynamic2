@@ -1,0 +1,1452 @@
+<!DOCTYPE html><html lang="en" class="niso-magnetic-active niso-scroll-ready"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NISO DYNAMIC — Enterprise Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-bg': '#FFFFFF',
+        'secondary-bg': '#F8F7F7',
+        'primary-text': '#1D202E',
+        'secondary-text': '#585A62',
+        'primary-accent': '#CE2D3D',
+        'on-primary-accent': '#FFFFFF',
+        'primary-accent-hover': '#B52230',
+        'on-primary-accent-hover': '#FFFFFF',
+        'secondary-accent': '#096BB8',
+        'on-secondary-accent': '#FFFFFF',
+        'surface-elevated': '#FFFFFF',
+        'on-surface-elevated': '#1D202E',
+        'dark-surface': '#1D202E',
+        'on-dark-surface': '#FFFFFF',
+        'dark-surface-elevated': '#262A3C',
+        'dark-surface-deep': '#141620',
+        'on-dark-muted': '#D1D5E0',
+        'on-dark-subtle': '#9CA0AC',
+        'warm-highlight': '#F15663',
+        'warm-highlight-soft': '#FDE8EA',
+        'border-subtle': 'rgba(29, 32, 46, 0.08)',
+        'border-strong': 'rgba(29, 32, 46, 0.16)',
+        'muted-ink': '#6B6F7D',
+        'primary-20': '#FCDADF',
+        'primary-40': '#F15663',
+        'primary-80': '#8F1D27',
+        'secondary-20': '#D6ECFC',
+        'secondary-90': '#0D3B66',
+        'error': '#DC3545',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '10px',
+        'sm': '14px',
+        'DEFAULT': '16px',
+        'md': '18px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-12': '48px',
+        'space-16': '64px',
+        'space-24': '96px',
+        'space-32': '128px',
+        'grid-gutter': '24px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Bitter"', 'sans-serif'],
+        'headline': ['"Bitter"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-xl-mobile': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '29px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,600;0,700;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    html, body {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FFFFFF; }
+    ::-webkit-scrollbar-thumb { background: rgba(29, 32, 46, 0.18); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D93847; }
+
+    .niso-hero-wash {
+      background-image:
+        radial-gradient(ellipse 65% 55% at 15% 0%, rgba(252, 218, 223, 0.45), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 88% 18%, rgba(214, 236, 252, 0.35), transparent 68%);
+    }
+
+    .niso-cta-wash {
+      background-image:
+        radial-gradient(ellipse 70% 80% at 90% 15%, rgba(252, 218, 223, 0.65), transparent 65%),
+        radial-gradient(ellipse 55% 65% at 10% 90%, rgba(214, 236, 252, 0.45), transparent 65%);
+    }
+
+    @keyframes ent-tier-float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes ent-vector-flow {
+      to { stroke-dashoffset: -24; }
+    }
+    @keyframes ent-node-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); }
+    }
+    .ent-float-slow {
+      animation: ent-tier-float 4.8s ease-in-out infinite;
+    }
+    .ent-float-fast {
+      animation: ent-tier-float 4.2s ease-in-out 0.8s infinite;
+    }
+    .ent-vector-trace {
+      stroke-dasharray: 5 7;
+      animation: ent-vector-flow 2.4s linear infinite;
+    }
+    .ent-pulse-node {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ent-node-pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes ent-bar-pulse {
+      0%, 100% { transform: scaleY(0.55); opacity: 0.65; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    .ent-bar {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: ent-bar-pulse 2.2s ease-in-out infinite;
+    }
+    .ent-bar-2 { animation-delay: 220ms; }
+    .ent-bar-3 { animation-delay: 440ms; }
+    .ent-bar-4 { animation-delay: 660ms; }
+    .ent-bar-5 { animation-delay: 880ms; }
+
+    .ent-tab-btn {
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+    .ent-tab-btn.is-active {
+      background-color: #CE2D3D;
+      color: #FFFFFF;
+      border-color: #CE2D3D;
+    }
+    .ent-tab-panel {
+      display: none;
+    }
+    .ent-tab-panel.is-active {
+      display: flex;
+      animation: reveal-up 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .ent-models-grid .ent-model-card {
+      box-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.38);
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 380ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms ease, box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1), background-color 300ms ease;
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+    html.niso-scroll-ready .ent-models-grid .ent-model-card.is-visible {
+      animation: none !important;
+    }
+    .ent-models-grid:has(.ent-model-card:hover) .ent-model-card:not(:hover) {
+      opacity: 0.54;
+    }
+    .ent-models-grid .ent-model-card:hover {
+      transform: scale(1.015);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 24px 48px -14px rgba(0, 0, 0, 0.52);
+      z-index: 2;
+    }
+
+    @keyframes reveal-up {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    html.niso-scroll-ready [data-reveal]:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    html.niso-scroll-ready [data-reveal].is-visible {
+      animation: reveal-up 780ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .niso-card {
+      box-shadow: 0 1px 2px rgba(29, 32, 46, 0.04), 0 12px 32px -12px rgba(29, 32, 46, 0.08);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease, border-color 220ms ease;
+    }
+    .niso-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px rgba(29, 32, 46, 0.06), 0 22px 44px -14px rgba(29, 32, 46, 0.13);
+    }
+
+    .niso-dark-card {
+      box-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.38);
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, background-color 220ms ease;
+    }
+    .niso-dark-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .niso-theme-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, background-color 200ms ease, color 200ms ease;
+    }
+    .niso-theme-btn:hover { transform: translateY(-1px); }
+    .niso-theme-btn:active { transform: scale(0.94); }
+    .niso-theme-icon {
+      position: absolute;
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+    }
+    .niso-theme-btn:hover .niso-theme-icon-active { transform: rotate(22deg) scale(1.08); }
+    .niso-theme-btn.is-switching .niso-theme-icon-active { transform: rotate(180deg) scale(0.5); opacity: 0; }
+    .niso-theme-btn.is-switching .niso-theme-icon-next { transform: rotate(0deg) scale(1); opacity: 1; }
+    .niso-theme-icon-next { transform: rotate(-180deg) scale(0.5); opacity: 0; }
+
+    #niso-theme-fade-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #niso-theme-fade-veil.is-visible { opacity: 1; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .ent-float-slow, .ent-float-fast, .ent-vector-trace, .ent-pulse-node, [data-reveal].is-visible { animation: none !important; }
+      .niso-card:hover, .niso-dark-card:hover { transform: none !important; }
+    }
+
+    /* Animated Services Mega-Dropdown */
+    #nav-services-panel {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-6px);
+      border-top-color: transparent;
+      box-shadow: none;
+      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.24s ease,
+                  transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.24s ease,
+                  box-shadow 0.3s ease,
+                  visibility 0s linear 0.34s;
+    }
+    #nav-services-panel > div {
+      overflow: hidden;
+      min-height: 0;
+      transition: padding-top 0.34s cubic-bezier(0.22, 1, 0.36, 1), padding-bottom 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #nav-services-panel:not(.is-open) > div {
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+    #nav-services-panel.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+      border-top-color: rgba(29, 32, 46, 0.08);
+      box-shadow: 0 18px 40px -14px rgba(29, 32, 46, 0.14);
+      transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.28s ease 0.04s,
+                  transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  box-shadow 0.34s ease,
+                  visibility 0s linear 0s;
+    }
+    #nav-services-panel .grid.grid-cols-2 > a {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
+    }
+    #nav-services-panel.is-open .grid.grid-cols-2 > a {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #nav-services-panel.is-open .grid.grid-cols-2 > a:nth-child(1) { transition-delay: 0.05s; }
+    #nav-services-panel.is-open .grid.grid-cols-2 > a:nth-child(2) { transition-delay: 0.09s; }
+    #nav-services-panel.is-open .grid.grid-cols-2 > a:nth-child(3) { transition-delay: 0.13s; }
+    #nav-services-panel.is-open .grid.grid-cols-2 > a:nth-child(4) { transition-delay: 0.16s; }
+    #nav-services-btn .material-symbols-outlined {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #nav-services-btn[aria-expanded="true"] .material-symbols-outlined {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-primary-bg text-primary-text font-body antialiased selection:bg-primary-20 selection:text-primary-80">
+
+  <!-- Warm Scroll Reading Progress Bar -->
+  <div id="niso-scroll-progress" aria-hidden="true" style="position: fixed; top: 0px; left: 0px; height: 3px; width: 35.25%; z-index: 60; pointer-events: none; background: linear-gradient(90deg, rgb(217, 56, 71) 0%, rgb(241, 86, 99) 55%, rgb(13, 119, 201) 100%);"></div>
+
+  <div class="min-h-[1024px] flex flex-col bg-primary-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <style>
+      #niso-header-bar {
+        transition: background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                    backdrop-filter 280ms cubic-bezier(0.22, 1, 0.36, 1),
+                    -webkit-backdrop-filter 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #niso-header.is-scrolled #niso-header-bar {
+        background-color: rgba(255, 255, 255, 0.58);
+        -webkit-backdrop-filter: blur(22px) saturate(180%);
+        backdrop-filter: blur(22px) saturate(180%);
+        border-color: rgba(255, 255, 255, 0.72);
+        box-shadow: 0 12px 32px -10px rgba(29, 32, 46, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      }
+      #niso-header.is-scrolled nav[aria-label="Primary Navigation"] {
+        background-color: rgba(248, 247, 247, 0.55);
+        border-color: rgba(29, 32, 46, 0.08);
+      }
+    </style>
+    <!-- Sticky Editorial Navigation Header -->
+    <header id="niso-header" class="sticky top-0 z-40 w-full px-space-4 sm:px-space-6 pt-space-3 pb-space-2 pointer-events-none">
+      <div id="niso-header-bar" class="pointer-events-auto max-w-[1320px] mx-auto px-space-4 sm:px-space-5 h-[66px] rounded-full bg-transparent border border-transparent shadow-none flex items-center justify-between gap-space-2 lg:gap-space-4">
+
+        <!-- Brand Mark -->
+        <a href="../homepage/Homepage.html" class="inline-flex items-center gap-space-3 group whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-accent rounded-full pl-space-1 pr-space-2 py-space-1">
+          <span class="w-9 h-9 rounded-full bg-dark-surface flex items-center justify-center shrink-0 shadow-xs group-hover:bg-primary-accent transition-colors duration-state-change ease-state-change">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAA3NCSVQICAjb4U/gAAAAM1BMVEVHcEyPj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+6FGtcAAAAEHRSTlMAB/Xnwpsh1BSIrjJhUEF1iXT2QwAAAKR6VFh0UmF3IHByb2ZpbGUgdHlwZSBBUFAxAAAYlX1OQQrDMAy75xV9gmI7TvKcMNJRGNvo/w+zlxRaGJOI7QgjOdz7s+/bbXnvr3V79LA4omiQKpUagIIBBiIherc6MDtHm8iGPP80utaSIae9hguSbShrzPa+gu+iDh85YpmMgB9z8pLDhH/rhCZ+E009X6Oh5qnJ0pMxGomzZRVWn5UZ/+kIH9WuQKr32C+BAAADiElEQVRYhd1XR6LjIAwNvYPvf9pBEgIcO212M9r8H1B5qsiPx39MvoSogWIo9mfpFNyxk4pF/CCez9JDh/kWR1Y34kjxGxXpzjqTDB8dCfKNfCeX3op7vfOaXFOqNYf9VOZ38Jf3Lu/++hKXivBSvk74ul4u7XLOfJJX5fbexvcYEssb/wpiYZa7OFj1fFmNVvKQSptZhZPp6qIY6ZfjSoS9nCRXoR9s6oLSDM6R5vZcjdKIk4bnQJYTNC4HqY0xejiu0smLc0EJtftP5SBDGq4nwjNKaNjSdw4QLkpn2L0UTS795hpHSygdWsR0Krq2tVQKn3VTyKsLhF0nXjsw70ciaBAIPYPfiH3VuicAEX9olkfUyqljdDFqiFvE2lTQtrhm4LfErgsCKR299gMbogzk8VTgFgBUXlB+69ssMT6ZPbdnHzz9LAwGNEVMuw/aaUhHD6wZluwyyT2XqWgwBYpYCjqUKTayzQP2nKLOTWlWVtIA4ICvzTpuAKmfCzn48imRcakLBKwcSmzjBawnRAaJEDMI6qSg8b8W/jRiZooAqpABSJagY7G7MBV4kK0c6YMDhEozJ5LQ+T2IkXVZUlB2Bf3QgJOFY692BVRY0o8gZkAaHsJoLZ8VTAQnBcOYFlQHsnThI6KrYcgr8C5TYtLFha4BFToAl3rsunA/iX5WDBhXYHq4OGpPzlJ9CHqPVei3qXNF34cS1CIFuDdhhsyCPsxdxePVDFjfDXW4LOABUKW7IS0p6INSYGlBiMzqpssDY3F0qYwPQOvCDoOgLSABAIaTQDVy8zoIaF2Q6GOxdbbsjalksdLgAj1Y0sfzXJ3RkDjQ+vAtXpGXIpI1zVapS9SLXcFqTKWV0lYIP062PMRobDpOzT318MEDVXpx9kDiiASw2NxYRaNI36wa4aAMVNDVJ5tgeTLqbpJ41eCEl73hvRV80stDrAgc9zsAU4T2DJOJNi8s9vMj8pJ64UjvJb3VY78h+/yMXx/4M6UDS+lw2o2eHBveWFPiB3mqPbv62VU+5u74RP25KnOuqnyaXp8dIN4Os2jYF+sQF7xmvd70NrI0pPYT3oLjd5u7fmq3zBHRX27+7dQuaY75b+Vhbk2sdb0SX+IHggC2ZFM22872eeFfFI4Lvd3VL2Qv8vrHry/9bP6XDy+gtH++yPC5fC801/NDtb8Qf8BnhpNSxfb+S+kfpz+RoVUGBWnPXwAAAABJRU5ErkJggg==" alt="NISO DYNAMIC logo" class="w-5 h-5 object-contain brightness-0 invert">
+          </span>
+          <span class="font-display font-bold text-title-md tracking-tight text-primary-text group-hover:text-primary-accent transition-colors duration-state-change ease-state-change">NISO DYNAMIC</span>
+        </a>
+
+        <!-- Desktop Primary Navigation (Segmented Pill Bar) -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 p-1 rounded-full bg-secondary-bg/90 border border-border-subtle">
+          <button id="nav-services-btn" type="button" aria-expanded="false" aria-controls="nav-services-panel" aria-current="page" onclick="const p=document.getElementById(&#39;nav-services-panel&#39;); const isOpen=p.classList.toggle(&#39;is-open&#39;); this.setAttribute(&#39;aria-expanded&#39;, String(isOpen));" class="inline-flex items-center gap-space-1 px-space-3 lg:px-space-4 py-space-1.5 rounded-full whitespace-nowrap shrink-0 font-title text-label-lg transition-all duration-state-change ease-state-change bg-dark-surface text-on-dark-surface shadow-sm">
+            <span data-design-text-token="label-lg">Services</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+          </button>
+
+          <a href="../portfolio/Portfolio.html" class="px-space-3 lg:px-space-4 py-space-1.5 rounded-full whitespace-nowrap shrink-0 font-title text-label-lg transition-all duration-state-change ease-state-change text-secondary-text hover:text-primary-text hover:bg-surface-elevated/90">
+            <span data-design-text-token="label-lg">Portfolio</span>
+          </a>
+
+          <a href="../contact-us/ContactUs.html" class="px-space-3 lg:px-space-4 py-space-1.5 rounded-full whitespace-nowrap shrink-0 font-title text-label-lg transition-all duration-state-change ease-state-change text-secondary-text hover:text-primary-text hover:bg-surface-elevated/90">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+
+          <a href="../about-us/AboutUs.html" class="px-space-3 lg:px-space-4 py-space-1.5 rounded-full whitespace-nowrap shrink-0 font-title text-label-lg transition-all duration-state-change ease-state-change text-secondary-text hover:text-primary-text hover:bg-surface-elevated/90">
+            <span data-design-text-token="label-lg">About Us</span>
+          </a>
+        </nav>
+
+        <!-- Right Action Hierarchy -->
+        <div class="hidden md:flex items-center gap-space-3">
+          <!-- COMPONENT: button-with-icon -->
+          <a href="../contact-us/ContactUs.html#inquiry-form" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-space-2 whitespace-nowrap shrink-0 md:px-space-4 lg:px-space-6 py-space-2 bg-primary-accent text-on-primary-accent rounded-xs font-title text-label-lg hover:bg-primary-accent-hover hover:-translate-y-0.5 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent transition-all duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Get in Touch</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <!-- Mobile Actions -->
+        <div class="flex md:hidden items-center gap-space-2">
+          <button id="mobile-nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" onclick="const d=document.getElementById(&#39;mobile-nav-drawer&#39;); const closed=d.classList.toggle(&#39;hidden&#39;); this.setAttribute(&#39;aria-expanded&#39;, String(!closed)); this.querySelector(&#39;span&#39;).textContent = closed ? &#39;menu&#39; : &#39;close&#39;;" class="md:hidden inline-flex items-center justify-center w-10 h-10 bg-secondary-bg text-primary-text border border-border-subtle rounded-xs hover:border-primary-accent hover:text-primary-accent transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Desktop Services Mega-Dropdown -->
+      <div id="nav-services-panel" class="w-full px-space-4 sm:px-space-6 pt-space-1 bg-transparent border-0 shadow-none pointer-events-none">
+        <div class="pointer-events-auto max-w-[1320px] mx-auto px-space-6 lg:px-space-8 py-space-8 rounded-2xl bg-surface-elevated/95 backdrop-blur-xl border border-border-subtle shadow-2xl">
+          <div class="grid grid-cols-12 gap-grid-gutter">
+            <div class="col-span-3 pr-space-6 border-r border-border-subtle flex flex-col justify-between">
+              <div>
+                <span class="font-label text-label-md uppercase text-secondary-accent block mb-space-2">ENTERPRISE &amp; MODULAR</span>
+                <p class="font-headline text-title-lg text-primary-text mb-space-3">From your mind to reality.</p>
+                <p class="font-body text-body-sm text-secondary-text">
+                  Engage a self-managed Niso Dynamic product team or integrate specialized capabilities into your existing engineering org.
+                </p>
+              </div>
+              <a href="../services/Services.html" class="inline-flex items-center gap-space-2 mt-space-6 font-title text-label-lg text-primary-accent hover:text-primary-accent-hover transition-colors duration-state-change ease-state-change">
+                <span>All Services</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+            <div class="col-span-9 grid grid-cols-2 gap-space-4">
+              <a href="../design-brand-strategy/DesignBrandStrategy.html" class="group p-space-4 bg-secondary-bg border border-border-subtle rounded-xl hover:border-primary-accent hover:bg-primary-20/30 transition-all duration-state-change ease-state-change">
+                <div class="font-title text-title-md text-primary-text mb-space-1 group-hover:text-primary-accent">Design &amp; Brand Strategy</div>
+                <p class="font-body text-body-sm text-secondary-text">Brand identity systems and product UI/UX architecture.</p>
+              </a>
+              <a href="../development-engineering/DevelopmentEngineering.html" class="group p-space-4 bg-secondary-bg border border-border-subtle rounded-xl hover:border-primary-accent hover:bg-primary-20/30 transition-all duration-state-change ease-state-change">
+                <div class="font-title text-title-md text-primary-text mb-space-1 group-hover:text-primary-accent">Development</div>
+                <p class="font-body text-body-sm text-secondary-text">Full-stack web, mobile, and enterprise software engineering.</p>
+              </a>
+              <a href="../infrastructure/Infrastructure.html" class="group p-space-4 bg-secondary-bg border border-border-subtle rounded-xl hover:border-secondary-accent hover:bg-secondary-20/30 transition-all duration-state-change ease-state-change">
+                <div class="font-title text-title-md text-primary-text mb-space-1 group-hover:text-secondary-accent">Infrastructure</div>
+                <p class="font-body text-body-sm text-secondary-text">On-demand, cloud-native architectures built for scale.</p>
+              </a>
+              <a href="../ai-data-mining/AIDataMining.html" class="group p-space-4 bg-secondary-bg border border-border-subtle rounded-xl hover:border-primary-accent hover:bg-primary-20/30 transition-all duration-state-change ease-state-change">
+                <div class="font-title text-title-md text-primary-text mb-space-1 group-hover:text-primary-accent">AI &amp; Data Mining</div>
+                <p class="font-body text-body-sm text-secondary-text">Intelligent automation and predictive data pipelines.</p>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-drawer" class="pointer-events-auto hidden md:hidden max-w-[1320px] mx-auto mt-space-2 rounded-2xl bg-surface-elevated/95 backdrop-blur-xl border border-border-subtle px-space-6 py-space-6 shadow-2xl">
+        <div class="flex flex-col gap-space-4">
+          <a href="../services/Services.html" class="py-space-2 border-b border-border-subtle font-display text-headline-lg-mobile text-primary-text">Services</a>
+          <a href="../portfolio/Portfolio.html" class="py-space-2 border-b border-border-subtle font-display text-headline-lg-mobile text-primary-text">Portfolio</a>
+          <a href="../contact-us/ContactUs.html" class="py-space-2 border-b border-border-subtle font-display text-headline-lg-mobile text-primary-text">Contact</a>
+          <a href="../about-us/AboutUs.html" class="py-space-2 border-b border-border-subtle font-display text-headline-lg-mobile text-primary-text">About Us</a>
+          <a href="../contact-us/ContactUs.html#inquiry-form" class="mt-space-2 w-full inline-flex items-center justify-center gap-space-2 px-space-6 py-space-3 bg-primary-accent text-on-primary-accent rounded-xs font-title text-label-lg">
+            <span>Get in Touch</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 flex flex-col">
+
+      <!-- 1. Hero Section with Warm Isometric Structural Growth Visual -->
+      <section aria-labelledby="enterprise-hero-heading" class="relative w-full bg-primary-bg niso-hero-wash overflow-hidden">
+        <!-- Subtle Hexagonal Infrastructure & Layered System Background Shapes -->
+        <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 z-0 overflow-hidden">
+          <svg viewBox="0 0 1440 680" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <!-- Hexagonal enterprise cluster outlines -->
+            <polygon points="1180,80 1266,130 1266,230 1180,280 1094,230 1094,130" stroke="#096BB8" stroke-opacity="0.07" stroke-width="1.25"></polygon>
+            <polygon points="1280,230 1366,280 1366,380 1280,430 1194,380 1194,280" stroke="#1D202E" stroke-opacity="0.055" stroke-width="1.25"></polygon>
+            <polygon points="1080,230 1166,280 1166,380 1080,430 994,380 994,280" stroke="#CE2D3D" stroke-opacity="0.065" stroke-width="1.25" stroke-dasharray="5 6"></polygon>
+            <!-- Layered stack lines on left -->
+            <polygon points="150,470 230,508 150,546 70,508" stroke="#1D202E" stroke-opacity="0.055" stroke-width="1.25"></polygon>
+            <polygon points="150,498 230,536 150,574 70,536" stroke="#CE2D3D" stroke-opacity="0.06" stroke-width="1.25"></polygon>
+          </svg>
+        </div>
+        <div class="relative z-10 max-w-[1320px] mx-auto px-space-6 lg:px-page-margin pt-space-16 pb-space-16 lg:pt-space-24 lg:pb-space-24">
+          <div class="grid grid-cols-12 gap-y-space-12 lg:gap-grid-gutter items-center">
+
+            <!-- Left Column: Copy & Actions -->
+            <div data-reveal class="col-span-12 lg:col-span-7 flex flex-col gap-space-6 is-visible">
+              <div class="flex items-center gap-space-3">
+                <span class="w-8 h-1 bg-primary-accent rounded-xs" aria-hidden="true"></span>
+                <span class="font-label text-label-md uppercase text-primary-accent" data-design-text-token="label-md">ENTERPRISE SOLUTIONS</span>
+              </div>
+
+              <h1 id="enterprise-hero-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile lg:text-display-xl text-primary-text text-balance">
+                Scale Your Vision with Dedicated Engineering.
+              </h1>
+
+              <p data-component-id="typography-body-lg" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-secondary-text max-w-2xl text-pretty">
+                Do you need a self-managed software development team for your project? Or an extension to your existing in-house team? Niso provides award-winning software development outsourcing as a smart, cost-effective solution.
+              </p>
+
+              <div class="pt-space-2 flex flex-wrap items-center gap-space-4">
+                <a href="../contact-us/ContactUs.html#inquiry-form" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-space-2 px-space-8 py-space-4 bg-primary-accent text-on-primary-accent rounded-xs font-title text-label-lg hover:bg-primary-accent-hover hover:-translate-y-0.5 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent transition-all duration-state-change ease-state-change niso-magnet-transition">
+                  <span data-design-text-token="label-lg">Build Your Dedicated Team</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+
+                <a href="#key-features" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-space-2 px-space-6 py-space-4 bg-surface-elevated text-primary-text border border-border-strong rounded-xs font-title text-label-lg hover:border-primary-accent hover:text-primary-accent transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-lg">Explore Key Features</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Warm Editorial 3D Architectural Grid ("Structural Growth") -->
+            <div data-reveal="media" data-reveal-delay="100" class="col-span-12 lg:col-span-5 is-visible" style="animation-delay: 100ms;">
+              <div class="p-space-6 bg-surface-elevated border border-border-subtle rounded-lg niso-card flex flex-col gap-space-4">
+                <!-- Warm Isometric 3D Structural Growth SVG -->
+                <div class="w-full bg-secondary-bg border border-border-subtle rounded-md p-space-4">
+                  <svg data-chart-animate viewBox="0 0 420 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D isometric architectural grid representing structural engineering growth" class="w-full h-auto block">
+                    <!-- Warm Coordinate Grid -->
+                    <g stroke="rgba(29, 32, 46, 0.06)" stroke-width="1">
+                      <line x1="20" y1="60" x2="400" y2="60"></line>
+                      <line x1="20" y1="120" x2="400" y2="120"></line>
+                      <line x1="20" y1="180" x2="400" y2="180"></line>
+                      <line x1="20" y1="240" x2="400" y2="240"></line>
+                      <line x1="80" y1="20" x2="80" y2="290"></line>
+                      <line x1="160" y1="20" x2="160" y2="290"></line>
+                      <line x1="240" y1="20" x2="240" y2="290"></line>
+                      <line x1="320" y1="20" x2="320" y2="290"></line>
+                    </g>
+
+                    <!-- Isometric Base Foundation Plane -->
+                    <polygon points="210,278 60,210 210,142 360,210" fill="#FFFFFF" stroke="rgba(29, 32, 46, 0.14)" stroke-width="1.25"></polygon>
+                    <line x1="135" y1="176" x2="285" y2="244" stroke="rgba(29, 32, 46, 0.12)" stroke-width="1" stroke-dasharray="3 3"></line>
+                    <line x1="285" y1="176" x2="135" y2="244" stroke="rgba(29, 32, 46, 0.12)" stroke-width="1" stroke-dasharray="3 3"></line>
+
+                    <!-- Tier 01 Module (Left - Foundation Squad) -->
+                    <g>
+                      <polygon points="120,174 75,153 120,132 165,153" fill="#FFFFFF" stroke="#585A62" stroke-width="1.25"></polygon>
+                      <polygon points="75,153 120,174 120,214 75,193" fill="#F8F7F7" stroke="#585A62" stroke-width="1.25"></polygon>
+                      <polygon points="120,174 165,153 165,193 120,214" fill="#E8E2D9" stroke="#585A62" stroke-width="1.25"></polygon>
+                    </g>
+
+                    <!-- Tier 02 Module (Center - Scaled Engineering) -->
+                    <g class="ent-float-slow">
+                      <polygon points="210,138 158,114 210,90 262,114" fill="#ABEFE6" stroke="#0D77C9" stroke-width="1.5"></polygon>
+                      <polygon points="158,114 210,138 210,208 158,184" fill="#0D77C9" stroke="#0D77C9" stroke-width="1.25"></polygon>
+                      <polygon points="210,138 262,114 262,184 210,208" fill="#174D48" stroke="#0D77C9" stroke-width="1.25"></polygon>
+                      <line x1="158" y1="148" x2="210" y2="172" stroke="rgba(255,255,255,0.28)" stroke-width="1"></line>
+                      <line x1="210" y1="172" x2="262" y2="148" stroke="rgba(255,255,255,0.28)" stroke-width="1"></line>
+                    </g>
+
+                    <!-- Tier 03 Module (Right - Full-Lifecycle Peak) -->
+                    <g class="ent-float-fast">
+                      <polygon points="300,88 248,64 300,40 352,64" fill="#FFDBCF" stroke="#D93847" stroke-width="1.5"></polygon>
+                      <polygon points="248,64 300,88 300,192 248,168" fill="#D93847" stroke="#D93847" stroke-width="1.5"></polygon>
+                      <polygon points="300,88 352,64 352,168 300,192" fill="#C02837" stroke="#D93847" stroke-width="1.5"></polygon>
+                      <line x1="248" y1="98" x2="300" y2="122" stroke="rgba(255,255,255,0.25)" stroke-width="1"></line>
+                      <line x1="300" y1="122" x2="352" y2="98" stroke="rgba(255,255,255,0.25)" stroke-width="1"></line>
+                      <line x1="248" y1="132" x2="300" y2="156" stroke="rgba(255,255,255,0.25)" stroke-width="1"></line>
+                      <line x1="300" y1="156" x2="352" y2="132" stroke="rgba(255,255,255,0.25)" stroke-width="1"></line>
+                    </g>
+
+                    <!-- Ascending Growth Vector & Anchor Nodes -->
+                    <polyline points="120,153 210,114 300,64" stroke="#F15663" stroke-width="2" stroke-linecap="round"></polyline>
+                    <path d="M120 153 L210 114 L300 64" stroke="#1D202E" stroke-width="1.5" stroke-opacity="0.45" class="ent-vector-trace"></path>
+                    <circle r="4" fill="#1D202E">
+                      <animateMotion dur="2.4s" repeatCount="indefinite" path="M120 153 L210 114 L300 64"></animateMotion>
+                    </circle>
+                    <rect x="116" y="149" width="8" height="8" rx="2" fill="#FFFFFF" stroke="#585A62" stroke-width="1.5" class="ent-pulse-node"></rect>
+                    <rect x="206" y="110" width="8" height="8" rx="2" fill="#0D77C9" stroke="#FFFFFF" stroke-width="1.5" class="ent-pulse-node" style="animation-delay: 0.6s;"></rect>
+                    <rect x="296" y="60" width="8" height="8" rx="2" fill="#D93847" stroke="#FFFFFF" stroke-width="1.5" class="ent-pulse-node" style="animation-delay: 1.2s;"></rect>
+
+                    <!-- Editorial Axis Labels -->
+                    <text x="26" y="298" fill="#585A62" font-family="Source Code Pro, monospace" font-size="9.5" font-weight="600" letter-spacing="1">01 CORE SQUAD</text>
+                    <text x="166" y="298" fill="#0D77C9" font-family="Source Code Pro, monospace" font-size="9.5" font-weight="600" letter-spacing="1">02 SCALED PODS</text>
+                    <text x="298" y="298" fill="#D93847" font-family="Source Code Pro, monospace" font-size="9.5" font-weight="600" letter-spacing="1">03 ENTERPRISE</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Enterprise Telemetry Strip -->
+          <div data-reveal class="mt-space-12 pt-space-8 border-t border-border-subtle grid grid-cols-2 lg:grid-cols-4 gap-space-6 is-visible">
+            <div class="flex flex-col gap-space-1">
+              <span class="font-label text-label-sm uppercase text-secondary-text">ONBOARDING SPEED</span>
+              <span class="font-display text-headline-md text-secondary-accent tabular-nums">&lt; 10 Days</span>
+            </div>
+            <div class="flex flex-col gap-space-1">
+              <span class="font-label text-label-sm uppercase text-secondary-text">DELIVERY VELOCITY</span>
+              <span class="font-display text-headline-md text-primary-text tabular-nums">3.4x Faster</span>
+            </div>
+            <div class="flex flex-col gap-space-1">
+              <span class="font-label text-label-sm uppercase text-secondary-text">SPRINT RELIABILITY</span>
+              <span class="font-display text-headline-md text-primary-accent tabular-nums">98.2%</span>
+            </div>
+            <div class="flex flex-col gap-space-1">
+              <span class="font-label text-label-sm uppercase text-secondary-text">PRODUCTION SLA</span>
+              <span class="font-display text-headline-md text-secondary-accent tabular-nums">99.99%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Key Features Section -->
+      <section id="key-features" aria-labelledby="key-features-heading" class="w-full bg-secondary-bg border-t border-border-subtle">
+        <div class="max-w-[1320px] mx-auto px-space-6 lg:px-page-margin py-space-16 lg:py-space-24 flex flex-col gap-space-12">
+
+          <div data-reveal class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-6 pb-space-8 border-b border-border-subtle is-visible">
+            <div class="flex flex-col gap-space-4 max-w-2xl">
+              <span class="font-label text-label-md uppercase text-secondary-accent" data-design-text-token="label-md">KEY CAPABILITIES</span>
+              <h2 id="key-features-heading" data-component-id="typography-display-lg" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-primary-text text-balance">
+                Engineered for Enterprise Velocity.
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-secondary-text max-w-md text-pretty" data-design-text-token="body-md">
+              Three foundational pillars designed to eliminate outsourcing friction and align directly with your product milestones.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-12 gap-grid-gutter">
+
+            <!-- Feature 01: Scalable Teams (7 cols) -->
+            <article data-reveal class="col-span-12 lg:col-span-7 p-space-8 bg-surface-elevated border border-border-subtle rounded-lg niso-card hover:border-primary-accent flex flex-col justify-between gap-space-6 is-visible">
+              <div class="flex flex-col gap-space-5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md uppercase text-primary-accent" data-design-text-token="label-md">CAPACITY</span>
+                  <div class="w-11 h-11 bg-primary-20/40 rounded-full flex items-center justify-center text-primary-accent">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-space-3">
+                  <h3 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">
+                    Scalable Teams
+                  </h3>
+                  <p class="font-body text-body-md text-secondary-text text-pretty max-w-xl" data-design-text-token="body-md">
+                    Expand or streamline your engineering footprint on demand. Add senior full-stack, mobile, cloud, or AI specialists without lengthy hiring cycles.
+                  </p>
+                </div>
+
+                <!-- Elastic Squad Pod Builder Visual Inset -->
+                <div class="mt-space-2 p-space-4 rounded-md bg-secondary-bg border border-border-subtle">
+                  
+                  <svg viewBox="0 0 440 104" class="w-full h-24" fill="none" aria-hidden="true">
+                    <!-- Core Hub -->
+                    <rect x="8" y="22" width="112" height="60" rx="8" fill="#1D202E"></rect>
+                    <text x="64" y="48" text-anchor="middle" fill="#FFFFFF" font-family="Source Code Pro, monospace" font-size="9.5" font-weight="600">CORE POD</text>
+                    <text x="64" y="64" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="Source Code Pro, monospace" font-size="8">PM + LEAD ARCH</text>
+
+                    <!-- Animated Traces -->
+                    <path d="M120 38 H172" stroke="#CE2D3D" stroke-width="1.6" class="ent-vector-trace"></path>
+                    <path d="M120 52 H172" stroke="#096BB8" stroke-width="1.6" class="ent-vector-trace"></path>
+                    <path d="M120 66 H172" stroke="#CE2D3D" stroke-width="1.6" class="ent-vector-trace"></path>
+
+                    <!-- Specialist Nodes -->
+                    <g class="ent-float-slow">
+                      <rect x="172" y="10" width="122" height="24" rx="5" fill="#FFFFFF" stroke="rgba(29,32,46,0.14)"></rect>
+                      <circle cx="186" cy="22" r="3.5" fill="#CE2D3D" class="ent-pulse-node"></circle>
+                      <text x="197" y="25" fill="#1D202E" font-family="Source Code Pro, monospace" font-size="8.5" font-weight="600">FULL-STACK x4</text>
+
+                      <rect x="172" y="40" width="122" height="24" rx="5" fill="#FFFFFF" stroke="rgba(29,32,46,0.14)"></rect>
+                      <circle cx="186" cy="52" r="3.5" fill="#096BB8" class="ent-pulse-node"></circle>
+                      <text x="197" y="55" fill="#1D202E" font-family="Source Code Pro, monospace" font-size="8.5" font-weight="600">MOBILE / QA x2</text>
+
+                      <rect x="172" y="70" width="122" height="24" rx="5" fill="#FFFFFF" stroke="rgba(29,32,46,0.14)"></rect>
+                      <circle cx="186" cy="82" r="3.5" fill="#CE2D3D" class="ent-pulse-node"></circle>
+                      <text x="197" y="85" fill="#1D202E" font-family="Source Code Pro, monospace" font-size="8.5" font-weight="600">CLOUD &amp; AI x2</text>
+                    </g>
+
+                    <!-- Output Metric Pill -->
+                    <path d="M294 52 H326" stroke="#096BB8" stroke-width="1.6" class="ent-vector-trace"></path>
+                    <rect x="326" y="26" width="106" height="52" rx="8" fill="#FFFFFF" stroke="#096BB8" stroke-opacity="0.4"></rect>
+                    <text x="379" y="48" text-anchor="middle" fill="#096BB8" font-family="Source Code Pro, monospace" font-size="11" font-weight="600">3.4x</text>
+                    <text x="379" y="64" text-anchor="middle" fill="#585A62" font-family="Source Code Pro, monospace" font-size="8">OUTPUT VELOCITY</text>
+                  </svg>
+                </div>
+              </div>
+              <ul class="pt-space-5 border-t border-border-subtle flex flex-wrap gap-x-space-6 gap-y-space-2">
+                <li class="flex items-center gap-space-2 font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-primary-accent" aria-hidden="true"></span>
+                  <span>Elastic Squad Sizing</span>
+                </li>
+                <li class="flex items-center gap-space-2 font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-primary-accent" aria-hidden="true"></span>
+                  <span>Cross-Functional Specialists</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Feature 02: Dedicated Project Management (5 cols) -->
+            <article data-reveal data-reveal-delay="80" class="col-span-12 lg:col-span-5 p-space-8 bg-surface-elevated border border-border-subtle rounded-lg niso-card hover:border-secondary-accent flex flex-col justify-between gap-space-6 is-visible" style="animation-delay: 80ms;">
+              <div class="flex flex-col gap-space-5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md uppercase text-secondary-accent" data-design-text-token="label-md">GOVERNANCE</span>
+                  <div class="w-11 h-11 bg-secondary-20/40 rounded-full flex items-center justify-center text-secondary-accent">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment_turned_in</span>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-space-3">
+                  <h3 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">
+                    Dedicated Project Management
+                  </h3>
+                  <p class="font-body text-body-md text-secondary-text text-pretty" data-design-text-token="body-md">
+                    Every engagement is led by a dedicated technical project manager who owns sprint velocity, risk mitigation, and clear stakeholder communication.
+                  </p>
+                </div>
+
+                <!-- Live Sprint Cadence & Velocity Inset -->
+                <div class="mt-space-2 p-space-4 rounded-md bg-secondary-bg border border-border-subtle flex flex-col gap-space-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-secondary-text">SPRINT VELOCITY</span>
+                    <span class="px-2 py-0.5 rounded-full bg-secondary-20/50 font-mono text-[10px] font-semibold text-secondary-accent">98.2% ON-TIME</span>
+                  </div>
+                  <div class="flex items-end justify-between gap-2 h-16 px-space-3 py-space-2 rounded bg-surface-elevated border border-border-subtle">
+                    <div class="flex-1 h-7 rounded-sm bg-secondary-accent/40 ent-bar"></div>
+                    <div class="flex-1 h-10 rounded-sm bg-secondary-accent/70 ent-bar ent-bar-2"></div>
+                    <div class="flex-1 h-8 rounded-sm bg-primary-accent/70 ent-bar ent-bar-3"></div>
+                    <div class="flex-1 h-12 rounded-sm bg-secondary-accent ent-bar ent-bar-4"></div>
+                    <div class="flex-1 h-11 rounded-sm bg-primary-accent ent-bar ent-bar-5"></div>
+                  </div>
+                  <div class="flex items-center justify-between font-mono text-[9.5px] text-muted-ink px-space-1">
+                    <span>S1</span>
+                    <span>S2</span>
+                    <span>S3</span>
+                    <span>S4</span>
+                    <span class="text-primary-accent font-semibold">S5 LIVE</span>
+                  </div>
+                </div>
+              </div>
+              <ul class="pt-space-5 border-t border-border-subtle flex flex-col gap-space-2">
+                <li class="flex items-center gap-space-2 font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-secondary-accent" aria-hidden="true"></span>
+                  <span>Transparent Sprint Cadences</span>
+                </li>
+                <li class="flex items-center gap-space-2 font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-secondary-accent" aria-hidden="true"></span>
+                  <span>Single Point of Accountability</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Feature 03: Full-Lifecycle Delivery (12 cols horizontal Bento) -->
+            <article data-reveal data-reveal-delay="140" class="col-span-12 p-space-5 sm:p-space-8 bg-surface-elevated border border-border-subtle rounded-lg niso-card hover:border-primary-accent grid grid-cols-1 lg:grid-cols-12 gap-space-6 lg:gap-space-8 items-center is-visible" style="animation-delay: 140ms;">
+              <div class="col-span-1 lg:col-span-5 min-w-0 flex flex-col gap-space-5">
+                <div class="flex items-center gap-space-3">
+                  <div class="w-11 h-11 bg-primary-20/40 rounded-full flex items-center justify-center text-primary-accent">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">deployed_code</span>
+                  </div>
+                  <span class="font-label text-label-md uppercase text-primary-accent" data-design-text-token="label-md">EXECUTION</span>
+                </div>
+                <h3 class="font-headline text-headline-md text-primary-text" data-design-text-token="headline-md">
+                  Full-Lifecycle Delivery
+                </h3>
+                <p class="font-body text-body-md text-secondary-text text-pretty" data-design-text-token="body-md">
+                  From system architecture and UI/UX design to CI/CD infrastructure, automated QA, and ongoing optimization—one unified pipeline from concept to scale.
+                </p>
+                <ul class="pt-space-4 border-t border-border-subtle flex flex-wrap gap-x-space-6 gap-y-space-2">
+                  <li class="flex items-center gap-space-2 font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary-accent" aria-hidden="true"></span>
+                    <span>Architecture to Production</span>
+                  </li>
+                  <li class="flex items-center gap-space-2 font-body text-body-sm text-secondary-text" data-design-text-token="body-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-primary-accent" aria-hidden="true"></span>
+                    <span>Zero-Regression QA Standards</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Unified Concept-to-Scale Pipeline Diagram -->
+              <div class="col-span-1 lg:col-span-7 min-w-0 p-space-4 sm:p-space-5 bg-secondary-bg border border-border-subtle rounded-lg">
+                
+                <svg viewBox="0 0 640 132" class="w-full h-auto block" role="img" aria-label="Unified concept to scale pipeline diagram: Architecture, UI and UX, Build, Automated QA, and Scale">
+                  <!-- Connecting Animated Pipeline Track -->
+                  <line x1="68" y1="68" x2="572" y2="68" stroke="rgba(29,32,46,0.12)" stroke-width="2"></line>
+                  <line x1="68" y1="68" x2="572" y2="68" stroke="#CE2D3D" stroke-width="2" stroke-linecap="round" class="ent-vector-trace"></line>
+
+                  <!-- Stage 1: ARCH -->
+                  <g class="ent-float-slow">
+                    <rect x="16" y="28" width="104" height="80" rx="8" fill="#FFFFFF" stroke="rgba(29,32,46,0.12)"></rect>
+                    <circle cx="68" cy="54" r="14" fill="rgba(206,45,61,0.10)"></circle>
+                    <circle cx="68" cy="54" r="5" fill="#CE2D3D" class="ent-pulse-node"></circle>
+                    <text x="68" y="84" text-anchor="middle" fill="#1D202E" font-family="Source Code Pro, monospace" font-size="11" font-weight="600">01 ARCH</text>
+                    <text x="68" y="98" text-anchor="middle" fill="#6B6F7D" font-family="Instrument Sans, sans-serif" font-size="9.5">System Specs</text>
+                  </g>
+
+                  <!-- Stage 2: UI / UX -->
+                  <g class="ent-float-fast">
+                    <rect x="142" y="28" width="104" height="80" rx="8" fill="#FFFFFF" stroke="rgba(29,32,46,0.12)"></rect>
+                    <circle cx="194" cy="54" r="14" fill="rgba(9,107,184,0.10)"></circle>
+                    <circle cx="194" cy="54" r="5" fill="#096BB8" class="ent-pulse-node" style="animation-delay: 300ms;"></circle>
+                    <text x="194" y="84" text-anchor="middle" fill="#1D202E" font-family="Source Code Pro, monospace" font-size="11" font-weight="600">02 UI / UX</text>
+                    <text x="194" y="98" text-anchor="middle" fill="#6B6F7D" font-family="Instrument Sans, sans-serif" font-size="9.5">Design Tokens</text>
+                  </g>
+
+                  <!-- Stage 3: BUILD -->
+                  <g class="ent-float-slow">
+                    <rect x="268" y="28" width="104" height="80" rx="8" fill="#FFFFFF" stroke="rgba(29,32,46,0.12)"></rect>
+                    <circle cx="320" cy="54" r="14" fill="rgba(206,45,61,0.10)"></circle>
+                    <circle cx="320" cy="54" r="5" fill="#CE2D3D" class="ent-pulse-node" style="animation-delay: 600ms;"></circle>
+                    <text x="320" y="84" text-anchor="middle" fill="#1D202E" font-family="Source Code Pro, monospace" font-size="11" font-weight="600">03 BUILD</text>
+                    <text x="320" y="98" text-anchor="middle" fill="#6B6F7D" font-family="Instrument Sans, sans-serif" font-size="9.5">Core Services</text>
+                  </g>
+
+                  <!-- Stage 4: AUTO QA -->
+                  <g class="ent-float-fast">
+                    <rect x="394" y="28" width="104" height="80" rx="8" fill="#FFFFFF" stroke="rgba(29,32,46,0.12)"></rect>
+                    <circle cx="446" cy="54" r="14" fill="rgba(9,107,184,0.10)"></circle>
+                    <circle cx="446" cy="54" r="5" fill="#096BB8" class="ent-pulse-node" style="animation-delay: 900ms;"></circle>
+                    <text x="446" y="84" text-anchor="middle" fill="#1D202E" font-family="Source Code Pro, monospace" font-size="11" font-weight="600">04 AUTO QA</text>
+                    <text x="446" y="98" text-anchor="middle" fill="#6B6F7D" font-family="Instrument Sans, sans-serif" font-size="9.5">Zero-Regression</text>
+                  </g>
+
+                  <!-- Stage 5: SCALE -->
+                  <g class="ent-float-slow">
+                    <rect x="520" y="28" width="104" height="80" rx="8" fill="#1D202E" stroke="#1D202E"></rect>
+                    <circle cx="572" cy="54" r="14" fill="rgba(206,45,61,0.22)"></circle>
+                    <circle cx="572" cy="54" r="5" fill="#CE2D3D" class="ent-pulse-node" style="animation-delay: 1200ms;"></circle>
+                    <text x="572" y="84" text-anchor="middle" fill="#FFFFFF" font-family="Source Code Pro, monospace" font-size="11" font-weight="600">05 SCALE</text>
+                    <text x="572" y="98" text-anchor="middle" fill="rgba(255,255,255,0.68)" font-family="Instrument Sans, sans-serif" font-size="9.5">99.99% Uptime</text>
+                  </g>
+                </svg>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Engagement Models: Self-Managed vs. In-House Extension (Deep Espresso Contrast Band) -->
+      <section aria-labelledby="models-heading" class="w-full bg-dark-surface text-on-dark-surface">
+        <div class="max-w-[1320px] mx-auto px-space-6 lg:px-page-margin py-space-16 lg:py-space-24">
+          <div class="grid grid-cols-12 gap-y-space-12 lg:gap-grid-gutter items-start">
+
+            <div data-reveal class="col-span-12 lg:col-span-4 flex flex-col gap-space-4 is-visible">
+              <span class="font-label text-label-md uppercase text-primary-20" data-design-text-token="label-md">OPERATIONAL MODELS</span>
+              <h2 id="models-heading" data-component-id="typography-display-lg" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-dark-surface text-balance">
+                Two Ways to Partner.
+              </h2>
+              <p class="font-body text-body-md text-on-dark-muted text-pretty" data-design-text-token="body-md">
+                Choose the operational structure that fits your internal engineering maturity and delivery timeline.
+              </p>
+            </div>
+
+            <div class="ent-models-grid col-span-12 lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-grid-gutter">
+              <div data-reveal class="ent-model-card p-space-8 bg-dark-surface-elevated border border-white/10 rounded-lg flex flex-col justify-between gap-space-6 is-visible">
+                <div class="flex flex-col gap-space-4">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-md uppercase text-primary-20" data-design-text-token="label-md">MODEL A</span>
+                    <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-primary-20">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hub</span>
+                    </div>
+                  </div>
+                  <h3 class="font-headline text-headline-md text-on-dark-surface" data-design-text-token="headline-md">Self-Managed Product Team</h3>
+                  <p class="font-body text-body-md text-on-dark-muted text-pretty" data-design-text-token="body-md">
+                    We assemble and manage the complete multidisciplinary squad—product lead, designers, engineers, and QA—delivering turnkey milestones against your strategic goals.
+                  </p>
+
+                  <!-- Turnkey Pod Visual -->
+                  <div class="mt-space-1 p-space-3 rounded bg-white/5 border border-white/10 flex items-center justify-between gap-space-2">
+                    <span class="px-2 py-1 rounded bg-white/10 font-mono text-[10px] text-on-dark-surface">PM</span>
+                    <span class="text-on-dark-muted text-xs">→</span>
+                    <span class="px-2 py-1 rounded bg-white/10 font-mono text-[10px] text-on-dark-surface">UX</span>
+                    <span class="text-on-dark-muted text-xs">→</span>
+                    <span class="px-2 py-1 rounded bg-white/10 font-mono text-[10px] text-on-dark-surface">ENG</span>
+                    <span class="text-on-dark-muted text-xs">→</span>
+                    <span class="px-2 py-1 rounded bg-primary-accent/80 font-mono text-[10px] text-white font-semibold">SHIP</span>
+                  </div>
+
+                  <div class="flex flex-col gap-space-2 pt-space-2 font-body text-body-sm text-on-dark-muted">
+                    <div class="flex items-center justify-between py-space-1 border-b border-white/5">
+                      <span class="text-on-dark-subtle">Kickoff Speed</span>
+                      <span class="font-mono text-xs text-on-dark-surface">10 Business Days</span>
+                    </div>
+                    <div class="flex items-center justify-between py-space-1">
+                      <span class="text-on-dark-subtle">Best For</span>
+                      <span class="font-mono text-xs text-primary-20">Greenfield &amp; Core Platforms</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="pt-space-4 border-t border-white/10 flex items-center justify-between">
+                  <span class="font-label text-label-sm uppercase text-on-dark-subtle" data-design-text-token="label-sm">TURNKEY OWNERSHIP</span>
+                  <span class="font-label text-label-sm uppercase text-primary-20" data-design-text-token="label-sm">END-TO-END</span>
+                </div>
+              </div>
+
+              <div data-reveal data-reveal-delay="80" class="ent-model-card p-space-8 bg-dark-surface-elevated border border-white/10 rounded-lg flex flex-col justify-between gap-space-6 is-visible" style="animation-delay: 80ms;">
+                <div class="flex flex-col gap-space-4">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-md uppercase text-secondary-20" data-design-text-token="label-md">MODEL B</span>
+                    <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-secondary-20">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">extension</span>
+                    </div>
+                  </div>
+                  <h3 class="font-headline text-headline-md text-on-dark-surface" data-design-text-token="headline-md">In-House Team Extension</h3>
+                  <p class="font-body text-body-md text-on-dark-muted text-pretty" data-design-text-token="body-md">
+                    Embed vetted Niso engineers directly into your existing repositories, standups, and CI/CD workflows to accelerate delivery without expanding fixed overhead.
+                  </p>
+
+                  <!-- Embedded Repo Sync Visual -->
+                  <div class="mt-space-1 p-space-3 rounded bg-white/5 border border-white/10 flex items-center justify-between gap-space-2">
+                    <span class="px-2 py-1 rounded bg-secondary-accent/80 font-mono text-[10px] text-white font-semibold">NISO DEVS</span>
+                    <span class="text-on-dark-muted text-xs">+</span>
+                    <span class="px-2 py-1 rounded bg-white/10 font-mono text-[10px] text-on-dark-surface">YOUR REPO</span>
+                    <span class="text-on-dark-muted text-xs">+</span>
+                    <span class="px-2 py-1 rounded bg-white/10 font-mono text-[10px] text-on-dark-surface">CI/CD</span>
+                  </div>
+
+                  <div class="flex flex-col gap-space-2 pt-space-2 font-body text-body-sm text-on-dark-muted">
+                    <div class="flex items-center justify-between py-space-1 border-b border-white/5">
+                      <span class="text-on-dark-subtle">Integration</span>
+                      <span class="font-mono text-xs text-on-dark-surface">Your Slack, Jira &amp; Git</span>
+                    </div>
+                    <div class="flex items-center justify-between py-space-1">
+                      <span class="text-on-dark-subtle">Best For</span>
+                      <span class="font-mono text-xs text-secondary-20">Scaling Active Roadmaps</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="pt-space-4 border-t border-white/10 flex items-center justify-between">
+                  <span class="font-label text-label-sm uppercase text-on-dark-subtle" data-design-text-token="label-sm">DIRECT INTEGRATION</span>
+                  <span class="font-label text-label-sm uppercase text-secondary-20" data-design-text-token="label-sm">CO-MANAGED</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 3B. Enterprise Governance & Security Guarantees -->
+      <section aria-labelledby="governance-heading" class="w-full bg-secondary-bg border-t border-border-subtle">
+        <div class="max-w-[1320px] mx-auto px-space-6 lg:px-page-margin py-space-16 lg:py-space-20 flex flex-col gap-space-10">
+          <div data-reveal class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-6 pb-space-6 border-b border-border-subtle is-visible">
+            <div class="flex flex-col gap-space-3 max-w-2xl">
+              <span class="font-label text-label-md uppercase text-primary-accent" data-design-text-token="label-md">ENTERPRISE ASSURANCE</span>
+              <h2 id="governance-heading" class="font-display text-headline-lg text-primary-text text-balance" data-design-text-token="headline-lg">
+                Built for Security, IP Protection &amp; Continuity.
+              </h2>
+            </div>
+            <p class="font-body text-body-md text-secondary-text max-w-md text-pretty" data-design-text-token="body-md">
+              Every enterprise engagement runs under strict compliance, full source-code ownership, and predictable SLA guarantees.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-grid-gutter">
+            <div data-reveal class="p-space-6 bg-surface-elevated border border-border-subtle rounded-lg niso-card hover:border-primary-accent flex flex-col gap-space-4 is-visible">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] uppercase text-primary-accent font-semibold">01 · IP &amp; NDA</span>
+                <span class="material-symbols-outlined text-[20px] text-primary-accent" aria-hidden="true">verified_user</span>
+              </div>
+              <h3 class="font-title text-title-lg text-primary-text">100% Client IP Ownership</h3>
+              <p class="font-body text-body-sm text-secondary-text text-pretty">
+                All repositories, architecture docs, and cloud assets live inside your organization from day one under ironclad mutual NDA.
+              </p>
+            </div>
+
+            <div data-reveal data-reveal-delay="80" class="p-space-6 bg-surface-elevated border border-border-subtle rounded-lg niso-card hover:border-secondary-accent flex flex-col gap-space-4 is-visible" style="animation-delay: 80ms;">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] uppercase text-secondary-accent font-semibold">02 · TRANSPARENCY</span>
+                <span class="material-symbols-outlined text-[20px] text-secondary-accent" aria-hidden="true">analytics</span>
+              </div>
+              <h3 class="font-title text-title-lg text-primary-text">Live Sprint Telemetry</h3>
+              <p class="font-body text-body-sm text-secondary-text text-pretty">
+                Weekly executive demos, burn-down visibility, and automated CI/CD quality reports keep leadership informed at every step.
+              </p>
+            </div>
+
+            <div data-reveal data-reveal-delay="160" class="p-space-6 bg-surface-elevated border border-border-subtle rounded-lg niso-card hover:border-primary-accent flex flex-col gap-space-4 is-visible" style="animation-delay: 160ms;">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] uppercase text-primary-accent font-semibold">03 · CONTINUITY</span>
+                <span class="material-symbols-outlined text-[20px] text-primary-accent" aria-hidden="true">shield_lock</span>
+              </div>
+              <h3 class="font-title text-title-lg text-primary-text">Zero-Friction Knowledge Transfer</h3>
+              <p class="font-body text-body-sm text-secondary-text text-pretty">
+                Standardized documentation, clean modular codebases, and smooth handoff protocols eliminate vendor lock-in.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Conversion CTA Section -->
+      <section aria-labelledby="enterprise-cta-heading" class="w-full bg-primary-bg niso-cta-wash border-t border-border-subtle">
+        <div class="max-w-[1320px] mx-auto px-space-6 lg:px-page-margin py-space-16 lg:py-space-24">
+          <div data-reveal class="p-space-8 lg:p-space-16 bg-surface-elevated border border-border-subtle rounded-lg niso-card flex flex-col lg:flex-row lg:items-center justify-between gap-space-8 is-visible">
+            <div class="flex flex-col gap-space-4 max-w-2xl">
+              <span class="font-label text-label-md uppercase text-primary-accent" data-design-text-token="label-md">DEDICATED ENGINEERING</span>
+              <h2 id="enterprise-cta-heading" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-primary-text text-balance">
+                Ready to assemble your enterprise squad?
+              </h2>
+              <p class="font-body text-body-md text-secondary-text text-pretty" data-design-text-token="body-md">
+                Share your roadmap and technical requirements to launch a dedicated team or seamlessly extend your engineering org.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-space-4 shrink-0">
+              <a href="../contact-us/ContactUs.html#inquiry-form" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-space-2 px-space-8 py-space-4 bg-primary-accent text-on-primary-accent rounded-xs font-title text-label-lg hover:bg-primary-accent-hover hover:-translate-y-0.5 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent transition-all duration-state-change ease-state-change niso-magnet-transition">
+                <span data-design-text-token="label-lg">Build Your Dedicated Team</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+              <a href="../services/Services.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-space-6 py-space-4 bg-surface-elevated text-primary-text border border-border-strong rounded-xs font-title text-label-lg hover:border-primary-accent hover:text-primary-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-accent transition-colors duration-state-change ease-state-change niso-magnet-transition">
+                <span data-design-text-token="label-lg">All Services</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 5. Editorial Footer -->
+    <footer class="w-full bg-dark-surface text-on-dark-surface border-t border-white/10">
+      <div class="max-w-[1320px] mx-auto px-space-6 lg:px-page-margin pt-space-16 pb-space-12">
+
+        <div class="grid grid-cols-12 gap-y-space-12 lg:gap-grid-gutter pb-space-16 border-b border-white/10">
+
+          <div class="col-span-12 lg:col-span-4 flex flex-col gap-space-6 lg:pr-space-6">
+            <a href="../homepage/Homepage.html" class="inline-flex items-center gap-space-3 group whitespace-nowrap shrink-0 w-fit focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-20 rounded-xs">
+              <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAA3NCSVQICAjb4U/gAAAAM1BMVEVHcEyPj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+6FGtcAAAAEHRSTlMAB/Xnwpsh1BSIrjJhUEF1iXT2QwAAAKR6VFh0UmF3IHByb2ZpbGUgdHlwZSBBUFAxAAAYlX1OQQrDMAy75xV9gmI7TvKcMNJRGNvo/w+zlxRaGJOI7QgjOdz7s+/bbXnvr3V79LA4omiQKpUagIIBBiIherc6MDtHm8iGPP80utaSIae9hguSbShrzPa+gu+iDh85YpmMgB9z8pLDhH/rhCZ+E009X6Oh5qnJ0pMxGomzZRVWn5UZ/+kIH9WuQKr32C+BAAADiElEQVRYhd1XR6LjIAwNvYPvf9pBEgIcO212M9r8H1B5qsiPx39MvoSogWIo9mfpFNyxk4pF/CCez9JDh/kWR1Y34kjxGxXpzjqTDB8dCfKNfCeX3op7vfOaXFOqNYf9VOZ38Jf3Lu/++hKXivBSvk74ul4u7XLOfJJX5fbexvcYEssb/wpiYZa7OFj1fFmNVvKQSptZhZPp6qIY6ZfjSoS9nCRXoR9s6oLSDM6R5vZcjdKIk4bnQJYTNC4HqY0xejiu0smLc0EJtftP5SBDGq4nwjNKaNjSdw4QLkpn2L0UTS795hpHSygdWsR0Krq2tVQKn3VTyKsLhF0nXjsw70ciaBAIPYPfiH3VuicAEX9olkfUyqljdDFqiFvE2lTQtrhm4LfErgsCKR299gMbogzk8VTgFgBUXlB+69ssMT6ZPbdnHzz9LAwGNEVMuw/aaUhHD6wZluwyyT2XqWgwBYpYCjqUKTayzQP2nKLOTWlWVtIA4ICvzTpuAKmfCzn48imRcakLBKwcSmzjBawnRAaJEDMI6qSg8b8W/jRiZooAqpABSJagY7G7MBV4kK0c6YMDhEozJ5LQ+T2IkXVZUlB2Bf3QgJOFY692BVRY0o8gZkAaHsJoLZ8VTAQnBcOYFlQHsnThI6KrYcgr8C5TYtLFha4BFToAl3rsunA/iX5WDBhXYHq4OGpPzlJ9CHqPVei3qXNF34cS1CIFuDdhhsyCPsxdxePVDFjfDXW4LOABUKW7IS0p6INSYGlBiMzqpssDY3F0qYwPQOvCDoOgLSABAIaTQDVy8zoIaF2Q6GOxdbbsjalksdLgAj1Y0sfzXJ3RkDjQ+vAtXpGXIpI1zVapS9SLXcFqTKWV0lYIP062PMRobDpOzT318MEDVXpx9kDiiASw2NxYRaNI36wa4aAMVNDVJ5tgeTLqbpJ41eCEl73hvRV80stDrAgc9zsAU4T2DJOJNi8s9vMj8pJ64UjvJb3VY78h+/yMXx/4M6UDS+lw2o2eHBveWFPiB3mqPbv62VU+5u74RP25KnOuqnyaXp8dIN4Os2jYF+sQF7xmvd70NrI0pPYT3oLjd5u7fmq3zBHRX27+7dQuaY75b+Vhbk2sdb0SX+IHggC2ZFM22872eeFfFI4Lvd3VL2Qv8vrHry/9bP6XDy+gtH++yPC5fC801/NDtb8Qf8BnhpNSxfb+S+kfpz+RoVUGBWnPXwAAAABJRU5ErkJggg==" alt="NISO DYNAMIC logo" class="w-7 h-7 object-contain shrink-0 brightness-125">
+              <span class="font-display font-bold text-title-md tracking-tight text-on-dark-surface group-hover:text-primary-20 transition-colors duration-state-change ease-state-change">NISO DYNAMIC</span>
+            </a>
+
+            <p class="font-body text-body-md text-on-dark-muted max-w-sm text-pretty" data-design-text-token="body-md">
+              Niso, one company with everything you need to implement your ideas in the realm of technology and software.
+            </p>
+
+            <div class="flex items-center gap-space-4 pt-space-2">
+              <a href="https://instagram.com/nisodynamic" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-on-dark-muted hover:text-primary-20 transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Instagram</a>
+              <span class="text-white/25" aria-hidden="true">/</span>
+              <a href="https://facebook.com/nisodynamic" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-on-dark-muted hover:text-primary-20 transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Facebook</a>
+              <span class="text-white/25" aria-hidden="true">/</span>
+              <a href="https://linkedin.com/company/nisodynamic" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-on-dark-muted hover:text-primary-20 transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">LinkedIn</a>
+            </div>
+          </div>
+
+          <div class="col-span-6 sm:col-span-4 lg:col-span-2 flex flex-col gap-space-4">
+            <h3 class="font-label text-label-md uppercase text-primary-20" data-design-text-token="label-md">Company</h3>
+            <ul class="flex flex-col gap-space-3">
+              <li><a href="../homepage/Homepage.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Home</a></li>
+              <li><a href="../portfolio/Portfolio.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Portfolio</a></li>
+              <li><a href="../about-us/AboutUs.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">About Us</a></li>
+              <li><a href="../contact-us/ContactUs.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div class="col-span-6 sm:col-span-4 lg:col-span-3 flex flex-col gap-space-4">
+            <h3 class="font-label text-label-md uppercase text-primary-20" data-design-text-token="label-md">Services</h3>
+            <ul class="flex flex-col gap-space-3">
+              <li><a href="../design-brand-strategy/DesignBrandStrategy.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Design &amp; Brand Strategy</a></li>
+              <li><a href="../development-engineering/DevelopmentEngineering.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Development</a></li>
+              <li><a href="../infrastructure/Infrastructure.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Infrastructure</a></li>
+              <li><a href="../services/Services.html#quality-assurance" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Quality Assurance</a></li>
+              <li><a href="../ai-data-mining/AIDataMining.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">AI &amp; Data Mining</a></li>
+              <li><a href="../services/Services.html#optimization-upgrade" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Optimization &amp; Upgrade</a></li>
+            </ul>
+          </div>
+
+          <div class="col-span-12 sm:col-span-4 lg:col-span-3 flex flex-col gap-space-4">
+            <h3 class="font-label text-label-md uppercase text-primary-20" data-design-text-token="label-md">Contact</h3>
+            <div class="flex flex-col gap-space-3">
+              <div class="flex flex-col gap-space-1">
+                <span class="font-label text-label-sm uppercase text-on-dark-subtle" data-design-text-token="label-sm">E-mail</span>
+                <a href="mailto:support@nisodynamic.com" class="font-body text-body-sm text-on-dark-surface hover:text-primary-20 transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">
+                  support@nisodynamic.com
+                </a>
+              </div>
+              <a href="../contact-us/ContactUs.html" class="inline-flex items-center gap-space-1 font-title text-label-lg text-primary-20 hover:text-white transition-colors duration-state-change ease-state-change w-fit pt-space-2">
+                <span data-design-text-token="label-lg">Contact Page</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="pt-space-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-4">
+          <p class="font-body text-body-sm text-on-dark-subtle" data-design-text-token="body-sm">
+            Copyright © 2026 Niso Dynamic. All rights reserved.
+          </p>
+          <div class="flex items-center gap-space-6">
+            <a href="../contact-us/ContactUs.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Privacy Policy</a>
+            <a href="../contact-us/ContactUs.html" class="font-body text-body-sm text-on-dark-muted hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Terms of Use</a>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Back to Top Button -->
+  <button id="niso-back-to-top" type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:&#39;smooth&#39;})" class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-xs bg-surface-elevated border border-border-strong text-primary-text hover:text-primary-accent hover:border-primary-accent flex items-center justify-center transition-all duration-200 shadow-lg opacity-100">
+    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_upward</span>
+  </button>
+
+  <div id="niso-theme-fade-veil" aria-hidden="true" style="background-color: #FFFFFF;"></div>
+
+  <script>
+    (function () {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var targets = document.querySelectorAll('[data-reveal]');
+      if (!targets.length || prefersReduced || !('IntersectionObserver' in window)) {
+        for (var i = 0; i < targets.length; i++) targets[i].classList.add('is-visible');
+      } else {
+        var revealEl = function (el) {
+          var delay = el.getAttribute('data-reveal-delay');
+          if (delay) el.style.animationDelay = delay + 'ms';
+          el.classList.add('is-visible');
+        };
+        var io = new IntersectionObserver(function (entries) {
+          for (var j = 0; j < entries.length; j++) {
+            if (entries[j].isIntersecting) {
+              revealEl(entries[j].target);
+              io.unobserve(entries[j].target);
+            }
+          }
+        }, { threshold: 0.08, rootMargin: '0px 0px -24% 0px' });
+        var armed = false;
+        var armScrollReveal = function () {
+          if (armed) return;
+          armed = true;
+          document.documentElement.classList.add('niso-scroll-ready');
+          for (var k = 0; k < targets.length; k++) {
+            var rect = targets[k].getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.72 && rect.bottom > 80) {
+              revealEl(targets[k]);
+            } else {
+              io.observe(targets[k]);
+            }
+          }
+        };
+        window.addEventListener('scroll', armScrollReveal, { once: true, passive: true });
+      }
+
+      var bar = document.getElementById('niso-scroll-progress');
+      var btn = document.getElementById('niso-back-to-top');
+      var hdr = document.getElementById('niso-header');
+      function onScroll() {
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var y = window.scrollY || window.pageYOffset || 0;
+        if (hdr) {
+          hdr.classList.toggle('is-scrolled', y > 24);
+        }
+        if (bar && docH > 0) {
+          bar.style.width = Math.min(100, Math.max(0, (y / docH) * 100)).toFixed(2) + '%';
+        }
+        if (btn) {
+          if (y > 420) {
+            btn.classList.remove('opacity-0', 'pointer-events-none');
+            btn.classList.add('opacity-100');
+          } else {
+            btn.classList.add('opacity-0', 'pointer-events-none');
+            btn.classList.remove('opacity-100');
+          }
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      var veil = document.getElementById('niso-theme-fade-veil');
+      try {
+        var incoming = sessionStorage.getItem('niso-theme-fade');
+        if (incoming && veil) {
+          veil.style.backgroundColor = incoming;
+          veil.classList.add('is-visible');
+          sessionStorage.removeItem('niso-theme-fade');
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              veil.classList.remove('is-visible');
+            });
+          });
+        }
+      } catch (e) {}
+
+      var buttons = document.querySelectorAll('[data-niso-theme-toggle]');
+      buttons.forEach(function (tbtn) {
+        tbtn.addEventListener('click', function () {
+          var targetHref = tbtn.getAttribute('data-target-href');
+          if (!targetHref) return;
+          tbtn.classList.add('is-switching');
+          if (veil) {
+            veil.style.backgroundColor = '#FFFFFF';
+            veil.classList.add('is-visible');
+          }
+          try {
+            sessionStorage.setItem('niso-theme-fade', '#FFFFFF');
+          } catch (e) {}
+          setTimeout(function () {
+            window.location.href = targetHref;
+          }, 260);
+        });
+      });
+      var entTabs = document.querySelectorAll('[data-ent-tab]');
+      var entPanels = document.querySelectorAll('[data-ent-panel]');
+      entTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-ent-tab');
+          entTabs.forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          entPanels.forEach(function (panel) {
+            panel.classList.toggle('is-active', panel.getAttribute('data-ent-panel') === target);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+  <!-- Global Magnetic Cursor -->
+  <style>
+    @media (hover: hover) and (pointer: fine) {
+      html.niso-magnetic-active,
+      html.niso-magnetic-active body,
+      html.niso-magnetic-active a,
+      html.niso-magnetic-active button,
+      html.niso-magnetic-active [role="button"],
+      html.niso-magnetic-active .niso-card {
+        cursor: none !important;
+      }
+      html.niso-magnetic-active input,
+      html.niso-magnetic-active textarea,
+      html.niso-magnetic-active select {
+        cursor: text !important;
+      }
+    }
+    #niso-global-cursor-ring {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(29, 32, 46, 0.42);
+      background-color: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+      transition:
+        width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        height 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 200ms ease,
+        background-color 200ms ease,
+        opacity 180ms ease;
+      will-change: transform, width, height;
+    }
+    #niso-global-cursor-ring.is-on-dark {
+      border-color: rgba(255, 255, 255, 0.48);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+    #niso-global-cursor-ring.is-snapped-coral {
+      border-color: #CE2D3D;
+      background-color: rgba(206, 45, 61, 0.09);
+    }
+    #niso-global-cursor-ring.is-snapped-blue {
+      border-color: #096BB8;
+      background-color: rgba(9, 107, 184, 0.09);
+    }
+    #niso-global-cursor-ring.is-badge {
+      width: 68px;
+      height: 68px;
+      border-color: #1D202E;
+      background-color: #1D202E;
+      color: #FFFFFF;
+    }
+    #niso-global-cursor-dot {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: #CE2D3D;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+      transition: opacity 180ms ease, background-color 180ms ease;
+      will-change: transform;
+    }
+    #niso-global-cursor-dot.is-snapped {
+      opacity: 0.25 !important;
+    }
+    .niso-magnet-transition {
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+      #niso-global-cursor-ring, #niso-global-cursor-dot { display: none !important; }
+    }
+  </style>
+  <div id="niso-global-cursor-ring" aria-hidden="true" style="opacity: 0; transform: translate3d(1037.6px, 320.4px, 0px) translate(-50%, -50%);">
+    <span id="niso-global-cursor-label" class="font-label text-label-sm uppercase tracking-wider opacity-0 transition-opacity duration-200" style="opacity: 0;">OPEN</span>
+  </div>
+  <div id="niso-global-cursor-dot" aria-hidden="true" style="transform: translate3d(1037.6px, 320.5px, 0px) translate(-50%, -50%); opacity: 0;"></div>
+  <script>
+    (function () {
+      if (window.__nisoMagneticCursorInit) return;
+      window.__nisoMagneticCursorInit = true;
+      var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!finePointer || reducedMotion) return;
+
+      var ring = document.getElementById('niso-global-cursor-ring');
+      var dot = document.getElementById('niso-global-cursor-dot');
+      var label = document.getElementById('niso-global-cursor-label');
+      if (!ring || !dot) return;
+
+      var px = -100, py = -100, rx = -100, ry = -100;
+      var started = false;
+      var activeTarget = null;
+      var activeMode = '';
+
+      function clearSnap() {
+        ring.style.width = '';
+        ring.style.height = '';
+        ring.style.borderRadius = '';
+        ring.classList.remove('is-snapped-coral', 'is-snapped-blue', 'is-badge');
+        dot.classList.remove('is-snapped');
+        if (label) label.style.opacity = '0';
+      }
+
+      function findTarget(node) {
+        if (!node || node === document.body) return null;
+        var el = node.closest('a[href], button:not([disabled]), [role="button"], [onclick], [data-magnetic]');
+        if (!el || el.getAttribute('aria-disabled') === 'true') return null;
+        return el;
+      }
+
+      function isInputLike(node) {
+        return !!(node && node.closest && node.closest('input, textarea, select, [contenteditable="true"]'));
+      }
+
+      document.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        px = e.clientX;
+        py = e.clientY;
+        if (!started) {
+          started = true;
+          rx = px;
+          ry = py;
+          document.documentElement.classList.add('niso-magnetic-active');
+        }
+        dot.style.transform = 'translate3d(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px,0) translate(-50%,-50%)';
+
+        if (isInputLike(e.target)) {
+          ring.style.opacity = '0';
+          dot.style.opacity = '0';
+          return;
+        }
+        ring.style.opacity = '1';
+        dot.style.opacity = '1';
+
+        var onDark = !!(e.target && e.target.closest && e.target.closest('footer, .bg-dark-surface, .bg-dark-surface-deep, .bg-dark-surface-elevated'));
+        ring.classList.toggle('is-on-dark', onDark);
+
+        var t = findTarget(e.target);
+        if (t !== activeTarget) {
+          if (activeTarget && activeMode === 'pull') {
+            activeTarget.style.transform = '';
+          }
+          clearSnap();
+          activeTarget = t;
+          activeMode = '';
+
+          if (activeTarget) {
+            var rect = activeTarget.getBoundingClientRect();
+            if (rect.width > 280 && rect.height > 84) {
+              if (rect.width < 900 && rect.height < 640) {
+                activeMode = 'badge';
+                ring.classList.add('is-badge');
+                dot.classList.add('is-snapped');
+                if (label) label.style.opacity = '1';
+              }
+            } else if (rect.width > 0 && rect.height > 0 && rect.width <= 280 && rect.height <= 84) {
+              activeMode = 'pull';
+              activeTarget.classList.add('niso-magnet-transition');
+              var cs = window.getComputedStyle(activeTarget);
+              var pad = 8;
+              ring.style.width = Math.round(rect.width + pad * 2) + 'px';
+              ring.style.height = Math.round(rect.height + pad * 2) + 'px';
+              ring.style.borderRadius = cs.borderRadius;
+              var isBlue = activeTarget.className.indexOf('secondary-accent') !== -1 || activeTarget.getAttribute('data-magnet-tone') === 'blue';
+              ring.classList.add(isBlue ? 'is-snapped-blue' : 'is-snapped-coral');
+              dot.classList.add('is-snapped');
+            }
+          }
+        }
+
+        if (activeTarget && activeMode === 'pull') {
+          var r = activeTarget.getBoundingClientRect();
+          var dx = Math.max(-12, Math.min(12, (px - (r.left + r.width * 0.5)) * 0.32));
+          var dy = Math.max(-10, Math.min(10, (py - (r.top + r.height * 0.5)) * 0.32));
+          activeTarget.style.transform = 'translate3d(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px,0)';
+        }
+      }, { passive: true });
+
+      document.addEventListener('pointerleave', function () {
+        ring.style.opacity = '0';
+        dot.style.opacity = '0';
+        if (activeTarget && activeMode === 'pull') activeTarget.style.transform = '';
+        activeTarget = null;
+        clearSnap();
+      });
+
+      function tick() {
+        var tx = px, ty = py;
+        if (activeTarget && activeMode === 'pull') {
+          var r = activeTarget.getBoundingClientRect();
+          tx = r.left + r.width * 0.5;
+          ty = r.top + r.height * 0.5;
+        }
+        rx += (tx - rx) * 0.18;
+        ry += (ty - ry) * 0.18;
+        ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0) translate(-50%,-50%)';
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body></html>

@@ -31,8 +31,8 @@ venv/
 ENV/
 env.bak/
 venv.bak/
-legacy/
-redesign/
+# legacy/
+# redesign/
 
 # Dependency directories
 node_modules/
